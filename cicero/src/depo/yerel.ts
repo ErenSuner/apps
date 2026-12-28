@@ -14,6 +14,9 @@ export class YerelDepo implements Depo {
       this.durum = {};
     }
   }
+  protected kayit(id: string): Kayit | undefined {
+    return this.durum[id];
+  }
   async yukle() {
     return this.durum;
   }

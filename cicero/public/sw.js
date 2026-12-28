@@ -1,12 +1,42 @@
-// Sayfa ve kart listesi her zaman önce ağdan gelir: eski sürüm takılı kalmaz.
-// Adı içeriğe bağlı dosyalar ve görseller önbellekten açılır: inen kartlar çevrimdışı okunur.
-const KABUK = 'kabuk-v1';
+// Sayfa ve kart listesi önce ağdan gelir: eski sürüm takılı kalmaz. Ağ yoksa ya da çok yavaşsa telefondaki kopya açılır.
+// Adı içeriğe bağlı dosyalar ve görseller önbellekten açılır: inen kartlar internetsiz okunur.
+const KABUK = 'kabuk-v2';
 const GORSEL = 'gorsel-v1';
-const EN_COK_GORSEL = 400;
+const EN_COK_GORSEL = 600;
+const BEKLE_MS = 2500;
+
+const parcalar = (metin, taban) => [...metin.matchAll(/[\w./-]*assets\/[\w.-]+|url\(["']?([^"')]+)/g)]
+  .map((m) => m[1] ?? m[0]).filter((y) => !y.startsWith('data:')).map((y) => new URL(y, taban).href);
+
+/** Yeni sürümün bütün dosyaları inmeden sayfanın kendisi değişmez; yarım inen sürüm internetsiz açılışı bozamaz. */
+async function sayfayiSakla(yanit) {
+  const c = await caches.open(KABUK);
+  const taban = self.registration.scope;
+  const html = await yanit.clone().text();
+  const gerekli = new Set(parcalar(html, taban));
+  for (const y of [...gerekli]) {
+    if (!(await c.match(y))) await c.add(y);
+    // Yazı tipleri CSS içinden gelir. Yalnız Türkçe metnin kullandıkları iner.
+    if (y.endsWith('.css'))
+      for (const z of parcalar(await (await c.match(y)).text(), y))
+        if (/latin/.test(z) && /\.woff2$/.test(z)) {
+          gerekli.add(z);
+          if (!(await c.match(z))) await c.add(z);
+        }
+  }
+  await c.put('./', yanit.clone());
+  for (const k of await c.keys()) if (k.url.includes('/assets/') && !gerekli.has(k.url)) await c.delete(k);
+}
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(KABUK).then((c) => c.addAll(['./', './kartlar/kartlar.json'])));
+  e.waitUntil(
+    (async () => {
+      const c = await caches.open(KABUK);
+      await c.addAll(['./kartlar/kartlar.json', './manifest.webmanifest', './simge-192.png'].map((y) => new Request(y, { cache: 'no-cache' })));
+      await sayfayiSakla(await fetch('./', { cache: 'no-cache' }));
+    })(),
+  );
 });
 self.addEventListener('activate', (e) =>
   e.waitUntil(
@@ -17,28 +47,31 @@ self.addEventListener('activate', (e) =>
   ),
 );
 
-async function agOnce(istek) {
-  const onbellek = await caches.open(KABUK);
-  try {
-    const y = await fetch(istek, { cache: 'no-cache' });
-    if (y.ok) onbellek.put(istek, y.clone());
+async function agOnce(e) {
+  const c = await caches.open(KABUK);
+  const sayfa = e.request.mode === 'navigate';
+  const eski = () => c.match(sayfa ? './' : e.request, { ignoreSearch: true });
+  const ag = fetch(e.request, { cache: 'no-cache' }).then((y) => {
+    if (y.ok) e.waitUntil((sayfa ? sayfayiSakla(y.clone()) : c.put(e.request, y.clone())).catch(() => {}));
     return y;
-  } catch (hata) {
-    const eski = (await onbellek.match(istek, { ignoreSearch: true })) ?? (istek.mode === 'navigate' && (await onbellek.match('./')));
-    if (eski) return eski;
-    throw hata;
-  }
+  });
+  // Yavaş kalan istek arkada sürer, sonucu bir sonraki açılışa yarar.
+  e.waitUntil(ag.catch(() => {}));
+  const gecikti = new Promise((r) => setTimeout(r, BEKLE_MS));
+  const y = await Promise.race([ag, gecikti]).catch(() => undefined);
+  if (y?.ok) return y;
+  return (await eski()) ?? y ?? ag;
 }
 async function onbellekOnce(istek, ad) {
-  const onbellek = await caches.open(ad);
-  const eski = await onbellek.match(istek);
+  const c = await caches.open(ad);
+  const eski = await c.match(istek);
   if (eski) return eski;
   const y = await fetch(istek);
   if (y.ok) {
-    await onbellek.put(istek, y.clone());
+    await c.put(istek, y.clone());
     if (ad === GORSEL) {
-      const hepsi = await onbellek.keys();
-      if (hepsi.length > EN_COK_GORSEL) await onbellek.delete(hepsi[0]);
+      const hepsi = await c.keys();
+      if (hepsi.length > EN_COK_GORSEL) await c.delete(hepsi[0]);
     }
   }
   return y;
@@ -46,7 +79,7 @@ async function onbellekOnce(istek, ad) {
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || !u.href.startsWith(self.registration.scope)) return;
-  if (e.request.destination === 'image') e.respondWith(onbellekOnce(e.request, GORSEL));
+  if (u.pathname.includes('/kartlar/gorsel/')) e.respondWith(onbellekOnce(e.request, GORSEL));
   else if (u.pathname.includes('/assets/')) e.respondWith(onbellekOnce(e.request, KABUK));
-  else e.respondWith(agOnce(e.request));
+  else e.respondWith(agOnce(e));
 });

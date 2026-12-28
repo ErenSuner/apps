@@ -1,8 +1,9 @@
 """Zamanlanmış kart yazma görevi için özet: kaç kart okundu, hangi konular tuttu, kaç seri yazılmalı.
 
-    python3 -I araclar/durum.py OKUMA_DOSYASI [SERILER_DOSYASI]
+    python3 -I araclar/durum.py OKUMA_DOSYASI [SERILER_DOSYASI] [OZET_DOSYASI]
 
 Dosyalar, sayfanın okuma/ ve seriler/ koleksiyonlarının satır başına bir JSON nesnesi olan dökümleridir.
+OZET_DOSYASI kurulu uygulamanın gönderdiği son özettir (src/depo/paylasan.ts), tek JSON nesnesi.
 """
 import json, sys
 from collections import Counter, defaultdict
@@ -22,6 +23,14 @@ def satirlar(yol):
 
 
 okuma = dict(satirlar(sys.argv[1]))
+if len(sys.argv) > 3:
+    AD = {"s": "sasirtti", "b": "biliyordum", "x": "sikti"}
+    for kimlik, o in json.loads(Path(sys.argv[3]).read_text("utf8")).items():
+        k = okuma.setdefault(kimlik, {})
+        k["okunan"] = sorted({*k.get("okunan", []), *(f"{kimlik}-{n}" for n in o["o"].split(","))})
+        k["tepki"] = {**k.get("tepki", {}), **{f"{kimlik}-{n}": AD.get(t) for n, t in o.get("t", {}).items()}}
+        if "q" in o:
+            k.setdefault("soru", {"dogru": bool(o["q"])})
 kok = Path(__file__).resolve().parent.parent
 seriler = {s["id"]: s for s in json.loads((kok / "public" / "kartlar" / "kartlar.json").read_text("utf8"))}
 veritabani = dict(satirlar(sys.argv[2])) if len(sys.argv) > 2 else {}

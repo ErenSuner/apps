@@ -4,11 +4,10 @@ import './stil.css';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { ClaudeDepo } from './depo/claude';
-import { YerelDepo } from './depo/yerel';
+import { PaylasanDepo } from './depo/paylasan';
+import { pwaBaslat } from './kurulum';
 
-const depo = __CLAUDE__ ? new ClaudeDepo() : new YerelDepo();
+const depo = __CLAUDE__ ? new ClaudeDepo() : new PaylasanDepo();
 createRoot(document.getElementById('kok')!).render(<App depo={depo} />);
 
-if (!__CLAUDE__ && import.meta.env.PROD && 'serviceWorker' in navigator) {
-  void navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
-}
+if (!__CLAUDE__ && import.meta.env.PROD) pwaBaslat();

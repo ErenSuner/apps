@@ -3,6 +3,7 @@ import uygulama from '../uygulama.json';
 import { akisaEkle, akisKur, baslangicSirasi, birlestir, bosKayit, seriOgeleri } from './akis';
 import type { Depo } from './depo/depo';
 import { KartEkrani } from './KartEkrani';
+import { ondenIndir } from './kurulum';
 import { Okunanlar } from './Okunanlar';
 import { Resim } from './Resim';
 import { konuRengi } from './renkler';
@@ -209,10 +210,12 @@ export function App({ depo }: { depo: Depo }) {
   // Sonraki kartların görselleri önceden iner; internet kesilse de okuma sürer.
   useEffect(() => {
     if (!ogeler) return;
+    const dur = new AbortController();
     const z = setTimeout(() => {
+      if (!__CLAUDE__) return void ondenIndir(ogeler, aktif, dur.signal);
       for (const o of ogeler.slice(aktif + 3, aktif + 15)) if (o.tip === 'kart') new Image().src = o.seri.cards[o.sira].image.file;
     }, 900);
-    return () => clearTimeout(z);
+    return () => (clearTimeout(z), dur.abort());
   }, [ogeler, aktif]);
 
   if (!ogeler)

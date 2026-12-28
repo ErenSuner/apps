@@ -1,3 +1,4 @@
+import { kur, kurulabilir } from './kurulum';
 import { konuRengi } from './renkler';
 import { Resim } from './Resim';
 import { Simge, Yuz } from './simgeler';
@@ -18,6 +19,11 @@ export function Okunanlar({ seriler, durum, bekleyen, onAc, onKapat }: Props) {
         </button>
       </header>
       <p className="ozet">Önünde {bekleyen} okunmamış kart var. Yenileri kendiliğinden eklenir.</p>
+      {kurulabilir() && (
+        <button className="kur" onClick={(e) => ((e.currentTarget.hidden = true), void kur())}>
+          Ana ekrana ekle
+        </button>
+      )}
       {okunan.length ? (
         <ul>
           {okunan.map((s) => (
