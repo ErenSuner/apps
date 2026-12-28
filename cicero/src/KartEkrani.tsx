@@ -1,4 +1,5 @@
 import { memo, useState } from 'react';
+import { paragraflar } from './paragraf';
 import { Resim } from './Resim';
 import { Simge, Yuz } from './simgeler';
 import type { Kart, Seri, Tepki } from './tipler';
@@ -61,7 +62,7 @@ export const KartEkrani = memo(function KartEkrani({ seri, sira, tepki, siradaki
         {kart.image.credit && kart.image.credit !== 'Bilinmiyor' && <p className="kunye">{kart.image.credit}</p>}
         <div className="yazi">
           <h2>{kart.title}</h2>
-          {kart.body.split(/\n+/).map((p, i) => (
+          {paragraflar(kart.body).map((p, i) => (
             <p key={i}>{p}</p>
           ))}
         </div>
