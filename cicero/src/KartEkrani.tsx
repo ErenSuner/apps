@@ -43,7 +43,7 @@ export const KartEkrani = memo(function KartEkrani({ seri, sira, tepki, siradaki
 
   return (
     <>
-      <button className={`resim${baski ? ' baski' : ''}`} style={{ '--oran': oran.toFixed(3) } as React.CSSProperties} onClick={() => onBuyut(kart)} aria-label={`Görseli büyüt: ${kart.image.alt}`}>
+      <button className={`resim${baski ? ' baski' : oran < 0.95 ? ' dikey' : ''}`} style={{ '--oran': oran.toFixed(3) } as React.CSSProperties} onClick={() => onBuyut(kart)} aria-label={`Görseli büyüt: ${kart.image.alt}`}>
         <Yuz />
         {yakin && (
           <Resim

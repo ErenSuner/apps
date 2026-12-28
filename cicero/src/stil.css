@@ -45,6 +45,8 @@ section.kart[data-boy='az'] .resim { flex-shrink: 1; }
 .resim .yuz-ic { fill: var(--golge); }
 .resim:has(img.hazir) .yuz { display: none; }
 .resim img.hazir { opacity: 1; }
+/* Dikey karelerde yüz üsttedir; kırpma alttan yapılır. */
+.resim.dikey img { object-position: 50% 8%; }
 .resim.baski img { inset: calc(env(safe-area-inset-top) + 58px) 5% 10cqw; width: 90%; height: calc(100% - env(safe-area-inset-top) - 58px - 10cqw); object-fit: contain; object-position: center; rotate: -1.5deg; filter: drop-shadow(0 8px 12px rgb(0 0 0 / 0.35)); }
 
 .govde { position: relative; flex: none; background: var(--alan); padding: 6px max(20px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
