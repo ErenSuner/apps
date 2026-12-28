@@ -2,8 +2,8 @@
   color-scheme: light dark;
   --baslik: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif;
   --metin: 'Sofia Sans Variable', system-ui, sans-serif;
-  --zemin: #f4633f;
-  --murekkep: #250902;
+  --zemin: light-dark(#f4633f, #3d1208);
+  --murekkep: light-dark(#250902, #ffd9cc);
 }
 * { box-sizing: border-box; min-width: 0; margin: 0; -webkit-tap-highlight-color: transparent; }
 html, body, #kok { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -12,10 +12,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 h1, h2 { font-family: var(--baslik); font-weight: 860; letter-spacing: -0.005em; line-height: 0.96; text-wrap: balance; }
 
-section, nav, li { --alan: var(--g-alan); --yazi: var(--g-yazi); --golge: var(--g-golge); }
-@media (prefers-color-scheme: dark) {
-  :root { --zemin: #3d1208; --murekkep: #ffd9cc; }
-  section, nav, li { --alan: var(--k-alan); --yazi: var(--k-yazi); --golge: var(--k-golge); }
+/* Gece hali telefonun ayarını izler; Claude sayfası isterse data-theme ile belirler. */
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+section, nav, li {
+  --alan: light-dark(var(--g-alan), var(--k-alan));
+  --yazi: light-dark(var(--g-yazi), var(--k-yazi));
+  --golge: light-dark(var(--g-golge), var(--k-golge));
 }
 
 /* ---- akış ---- */
@@ -23,23 +26,25 @@ main { height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; overscroll
 main::-webkit-scrollbar { display: none; }
 section {
   position: relative; height: 100%; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always;
-  background: var(--alan, var(--zemin)); color: var(--yazi, var(--murekkep));
+  background: var(--alan); color: var(--yazi);
   view-timeline: --ekran block;
 }
+.son { background: var(--zemin); color: var(--murekkep); }
 .kart { display: flex; flex-direction: column; }
 
 .resim { position: relative; flex: 1 1 0; min-height: 0; width: 100%; background: var(--golge); display: block; margin-bottom: -7vw; overflow: hidden; }
-.resim img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; opacity: 0; transition: opacity 0.35s; }
+.resim img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.35s; }
 .resim .yuz { position: absolute; left: 50%; top: 50%; width: 110px; translate: -50% -50%; color: var(--alan); }
 .resim .yuz-ic { fill: var(--golge); }
 .resim:has(img.hazir) .yuz { display: none; }
 .resim img.hazir { opacity: 1; }
+.resim.dikey img { object-position: 50% 6%; }
 .resim.baski img { inset: calc(env(safe-area-inset-top) + 60px) 5% 11vw; width: 90%; height: auto; max-height: calc(100% - env(safe-area-inset-top) - 60px - 11vw); margin: auto; object-fit: contain; rotate: -2deg; filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.35)); }
 
-.govde { --olcek: 1; position: relative; flex: none; background: var(--alan); padding: 6px max(20px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+.govde { --olcek: 1; --olcek-b: 1; position: relative; flex: none; background: var(--alan); padding: 6px max(20px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
 .kenar { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 8vw; fill: var(--alan); pointer-events: none; }
-.govde h2 { font-size: calc(clamp(34px, 10.2vw, 46px) * var(--olcek)); margin-bottom: calc(11px * var(--olcek)); }
-.govde.ilk h2 { font-size: calc(clamp(40px, 12.4vw, 58px) * var(--olcek)); line-height: 0.92; }
+.govde h2 { font-size: calc(clamp(34px, 10.2vw, 46px) * var(--olcek-b)); margin-bottom: calc(11px * var(--olcek)); }
+.govde.ilk h2 { font-size: calc(clamp(40px, 12.4vw, 58px) * var(--olcek-b)); line-height: 0.92; }
 .yazi p { font-size: calc(clamp(17px, 4.75vw, 20px) * var(--olcek)); font-weight: 450; max-width: 34em; text-wrap: pretty; }
 .yazi p + p { margin-top: 0.55em; }
 .kunye { position: absolute; right: 14px; bottom: calc(100% + 8vw + 4px); max-width: 62%; font-size: 11px; line-height: 1.2; color: #fff; background: rgb(0 0 0 / 0.5); padding: 3px 7px; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }

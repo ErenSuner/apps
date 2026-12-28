@@ -31,7 +31,7 @@ type Props = {
 export function KartEkrani({ seri, sira, tepki, siradaki, onTepki, onBuyut }: Props) {
   const kart = seri.cards[sira];
   const govde = useRef<HTMLDivElement>(null);
-  const [baski, setBaski] = useState(false);
+  const [bicim, setBicim] = useState<'' | 'baski' | 'dikey'>('');
   const [yuklendi, setYuklendi] = useState(false);
   const [patlama, setPatlama] = useState(0);
   const ilk = sira === 0;
@@ -43,9 +43,12 @@ export function KartEkrani({ seri, sira, tepki, siradaki, onTepki, onBuyut }: Pr
     if (!el) return;
     const sigdir = () => {
       const ekran = el.parentElement!;
-      for (let o = 1.08; o >= 0.74; o -= 0.04) {
-        el.style.setProperty('--olcek', o.toFixed(2));
-        if (el.offsetHeight <= ekran.clientHeight * (ekran.clientHeight < 700 ? 0.72 : 0.65)) break;
+      const sinir = ekran.clientHeight * (ekran.clientHeight < 700 ? 0.72 : 0.65);
+      // Önce başlık küçülür, okunan metin en sona kalır.
+      for (let t = 0; t <= 1; t += 0.1) {
+        el.style.setProperty('--olcek', (1.06 - 0.24 * t).toFixed(3));
+        el.style.setProperty('--olcek-b', (1.06 - 0.4 * t).toFixed(3));
+        if (el.offsetHeight <= sinir) break;
       }
     };
     sigdir();
@@ -57,7 +60,7 @@ export function KartEkrani({ seri, sira, tepki, siradaki, onTepki, onBuyut }: Pr
 
   return (
     <>
-      <button className={`resim${baski ? ' baski' : ''}`} onClick={() => onBuyut(kart)} aria-label={`Görseli büyüt: ${kart.image.alt}`}>
+      <button className={`resim ${bicim}`} onClick={() => onBuyut(kart)} aria-label={`Görseli büyüt: ${kart.image.alt}`}>
         <Yuz />
         <Resim
           gorsel={kart.image}
@@ -65,7 +68,9 @@ export function KartEkrani({ seri, sira, tepki, siradaki, onTepki, onBuyut }: Pr
           className={yuklendi ? 'hazir' : ''}
           onHazir={(img) => {
             // Çok yatay görseller kırpılmasın diye sayfaya yapıştırılmış baskı gibi durur.
-            setBaski(img.naturalWidth / img.naturalHeight > 1.62);
+            // Dikey portrelerde yüz üsttedir, kırpma alttan yapılır.
+            const oran = img.naturalWidth / img.naturalHeight;
+            setBicim(oran > 1.62 ? 'baski' : oran < 0.9 ? 'dikey' : '');
             setYuklendi(true);
           }}
         />
