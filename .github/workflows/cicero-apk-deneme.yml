@@ -1,0 +1,33 @@
+# Yalnız deneme: APK derlenebiliyor mu? Paket hiçbir yere konmaz.
+name: cicero apk denemesi
+on:
+  push:
+    branches: [claude/cicero-apk]
+permissions:
+  contents: read
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: cicero/android
+    steps:
+      - uses: actions/checkout@v4
+      - name: Derle ve imzala
+        run: |
+          set -eux
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | grep -v rc | tail -1)
+          PL=$(ls -d "$ANDROID_HOME"/platforms/android-3*/ | sort -V | grep -vE 'ext' | tail -1)
+          mkdir -p out/sinif
+          "$BT/aapt2" compile --dir res -o out/res.zip
+          "$BT/aapt2" link -I "$PL/android.jar" --manifest AndroidManifest.xml -o out/ham.apk out/res.zip
+          javac -source 11 -target 11 -classpath "$PL/android.jar" -d out/sinif src/app/cicero/Ana.java
+          "$BT/d8" --release --lib "$PL/android.jar" --min-api 26 --output out $(find out/sinif -name '*.class')
+          (cd out && zip -q ham.apk classes.dex)
+          "$BT/zipalign" -f 4 out/ham.apk out/hiza.apk
+          keytool -genkeypair -keystore out/deneme.jks -storepass deneme1 -keypass deneme1 -alias a -keyalg RSA -validity 30 -dname CN=deneme
+          "$BT/apksigner" sign --ks out/deneme.jks --ks-pass pass:deneme1 --out out/cicero.apk out/hiza.apk
+          "$BT/apksigner" verify --print-certs out/cicero.apk
+          "$BT/aapt2" dump badging out/cicero.apk | head -12
+          ls -la out/cicero.apk
