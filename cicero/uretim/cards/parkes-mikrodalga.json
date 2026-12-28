@@ -8,11 +8,15 @@
    "title": "Dev teleskobu yıllarca şaşırtan sinyal mutfaktan çıktı",
    "body": "Avustralya'da, Parkes kasabasının dışında dev bir çanak durur. Bu bir radyo teleskobu: yıldızların ışığını değil, yaydıkları radyo dalgalarını toplar. Gelen sinyaller çok zayıftır, bu yüzden çevredeki elektrikli aletler onu kolayca yanıltabilir.\n\nGökbilimciler bu çanakta yıllarca açıklayamadıkları kısacık sinyaller gördü. Sonunda 2015'te suçluyu buldular: personel mutfağındaki eski mikrodalga fırın. Komik görünen bu hikâyenin ciddi bir tarafı da vardı, çünkü aynı günlerde gökbilimin en büyük bulmacalarından biri bu fırın yüzünden şüpheli duruma düşmüştü. O bulmaca birkaç yıl önce, arşivde unutulmuş bir kayıtla başlamıştı.",
    "image": {
-    "commons": [
-     "File:CSIRO ScienceImage 4350 CSIROs Parkes Radio Telescope with moon in the background.jpg",
-     "File:CSIRO ScienceImage 3632 The CSIRO Parkes radio telescope.jpg"
-    ],
-    "alt": "Parkes radyo teleskobunun dev çanağı"
+    "commons": "File:CSIRO ScienceImage 4350 CSIROs Parkes Radio Telescope with moon in the background.jpg",
+    "alt": "Parkes radyo teleskobunun dev çanağı",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/CSIRO_ScienceImage_4350_CSIROs_Parkes_Radio_Telescope_with_moon_in_the_background.jpg",
+    "width": 2129,
+    "height": 2657,
+    "credit": "division, CSIRO",
+    "license": "CC BY 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_4350_CSIROs_Parkes_Radio_Telescope_with_moon_in_the_background.jpg",
+    "file": null
    }
   },
   {
@@ -20,10 +24,15 @@
    "title": "Arşivde, saniyenin binde beşi kadar süren bir patlama vardı",
    "body": "Kaydı bulan, gökbilimci Duncan Lorimer'ın yanında çalışan bir üniversite öğrencisiydi. Parkes'ın 2001'deki eski ölçümlerini tararken beş milisaniyeden kısa süren, çok parlak bir sinyale rastladı. Kayıtlar 2007'de yayımlandığında asıl şaşırtan, sinyalin ne kadar uzaktan geldiğiydi.\n\nBunu bir gecikmeden anladılar. Uzay tam boş değildir, içinde seyrek elektronlar dolaşır ve radyo dalgalarını biraz yavaşlatır. Düşük frekanslı dalgalar yüksek olanlardan daha çok gecikir, yol uzadıkça aradaki fark açılır. Bu sinyaldeki fark, kaynağın galaksimizin çok dışında olduğunu söylüyordu. Ama aynı yere 90 saat daha baktılar ve hiçbir şey görmediler.",
    "image": {
-    "commons": [
-     "File:Frb 1.png"
-    ],
-    "alt": "Hızlı radyo patlamasında gecikmeyi gösteren grafik"
+    "commons": "File:Frb 1.png",
+    "alt": "Hızlı radyo patlamasında gecikmeyi gösteren grafik",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Frb_1.png",
+    "width": 1280,
+    "height": 946,
+    "credit": "Psr1909",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Frb_1.png",
+    "file": null
    }
   },
   {
@@ -31,11 +40,15 @@
    "title": "Sahte sinyaller gerçeğinin yürüyüşünü taklit ediyordu",
    "body": "Tek bir kez görülen bir şeye güvenmek zordur. 2011'de Parkes kayıtlarını inceleyen Sarah Burke-Spolaor şüpheyi daha da büyüttü: buna benzer gecikme taşıyan 16 sinyal tanımladı. Bunlara periton adını verdi.\n\nYalnız peritonlarda bir tuhaflık vardı. Parkes gökyüzünde aynı anda 13 ayrı noktaya bakar. Uzaktaki bir kaynak bunların bir ikisine düşer, peritonlar ise hepsinde birden görünüyordu. Demek ki kaynak uzayda değil, teleskobun dibindeydi. Üstelik çoğu hafta içi, mesai saatlerinde geliyordu. Bu da can sıkıcı bir soru doğurdu: Lorimer'ın bulduğu patlama da yeryüzünden gelmiş olabilir miydi?",
    "image": {
-    "commons": [
-     "File:CSIRO Parkes Radio Telescope from entry.jpg",
-     "File:CSIRO Parkes Radio Telescope.jpg"
-    ],
-    "alt": "Parkes teleskobunun girişten görünüşü"
+    "commons": "File:CSIRO Parkes Radio Telescope from entry.jpg",
+    "alt": "Parkes teleskobunun girişten görünüşü",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/CSIRO_Parkes_Radio_Telescope_from_entry.jpg",
+    "width": 2272,
+    "height": 1704,
+    "credit": "Amanda Slater",
+    "license": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:CSIRO_Parkes_Radio_Telescope_from_entry.jpg",
+    "file": null
    }
   },
   {
@@ -43,10 +56,15 @@
    "title": "Suçluyu ele veren, fırının kapağını erken açmak oldu",
    "body": "Cevap, 2014 sonunda gözlemevine kurulan bir cihazla geldi. Bu cihaz gökyüzünü değil, çevredeki radyo gürültüsünü dinliyordu. Ocak 2015'te teleskop bir haftada üç periton yakaladı ve cihaz üçünde de aynı anda, mikrodalga fırınların kullandığı frekansta bir parıltı kaydetti.\n\nEmily Petroff'un ekibi fırınlara su dolu kupalar koyup çalıştırdı, ama düzenli bir sonuç çıkmadı. 17 Mart'ta başka bir şey denediler: süre dolmadan kapağı açtılar. Teleskopta parlak peritonlar belirdi. Yıllardır aranan kaynak, yemeğini beklemeye sabrı olmayan biriydi.",
    "image": {
-    "commons": [
-     "File:CSIRO Parkes radio telescope control room.jpg"
-    ],
-    "alt": "Parkes teleskobunun kontrol odası"
+    "commons": "File:CSIRO Parkes radio telescope control room.jpg",
+    "alt": "Parkes teleskobunun kontrol odası",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/CSIRO_Parkes_radio_telescope_control_room.jpg",
+    "width": 843,
+    "height": 474,
+    "credit": "Benjamin Shaw",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:CSIRO_Parkes_radio_telescope_control_room.jpg",
+    "file": null
    }
   },
   {
@@ -54,11 +72,15 @@
    "title": "Kapak açılınca fırın bir an daha yayın yapıyordu",
    "body": "Mikrodalga fırın yemeği, magnetron denen bir parçanın ürettiği dalgalarla ısıtır. Metal gövde bu dalgaları içeride tutar. Kapağı çalışırken açınca fırın kapanır, ama magnetron bir anda susmaz. Sönerken çıkardığı kısa sinyal açık kapaktan dışarı kaçar.\n\nMutfaktakinin fark etmediği bu kaçak, uzayı dinleyen bir çanak için bağırmak gibidir. Parkes'taki iki fırın da 27 yaşını geçmişti. Eski kayıtlarda, 1998'in bir haziran gününde yedi dakikaya sığmış 16 periton da vardı. Ekibe göre biri fırını tekrar tekrar kapağından durdurmuş olmalıydı. Geriye asıl soru kaldı: 2001'deki patlama da mı mutfaktan gelmişti?",
    "image": {
-    "commons": [
-     "File:Open microwave oven.jpg",
-     "File:Microwave oven (interior).jpg"
-    ],
-    "alt": "Kapağı açık bir mikrodalga fırın"
+    "commons": "File:Open microwave oven.jpg",
+    "alt": "Kapağı açık bir mikrodalga fırın",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Open_microwave_oven.jpg",
+    "width": 4032,
+    "height": 3024,
+    "credit": "MichalPL",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Open_microwave_oven.jpg",
+    "file": null
    }
   },
   {
@@ -66,11 +88,15 @@
    "title": "Fırın bulununca uzaydaki patlama daha inandırıcı oldu",
    "body": "Ekip o anı yeniden kurdu. 2001'de teleskop güneye dönüktü ve çanağın kendisi mutfağın önünü kapatıyordu. Ziyaretçi merkezindeki öteki fırın da olamazdı, çünkü saat sabahın altısına geliyordu ve bina kapalıydı. Eldeki her şey patlamanın gerçekten uzaydan geldiğini gösteriyordu.\n\nBugün bunlardan binlercesi biliniyor, adları hızlı radyo patlaması. 2020'de biri kendi galaksimizde yakalandı: kaynağı, magnetar denen, olağanüstü güçlü bir mıknatıs gibi davranan ölü bir yıldızdı. Ötekilerin hepsi böyle mi, hâlâ belli değil. Yine de fırını kovalamak boşa gitmedi, çünkü sahtesini tanımayan biri gerçeğinden emin olamaz.",
    "image": {
-    "commons": [
-     "File:Artist’s impression of the magnetar in the star cluster Westerlund 1.jpg",
-     "File:Artist’s impression of the magnetar in the extraordinary star cluster Westerlund 1.jpg"
-    ],
-    "alt": "Bir magnetarın çizimi"
+    "commons": "File:Artist’s impression of the magnetar in the star cluster Westerlund 1.jpg",
+    "alt": "Bir magnetarın çizimi",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Artist%E2%80%99s_impression_of_the_magnetar_in_the_star_cluster_Westerlund_1.jpg",
+    "width": 5000,
+    "height": 3125,
+    "credit": "ESO/L. Calçada",
+    "license": "CC BY 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Artist%E2%80%99s_impression_of_the_magnetar_in_the_star_cluster_Westerlund_1.jpg",
+    "file": null
    }
   }
  ],
