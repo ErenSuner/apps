@@ -1,26 +1,48 @@
 """Yazılan serileri denetler ve uygulamanın okuduğu tek dosyayı (public/kartlar/kartlar.json) üretir.
 
-    python3 araclar/kartlari_al.py KAYNAK_KLASORU [--bastan]
+    python3 araclar/kartlari_al.py [KAYNAK_KLASORU] [--bastan]
 
-KAYNAK_KLASORU içinde cards/*.json beklenir. Kaynağa dokunmaz. Önceden alınmış seriler kalır;
+KAYNAK_KLASORU (verilmezse uretim/) içinde cards/*.json beklenir. Kaynağa dokunmaz. Önceden alınmış seriler kalır;
 --bastan verilirse liste yalnızca kaynaktakilerden yeniden kurulur. Görselleri gorsel_indir.py indirir.
 """
 import hashlib, json, sys
 from pathlib import Path
 
-kaynak = Path(sys.argv[1])
-hedef = Path(__file__).resolve().parent.parent / "public" / "kartlar"
+kok = Path(__file__).resolve().parent.parent
+verilen = [a for a in sys.argv[1:] if not a.startswith("--")]
+kaynak = Path(verilen[0]) if verilen else kok / "uretim"
+hedef = kok / "public" / "kartlar"
+# Sayfanın içinde gelen seriler. Zamanlanmış çalışma (uretim/) bunların üstüne yazamaz.
+KORUNAN = set() if verilen else set((kok / "uretim" / "sayfadaki.txt").read_text("utf8").split())
 (hedef / "gorsel").mkdir(parents=True, exist_ok=True)
 # Kırpılınca görünmesi gereken yer: kart kimliği -> "x% y%".
 ODAK = json.loads((Path(__file__).parent / "odak.json").read_text("utf8"))
 IZINLI = "https://upload.wikimedia.org/"
 
-seriler, atlanan, kimlikler = [], [], set()
+seriler, atlanan, uyari, kimlikler = [], [], [], set()
+
+
+def denetle(kid: str, baslik: str, metin: str) -> None:
+    """Yazım rehberindeki sayılabilir sınırlar."""
+    paragraf, kelime = metin.count("\n\n") + 1, len(metin.split())
+    for kotu, ne in (
+        (len(baslik) > 67, f"başlık {len(baslik)} karakter"),
+        (len(metin) > 750, f"metin {len(metin)} karakter"),
+        (not 70 <= kelime <= 110, f"{kelime} kelime"),
+        (paragraf not in (2, 3), f"{paragraf} paragraf"),
+        (any(c in baslik + metin for c in "—–!"), "uzun tire ya da ünlem var"),
+    ):
+        if kotu:
+            uyari.append(f"{kid}: {ne}")
+
+
 for yol in sorted((kaynak / "cards").glob("*.json")):
     try:
         s = json.loads(yol.read_text("utf8"))
         if not isinstance(s, dict) or "cards" not in s:
             continue
+        if s["id"] in KORUNAN:
+            raise ValueError("bu kimlik sayfadaki eski bir serinin, başka kimlik seç")
         kartlar = []
         for i, k in enumerate(s["cards"], 1):
             kid = str(k.get("id") or i)
@@ -29,6 +51,7 @@ for yol in sorted((kaynak / "cards").glob("*.json")):
             if kid in kimlikler:
                 raise ValueError(f"yinelenen kart kimliği: {kid}")
             kimlikler.add(kid)
+            denetle(kid, k["title"].strip(), k["body"].strip())
             im = k["image"]
             url = im.get("url") or ""
             bilgi = {a: im[a] for a in ("alt", "credit", "license", "sourceUrl", "width", "height") if im.get(a)}
@@ -66,3 +89,5 @@ liste.write_text("[\n" + ",\n".join(json.dumps(s, ensure_ascii=False) for s in s
 eksik = [k["image"]["file"] for s in seriler for k in s["cards"] if not (hedef.parent / k["image"]["file"]).exists()]
 print(f"{len(seriler)} seri, {sum(len(s['cards']) for s in seriler)} kart, {len({s['topic'] for s in seriler})} konu, inmemiş görsel: {len(eksik)}")
 print("\n".join(["ATLANAN:"] + atlanan) if atlanan else "atlanan yok")
+if uyari:
+    print("\n".join(["DÜZELT:"] + uyari))

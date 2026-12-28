@@ -22,10 +22,12 @@ def satirlar(yol):
 
 
 okuma = dict(satirlar(sys.argv[1]))
-liste = Path(__file__).resolve().parent.parent / "public" / "kartlar" / "kartlar.json"
-seriler = {s["id"]: s for s in json.loads(liste.read_text("utf8"))}
-if len(sys.argv) > 2:
-    seriler.update(satirlar(sys.argv[2]))
+kok = Path(__file__).resolve().parent.parent
+seriler = {s["id"]: s for s in json.loads((kok / "public" / "kartlar" / "kartlar.json").read_text("utf8"))}
+veritabani = dict(satirlar(sys.argv[2])) if len(sys.argv) > 2 else {}
+gorunen = set((kok / "uretim" / "sayfadaki.txt").read_text("utf8").split()) | set(veritabani)
+yarim = [k for k in seriler if k not in gorunen]
+seriler.update(veritabani)
 
 okunmamis, konu, sikan, sasirtan = 0, defaultdict(Counter), [], []
 for kimlik, s in seriler.items():
@@ -45,6 +47,7 @@ for kimlik, s in seriler.items():
 ortalama = max(1, sum(len(s["cards"]) for s in seriler.values()) / max(1, len(seriler)))
 eksik = max(0, HEDEF - okunmamis)
 print("okunmamış kart:", okunmamis)
+print("yarım kalan, veritabanına konacak:", ", ".join(yarim) or "yok")
 print("yazılacak seri:", min(EN_COK_SERI, round(eksik / ortalama)))
 for ad, c in sorted(konu.items(), key=lambda x: x[1]["seri"]):
     print(f"- {ad}:", ", ".join(f"{a} {n}" for a, n in c.items()))

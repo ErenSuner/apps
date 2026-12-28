@@ -7,6 +7,7 @@ Kaydırarak okunan, şaşırtan ve öğreten Türkçe bilgi kartları. React, Ty
 - `src/depo/`: okuma kayıtlarının yeri. `depo.ts` arayüz, `yerel.ts` telefon, `claude.ts` Claude sayfasının veritabanı.
 - `public/kartlar/`: seriler ve görseller. `araclar/kartlari_al.py` listeyi üretir, `araclar/gorsel_indir.py` görselleri indirir (GitHub Actions).
 - `araclar/durum.py`: ne kadar okunduğunu ve kaç yeni seri gerektiğini söyler.
+- `uretim/`: yeni kart üretimi. `yenileme.md` zamanlanmış çalışmanın adımları, `yazim-rehberi.md` yazım kuralları, `cards/` yeni seriler, `calismalar.csv` günlük. `sayfadaki.txt` sayfanın kendi içindeki seriler, sayfa yeniden derlenince güncellenir.
 
 ```
 npm ci
