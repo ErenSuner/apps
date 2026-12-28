@@ -58,6 +58,8 @@ export class PaylasanDepo extends YerelDepo {
   constructor() {
     super();
     this.linktenAl();
+    // Link, zaten açık olan sayfada açılırsa sayfa yenilenmez; o zaman yeniden açılır.
+    addEventListener('hashchange', () => location.hash.startsWith('#al=') && location.reload());
     addEventListener('online', () => void this.gonder());
     document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && void this.gonder());
     void this.gonder();
