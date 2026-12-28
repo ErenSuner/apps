@@ -33,6 +33,9 @@ section {
 .son { background: var(--zemin); color: var(--murekkep); }
 /* Kart ekrandan uzunsa içinde doğal biçimde kayar, sonra bir sonrakine oturur. */
 section.kart { display: flex; flex-direction: column; }
+section.kart[data-boy='uzun'] .govde { scroll-snap-align: end; scroll-snap-stop: always; }
+section.kart[data-boy='az'] { height: 100%; }
+section.kart[data-boy='az'] .resim { flex-shrink: 1; }
 
 /* Fotoğrafın yeri kendi oranına göre: yatay olan bütünüyle, dikey olan ekranın yarıdan fazlasıyla görünür. */
 .resim { position: relative; flex: 1 0 calc(clamp(36cqh, 100cqw / var(--oran), 60cqh) + 7cqw); width: 100%; background: var(--golge); display: block; margin-bottom: -7cqw; overflow: hidden; }

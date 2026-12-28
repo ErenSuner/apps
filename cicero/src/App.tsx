@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import uygulama from '../uygulama.json';
 import { akisaEkle, akisKur, baslangicSirasi, birlestir, bosKayit, seriOgeleri } from './akis';
 import type { Depo } from './depo/depo';
@@ -120,20 +120,37 @@ export function App({ depo }: { depo: Depo }) {
     konumla();
   }, [ogeler, konumla]);
 
-  // Ekran boyu değişince (adres çubuğu, döndürme) aynı kartta kal.
-  useEffect(() => {
+  // Kart boylarını ölç: ekrandan belirgin uzunsa sonuna ikinci bir durak koy (hızlı kaydırma yazının sonunu
+  // atlamasın), azıcık taşıyorsa fotoğrafı kısıp tek ekrana sığdır. Ekran boyu değişince aynı kartta kal.
+  useLayoutEffect(() => {
     const el = kaydirici.current;
     if (!el) return;
-    let boy = el.clientHeight;
-    const g = new ResizeObserver(() => {
-      if (el.clientHeight === boy) return;
-      boy = el.clientHeight;
-      el.scrollTo({ top: bolum(el, aktifRef.current)?.offsetTop ?? 0, behavior: 'instant' });
+    const olc = () => {
+      const kartlar = [...el.querySelectorAll<HTMLElement>('section.kart')];
+      for (const k of kartlar) delete k.dataset.boy;
+      const fazla = kartlar.map((k) => k.offsetHeight - el.clientHeight);
+      kartlar.forEach((k, i) => {
+        if (fazla[i] > 56) k.dataset.boy = 'uzun';
+        else if (fazla[i] > 0) k.dataset.boy = 'az';
+      });
+    };
+    let boy = `${el.clientWidth}x${el.clientHeight}`;
+    const yerlestir = () => {
+      olc();
+      el.scrollTo({ top: bolum(el, hedef.current ?? aktifRef.current)?.offsetTop ?? 0, behavior: 'instant' });
       konumla();
+    };
+    olc();
+    void document.fonts?.ready.then(yerlestir);
+    const g = new ResizeObserver(() => {
+      const yeni = `${el.clientWidth}x${el.clientHeight}`;
+      if (yeni === boy) return;
+      boy = yeni;
+      yerlestir();
     });
     g.observe(el);
     return () => g.disconnect();
-  }, [ogeler === null, konumla]);
+  }, [ogeler, konumla]);
 
   const tepkiVer = useCallback(
     (seri: Seri, id: string, t: Tepki) =>
