@@ -11,6 +11,8 @@ from pathlib import Path
 kaynak = Path(sys.argv[1])
 hedef = Path(__file__).resolve().parent.parent / "public" / "kartlar"
 (hedef / "gorsel").mkdir(parents=True, exist_ok=True)
+# Kırpılınca görünmesi gereken yer: kart kimliği -> "x% y%".
+ODAK = json.loads((Path(__file__).parent / "odak.json").read_text("utf8"))
 IZINLI = "https://upload.wikimedia.org/"
 
 seriler, atlanan, kimlikler = [], [], set()
@@ -29,7 +31,9 @@ for yol in sorted((kaynak / "cards").glob("*.json")):
             kimlikler.add(kid)
             im = k["image"]
             url = im.get("url") or ""
-            bilgi = {a: im[a] for a in ("alt", "credit", "license", "sourceUrl", "width") if im.get(a)}
+            bilgi = {a: im[a] for a in ("alt", "credit", "license", "sourceUrl", "width", "height") if im.get(a)}
+            if kid in ODAK:
+                bilgi["focus"] = ODAK[kid]
             if url.startswith(IZINLI):
                 # Fotoğraf: gorsel_indir.py bu adla kaydeder.
                 gorsel = {"file": f"kartlar/gorsel/{hashlib.sha256(url.encode()).hexdigest()[:14]}.webp", "url": url}
@@ -42,6 +46,7 @@ for yol in sorted((kaynak / "cards").glob("*.json")):
                 ad = f"{hashlib.sha256(veri).hexdigest()[:14]}.svg"
                 (hedef / "gorsel" / ad).write_bytes(veri)
                 gorsel = {"file": f"kartlar/gorsel/{ad}"}
+                bilgi.setdefault("width", 800), bilgi.setdefault("height", 1000)
             else:
                 raise ValueError(f"{kid}: görsel ne Wikimedia adresi ne de çizim")
             kartlar.append({"id": kid, "title": k["title"].strip(), "body": k["body"].strip(), "image": {**gorsel, **bilgi}})

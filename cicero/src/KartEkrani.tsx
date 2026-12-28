@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { memo, useState } from 'react';
 import { Resim } from './Resim';
 import { Simge, Yuz } from './simgeler';
 import type { Kart, Seri, Tepki } from './tipler';
@@ -23,59 +23,38 @@ type Props = {
   seri: Seri;
   sira: number;
   tepki?: Tepki;
-  siradaki?: Seri;
-  onTepki(t: Tepki): void;
+  siradaki?: string;
+  yakin: boolean;
+  onTepki(seri: Seri, kartId: string, t: Tepki): void;
   onBuyut(k: Kart): void;
 };
 
-export function KartEkrani({ seri, sira, tepki, siradaki, onTepki, onBuyut }: Props) {
+/** Bütün kartların yazısı hep sayfadadır, böylece boylar değişmez; görsel yalnızca yakındakilerde yüklenir. */
+export const KartEkrani = memo(function KartEkrani({ seri, sira, tepki, siradaki, yakin, onTepki, onBuyut }: Props) {
   const kart = seri.cards[sira];
-  const govde = useRef<HTMLDivElement>(null);
-  const [bicim, setBicim] = useState<'' | 'baski' | 'dikey'>('');
   const [yuklendi, setYuklendi] = useState(false);
   const [patlama, setPatlama] = useState(0);
   const ilk = sira === 0;
   const son = sira === seri.cards.length - 1;
 
-  // Metin küçük ekrana sığmazsa punto kademeli iner; kart hiçbir zaman içten kaymaz.
-  useLayoutEffect(() => {
-    const el = govde.current;
-    if (!el) return;
-    const sigdir = () => {
-      const ekran = el.parentElement!;
-      const sinir = ekran.clientHeight * (ekran.clientHeight < 700 ? 0.72 : 0.65);
-      // Önce başlık küçülür, okunan metin en sona kalır.
-      for (let t = 0; t <= 1; t += 0.1) {
-        el.style.setProperty('--olcek', (1.06 - 0.24 * t).toFixed(3));
-        el.style.setProperty('--olcek-b', (1.06 - 0.4 * t).toFixed(3));
-        if (el.offsetHeight <= sinir) break;
-      }
-    };
-    sigdir();
-    document.fonts?.ready.then(sigdir);
-    const g = new ResizeObserver(sigdir);
-    g.observe(el.parentElement!);
-    return () => g.disconnect();
-  }, [kart.id]);
+  const oran = (kart.image.width ?? 4) / (kart.image.height ?? 3);
+  // Çizimler ve çok uzun görseller kırpılmasın diye sayfaya yapıştırılmış baskı gibi durur.
+  const baski = kart.image.license === 'Özgün çizim' || oran > 1.9 || oran < 0.5;
 
   return (
     <>
-      <button className={`resim ${bicim}`} onClick={() => onBuyut(kart)} aria-label={`Görseli büyüt: ${kart.image.alt}`}>
+      <button className={`resim${baski ? ' baski' : ''}`} style={{ '--oran': oran.toFixed(3) } as React.CSSProperties} onClick={() => onBuyut(kart)} aria-label={`Görseli büyüt: ${kart.image.alt}`}>
         <Yuz />
-        <Resim
-          gorsel={kart.image}
-          alt={kart.image.alt}
-          className={yuklendi ? 'hazir' : ''}
-          onHazir={(img) => {
-            // Çok yatay görseller kırpılmasın diye sayfaya yapıştırılmış baskı gibi durur.
-            // Dikey portrelerde yüz üsttedir, kırpma alttan yapılır.
-            const oran = img.naturalWidth / img.naturalHeight;
-            setBicim(oran > 1.62 ? 'baski' : oran < 0.9 ? 'dikey' : '');
-            setYuklendi(true);
-          }}
-        />
+        {yakin && (
+          <Resim
+            gorsel={kart.image}
+            alt={kart.image.alt}
+            className={yuklendi ? 'hazir' : ''}
+            onHazir={() => setYuklendi(true)}
+          />
+        )}
       </button>
-      <div className={`govde${ilk ? ' ilk' : ''}`} ref={govde}>
+      <div className={`govde${ilk ? ' ilk' : ''}`}>
         <svg className="kenar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
           <path d={KENARLAR[(sira + seri.id.length) % KENARLAR.length]} />
         </svg>
@@ -89,7 +68,7 @@ export function KartEkrani({ seri, sira, tepki, siradaki, onTepki, onBuyut }: Pr
         {son && siradaki && (
           <p className="sirada">
             {Simge.asagi}
-            <span>Sırada {siradaki.topic.toLocaleLowerCase('tr')} var</span>
+            <span>Sırada {siradaki.toLocaleLowerCase('tr')} var</span>
           </p>
         )}
         <div className="tepkiler" role="group" aria-label="Bu kart nasıldı?">
@@ -100,7 +79,7 @@ export function KartEkrani({ seri, sira, tepki, siradaki, onTepki, onBuyut }: Pr
               onClick={() => {
                 navigator.vibrate?.(t.id === 'sasirtti' ? [10, 40, 18] : 10);
                 if (t.id === 'sasirtti' && tepki !== t.id) setPatlama((n) => n + 1);
-                onTepki(t.id);
+                onTepki(seri, kart.id, t.id);
               }}
             >
               {Simge[t.id]}
@@ -118,4 +97,4 @@ export function KartEkrani({ seri, sira, tepki, siradaki, onTepki, onBuyut }: Pr
       </div>
     </>
   );
-}
+});

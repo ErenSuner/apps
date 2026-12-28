@@ -8,7 +8,9 @@ import { Resim } from './Resim';
 import { konuRengi } from './renkler';
 import { Simge, Yuz } from './simgeler';
 import { SoruEkrani } from './SoruEkrani';
-import type { Durum, Kart, Kayit, Oge, Seri } from './tipler';
+import type { Durum, Kart, Kayit, Oge, Seri, Tepki } from './tipler';
+
+const bolum = (el: HTMLElement, i: number) => el.children[i] as HTMLElement | undefined;
 
 const OKUNDU_MS = 1200;
 const YENILE_MS = 60 * 60 * 1000;
@@ -28,15 +30,34 @@ export function App({ depo }: { depo: Depo }) {
   const [akis, setAkis] = useState<Oge[] | null>(null);
   const [hata, setHata] = useState(false);
   const [aktif, setAktif] = useState(0);
+  const [icerde, setIcerde] = useState({ ust: true, devam: false });
   const [tekrar, setTekrar] = useState<{ ogeler: Oge[]; donus: number } | null>(null);
   const [liste, setListe] = useState(false);
   const [buyuk, setBuyuk] = useState<Kart | null>(null);
   const kaydirici = useRef<HTMLElement>(null);
   const hedef = useRef<number | null>(null);
+  const aktifRef = useRef(0);
   const guncel = useRef({ seriler, durum });
   guncel.current = { seriler, durum };
 
   const ogeler = tekrar?.ogeler ?? akis;
+
+  /** Ekranın ortasındaki kartı bulur; uzun kartın neresinde olunduğuna göre üst şeridi ve devam okunu ayarlar. */
+  const konumla = useCallback(() => {
+    const el = kaydirici.current;
+    if (!el) return;
+    const orta = el.scrollTop + el.clientHeight / 2;
+    let i = Math.min(aktifRef.current, el.children.length - 1);
+    while (i > 0 && bolum(el, i)!.offsetTop > orta) i--;
+    while (i < el.children.length - 1 && bolum(el, i + 1)!.offsetTop <= orta) i++;
+    aktifRef.current = i;
+    setAktif(i);
+    const b = bolum(el, i)!;
+    const icte = el.scrollTop - b.offsetTop;
+    const ust = icte < 60;
+    const devam = icte < 30 && b.offsetHeight - el.clientHeight > 40;
+    setIcerde((e) => (e.ust === ust && e.devam === devam ? e : { ust, devam }));
+  }, []);
 
   const yaz = useCallback(
     (id: string, degistir: (k: Kayit) => Kayit) => {
@@ -70,6 +91,7 @@ export function App({ depo }: { depo: Depo }) {
       setDurum(birlesmis);
       const a = akisKur(hepsi, birlesmis, Date.now());
       hedef.current = baslangicSirasi(a, birlesmis);
+      aktifRef.current = hedef.current;
       setAktif(hedef.current);
       setAkis(a);
     } catch {
@@ -93,13 +115,12 @@ export function App({ depo }: { depo: Depo }) {
   useEffect(() => {
     const el = kaydirici.current;
     if (!el || hedef.current === null) return;
-    el.scrollTo({ top: hedef.current * el.clientHeight, behavior: 'instant' });
+    el.scrollTo({ top: bolum(el, hedef.current)?.offsetTop ?? 0, behavior: 'instant' });
     hedef.current = null;
-  }, [ogeler]);
+    konumla();
+  }, [ogeler, konumla]);
 
   // Ekran boyu değişince (adres çubuğu, döndürme) aynı kartta kal.
-  const aktifRef = useRef(0);
-  aktifRef.current = aktif;
   useEffect(() => {
     const el = kaydirici.current;
     if (!el) return;
@@ -107,11 +128,23 @@ export function App({ depo }: { depo: Depo }) {
     const g = new ResizeObserver(() => {
       if (el.clientHeight === boy) return;
       boy = el.clientHeight;
-      el.scrollTo({ top: aktifRef.current * boy, behavior: 'instant' });
+      el.scrollTo({ top: bolum(el, aktifRef.current)?.offsetTop ?? 0, behavior: 'instant' });
+      konumla();
     });
     g.observe(el);
     return () => g.disconnect();
-  }, [ogeler === null]);
+  }, [ogeler === null, konumla]);
+
+  const tepkiVer = useCallback(
+    (seri: Seri, id: string, t: Tepki) =>
+      yaz(seri.id, (k) => {
+        const tepki = { ...k.tepki };
+        if (tepki[id] === t) delete tepki[id];
+        else tepki[id] = t;
+        return { ...k, tepki };
+      }),
+    [yaz],
+  );
 
   const simdiki = ogeler?.[Math.min(aktif, ogeler.length - 1)];
   const acik = liste || buyuk !== null;
@@ -121,10 +154,10 @@ export function App({ depo }: { depo: Depo }) {
     const { seri, sira } = simdiki;
     const z = setTimeout(() => {
       yaz(seri.id, (k) => {
-        const id = seri.cards[sira].id;
-        if (k.okunan.includes(id)) return k;
+        // Hızlı geçilen önceki kartlar da okunmuş sayılır; seri yarım kalıp durmadan geri gelmesin.
+        const okunan = seri.cards.map((c) => c.id).filter((id, i) => i <= sira || k.okunan.includes(id));
+        if (okunan.length === k.okunan.length) return k;
         const an = new Date().toISOString();
-        const okunan = [...k.okunan, id];
         const bitti = seri.cards.every((c) => okunan.includes(c.id));
         return { ...k, okunan, basladi: k.basladi ?? an, bitti: k.bitti ?? (bitti ? an : undefined) };
       });
@@ -189,36 +222,25 @@ export function App({ depo }: { depo: Depo }) {
       <main
         ref={kaydirici}
         tabIndex={-1}
-        onScroll={(e) => {
-          const el = e.currentTarget;
-          const i = Math.round(el.scrollTop / el.clientHeight);
-          if (i !== aktif) setAktif(i);
-        }}
+        onScroll={konumla}
       >
         {ogeler.map((o, i) => (
           <section
             key={anahtar(o)}
-            className={o.tip}
+            className={`${o.tip}${Math.abs(i - aktif) <= 2 ? ' yakin' : ''}`}
             style={o.tip === 'son' ? undefined : konuRengi(o.seri.topic)}
             inert={i !== aktif || acik}
             aria-label={o.tip === 'kart' ? `${o.seri.topic}, kart ${o.sira + 1}` : undefined}
           >
-            {Math.abs(i - aktif) > 2 ? null : o.tip === 'kart' ? (
+            {o.tip === 'kart' ? (
               <KartEkrani
                 seri={o.seri}
                 sira={o.sira}
+                yakin={Math.abs(i - aktif) <= 2}
                 tepki={durum[o.seri.id]?.tepki[o.seri.cards[o.sira].id]}
-                siradaki={sonrakiSeri(i)}
+                siradaki={o.sira === o.seri.cards.length - 1 ? sonrakiSeri(i)?.topic : undefined}
                 onBuyut={setBuyuk}
-                onTepki={(t) =>
-                  yaz(o.seri.id, (k) => {
-                    const id = o.seri.cards[o.sira].id;
-                    const tepki = { ...k.tepki };
-                    if (tepki[id] === t) delete tepki[id];
-                    else tepki[id] = t;
-                    return { ...k, tepki };
-                  })
-                }
+                onTepki={tepkiVer}
               />
             ) : o.tip === 'soru' ? (
               <SoruEkrani seri={o.seri} cevap={durum[o.seri.id]?.soru} onCevap={(soru) => yaz(o.seri.id, (k) => ({ ...k, soru }))} />
@@ -235,7 +257,7 @@ export function App({ depo }: { depo: Depo }) {
       </main>
 
       {simdiki && simdiki.tip !== 'son' && (
-        <nav style={konuRengi(simdiki.seri.topic)} inert={acik}>
+        <nav style={konuRengi(simdiki.seri.topic)} className={icerde.ust ? '' : 'gizli'} inert={acik}>
           <div className="konu">
             <b>{simdiki.seri.topic}</b>
             {simdiki.tip === 'kart' && (
@@ -251,6 +273,7 @@ export function App({ depo }: { depo: Depo }) {
               className="yuvarlak genis"
               onClick={() => {
                 hedef.current = tekrar.donus;
+                aktifRef.current = tekrar.donus;
                 setAktif(tekrar.donus);
                 setTekrar(null);
               }}
@@ -265,6 +288,12 @@ export function App({ depo }: { depo: Depo }) {
         </nav>
       )}
 
+      {simdiki?.tip === 'kart' && (
+        <div className={`devam${icerde.devam ? ' acik' : ''}`} style={konuRengi(simdiki.seri.topic)} aria-hidden="true">
+          {Simge.asagi}
+        </div>
+      )}
+
       {liste && (
         <Okunanlar
           seriler={seriler}
@@ -274,6 +303,7 @@ export function App({ depo }: { depo: Depo }) {
           onAc={(s) => {
             hedef.current = 0;
             setTekrar({ ogeler: seriOgeleri(s), donus: tekrar?.donus ?? aktif });
+            aktifRef.current = 0;
             setAktif(0);
             setListe(false);
           }}

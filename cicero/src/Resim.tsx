@@ -7,7 +7,7 @@ export function Resim({ gorsel, alt = '', className = '', onHazir, lazy }: { gor
   const src = asama === 0 ? gorsel.file : asama === 1 && gorsel.url?.startsWith('https://') ? gorsel.url : undefined;
   if (!src) return null;
   return (
-    <img src={src} alt={alt} className={className} decoding="async" draggable={false} loading={lazy ? 'lazy' : undefined}
+    <img src={src} style={gorsel.focus ? { objectPosition: gorsel.focus } : undefined} alt={alt} className={className} decoding="async" draggable={false} loading={lazy ? 'lazy' : undefined}
       onLoad={(e) => onHazir?.(e.currentTarget)} onError={() => setAsama((a) => a + 1)} />
   );
 }

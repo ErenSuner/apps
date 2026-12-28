@@ -1,5 +1,6 @@
-/** file: uygulamanın kendi kopyası. url: kopya yoksa denenecek Wikimedia adresi. */
-export type Gorsel = { file: string; url?: string; alt: string; credit?: string; license?: string; sourceUrl?: string };
+/** width, height: yer önceden ayrılsın diye. focus: kırpılınca görünmesi gereken yer.
+ * file: uygulamanın kendi kopyası. url: kopya yoksa denenecek Wikimedia adresi. */
+export type Gorsel = { file: string; url?: string; alt: string; credit?: string; license?: string; sourceUrl?: string; width?: number; height?: number; focus?: string };
 export type Kart = { id: string; title: string; body: string; image: Gorsel };
 export type Soru = { text: string; options: string[]; answer: number; explain: string };
 export type Seri = { id: string; topic: string; title: string; cards: Kart[]; question: Soru; sources: string[] };
