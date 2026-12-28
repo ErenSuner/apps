@@ -1,0 +1,22 @@
+/** file: uygulamanın kendi kopyası. url: kopya yoksa denenecek Wikimedia adresi. */
+export type Gorsel = { file: string; url?: string; alt: string; credit?: string; license?: string; sourceUrl?: string };
+export type Kart = { id: string; title: string; body: string; image: Gorsel };
+export type Soru = { text: string; options: string[]; answer: number; explain: string };
+export type Seri = { id: string; topic: string; title: string; cards: Kart[]; question: Soru; sources: string[] };
+
+export type Tepki = 'sasirtti' | 'biliyordum' | 'sikti';
+export type SoruCevabi = { secim: number; dogru: boolean; zaman: string };
+/** Bir serinin okuma kaydı. Depoda seri başına tek belge olarak durur. */
+export type Kayit = {
+  okunan: string[];
+  tepki: Record<string, Tepki>;
+  basladi?: string;
+  bitti?: string;
+  soru?: SoruCevabi;
+};
+export type Durum = Record<string, Kayit>;
+
+export type Oge =
+  | { tip: 'kart'; seri: Seri; sira: number }
+  | { tip: 'soru'; seri: Seri }
+  | { tip: 'son' };

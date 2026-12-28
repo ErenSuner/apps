@@ -1,0 +1,46 @@
+# sasirt-beni'yi GitHub Pages'te /apps/sasirt-beni/ altında yayınlar.
+# Bir kerelik ayar: Settings > Pages > Source > GitHub Actions.
+# Not: Pages repo başına tek site tutar. Başka uygulama da yayınlanacaksa onu da _site içine ekle.
+name: sasirt-beni yayınla
+on:
+  push:
+    branches: [main]
+    paths: ['sasirt-beni/**', '.github/workflows/sasirt-beni-yayin.yml']
+  workflow_run:
+    workflows: ['sasirt-beni görselleri indir']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.yayin.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: sasirt-beni
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: sasirt-beni/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: mkdir -p ../_site && cp -r dist ../_site/sasirt-beni
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: yayin
+        uses: actions/deploy-pages@v4

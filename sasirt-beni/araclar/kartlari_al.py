@@ -1,0 +1,47 @@
+"""Yazılan serileri denetler ve uygulamanın okuduğu tek dosyayı (public/kartlar/kartlar.json) üretir.
+
+    python3 araclar/kartlari_al.py KAYNAK_KLASORU
+
+KAYNAK_KLASORU içinde cards/*.json beklenir. Kaynağa dokunmaz. Görselleri gorsel_indir.py indirir.
+"""
+import hashlib, json, sys
+from pathlib import Path
+
+kaynak = Path(sys.argv[1])
+hedef = Path(__file__).resolve().parent.parent / "public" / "kartlar"
+(hedef / "gorsel").mkdir(parents=True, exist_ok=True)
+IZINLI = "https://upload.wikimedia.org/"
+
+seriler, atlanan, kimlikler = [], [], set()
+for yol in sorted((kaynak / "cards").glob("*.json")):
+    try:
+        s = json.loads(yol.read_text("utf8"))
+        if not isinstance(s, dict) or "cards" not in s:
+            continue
+        kartlar = []
+        for i, k in enumerate(s["cards"], 1):
+            kid = str(k.get("id") or i)
+            if not kid.startswith(s["id"]):
+                kid = f"{s['id']}-{kid}"
+            if kid in kimlikler:
+                raise ValueError(f"yinelenen kart kimliği: {kid}")
+            kimlikler.add(kid)
+            im = k["image"]
+            url = im.get("url") or ""
+            if not url.startswith(IZINLI):
+                raise ValueError(f"{kid}: görsel adresi Wikimedia değil")
+            ad = hashlib.sha256(url.encode()).hexdigest()[:14]
+            kartlar.append({"id": kid, "title": k["title"].strip(), "body": k["body"].strip(),
+                            "image": {"file": f"kartlar/gorsel/{ad}.webp", "url": url,
+                                      **{a: im[a] for a in ("alt", "credit", "license", "sourceUrl") if im.get(a)}}})
+        q = s["question"]
+        if not 0 <= q["answer"] < len(q["options"]):
+            raise ValueError("sorunun doğru şıkkı listede yok")
+        seriler.append({"id": s["id"], "topic": s["topic"], "title": s["title"], "cards": kartlar, "question": q, "sources": s.get("sources", [])})
+    except (KeyError, ValueError, TypeError) as h:
+        atlanan.append(f"{yol.name}: {h!r}")
+
+(hedef / "kartlar.json").write_text("[\n" + ",\n".join(json.dumps(s, ensure_ascii=False) for s in seriler) + "\n]\n", "utf8")
+eksik = [k["image"]["file"] for s in seriler for k in s["cards"] if not (hedef.parent / k["image"]["file"]).exists()]
+print(f"{len(seriler)} seri, {sum(len(s['cards']) for s in seriler)} kart, {len({s['topic'] for s in seriler})} konu, inmemiş görsel: {len(eksik)}")
+print("\n".join(["ATLANAN:"] + atlanan) if atlanan else "atlanan yok")

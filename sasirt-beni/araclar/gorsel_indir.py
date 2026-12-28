@@ -1,0 +1,60 @@
+"""kartlar.json içindeki, henüz inmemiş görselleri Wikimedia'dan indirip telefona göre küçültür.
+
+GitHub Actions çalıştırır (sasirt-beni-gorsel.yml). Yalnızca upload.wikimedia.org adreslerini kabul eder.
+"""
+import io, json, re, sys, time, urllib.error, urllib.request
+from pathlib import Path
+from PIL import Image, ImageOps
+
+PUBLIC = Path(__file__).resolve().parent.parent / "public"
+IZINLI = "https://upload.wikimedia.org/"
+Image.MAX_IMAGE_PIXELS = 400_000_000
+
+
+def adres(url: str) -> str:
+    """SVG'nin kendisi yerine Wikimedia'nın PNG kopyasını ister."""
+    m = re.fullmatch(r"(https://upload\.wikimedia\.org/wikipedia/[\w-]+)/(\w/\w\w)/([^/]+\.svg)", url, re.I)
+    return f"{m[1]}/thumb/{m[2]}/{m[3]}/960px-{m[3]}.png" if m else url
+
+
+def indir(url: str) -> bytes:
+    for bekle in (5, 20, 60, None):
+        try:
+            istek = urllib.request.Request(adres(url), headers={"User-Agent": "kart-gorsel-indirici/1.0 (kisisel okuma uygulamasi)"})
+            with urllib.request.urlopen(istek, timeout=60) as y:
+                if not y.url.startswith(IZINLI):
+                    raise ValueError("başka siteye yönlendirdi")
+                return y.read(80_000_000)
+        except urllib.error.HTTPError as h:
+            if h.code not in (429, 500, 502, 503) or bekle is None:
+                raise
+            time.sleep(bekle)
+    raise RuntimeError("erişilemedi")
+
+
+hata = 0
+for seri in json.loads((PUBLIC / "kartlar" / "kartlar.json").read_text("utf8")):
+    for kart in seri["cards"]:
+        im = kart["image"]
+        ad = re.fullmatch(r"kartlar/gorsel/([0-9a-f]{14}\.webp)", im["file"])
+        if not ad or not im.get("url", "").startswith(IZINLI):
+            continue
+        hedef = PUBLIC / "kartlar" / "gorsel" / ad[1]
+        if hedef.exists():
+            continue
+        try:
+            r = ImageOps.exif_transpose(Image.open(io.BytesIO(indir(im["url"]))))
+            if "A" in r.getbands() or "transparency" in r.info:
+                r = r.convert("RGBA")
+                r = Image.alpha_composite(Image.new("RGBA", r.size, "white"), r)
+            r = r.convert("RGB")
+            r.thumbnail((1100, 1300))
+            hedef.parent.mkdir(parents=True, exist_ok=True)
+            r.save(hedef, quality=76, method=6)
+            print("indi", kart["id"], r.size, hedef.stat().st_size // 1024, "KB")
+        except Exception as h:  # tek görsel yüzünden diğerleri durmasın
+            hata += 1
+            print("INMEDI", kart["id"], repr(h))
+        time.sleep(1)
+print("inmeyen:", hata)
+sys.exit(0)
