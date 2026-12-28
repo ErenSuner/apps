@@ -81,7 +81,6 @@ Konuyu hiç bilmeyen biri seriyi baştan sona, durmadan ve geri dönmeden okuyab
 - Avrupa kıyısı boyunca uzanan Arjantin karıncası süper kolonisi
 - Muskat cevizi için takas edilen Run Adası ve Manhattan
 - Zimmermann telgrafı
-- Parkes teleskobundaki gizemli sinyallerin mikrodalga fırından çıkması
 - Pioneer uzay araçlarını yavaşlatan şey
 - Savaşta tank sayısını seri numarasından tahmin etmek
 - Sıtma ile tedavi edilen hastalar ve Nobel

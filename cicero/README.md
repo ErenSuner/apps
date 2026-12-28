@@ -5,7 +5,7 @@ Kaydırarak okunan, şaşırtan ve öğreten Türkçe bilgi kartları. React, Ty
 - `uygulama.json`: görünen ad, renk, Wikimedia'ya verilen iletişim adresi. Ad yalnızca burada yazılır.
 - `src/akis.ts`: hangi serinin ne zaman geleceği, hatırlama soruları. Testi `test/` içinde.
 - `src/depo/`: okuma kayıtlarının yeri. `depo.ts` arayüz, `yerel.ts` telefon, `claude.ts` Claude sayfasının veritabanı.
-- `public/kartlar/`: seriler ve görseller. `araclar/kartlari_al.py` listeyi üretir, `araclar/gorsel_indir.py` görselleri indirir (GitHub Actions).
+- `public/kartlar/`: seriler ve görseller. `araclar/kartlari_al.py` listeyi üretir, `araclar/gorsel_bilgi.py` yazar ve lisansı doldurur, `araclar/gorsel_indir.py` görselleri indirir (GitHub Actions).
 - `araclar/durum.py`: ne kadar okunduğunu ve kaç yeni seri gerektiğini söyler.
 - `uretim/`: yeni kart üretimi. `yenileme.md` zamanlanmış çalışmanın adımları, `yazim-rehberi.md` yazım kuralları, `cards/` yeni seriler, `calismalar.csv` günlük. `sayfadaki.txt` sayfanın kendi içindeki seriler, sayfa yeniden derlenince güncellenir.
 
