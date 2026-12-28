@@ -76,11 +76,22 @@ export function ozettenDurum(ozet: Ozet): Durum {
   return d;
 }
 
+async function gonderIstek(p_cihaz: string, p_anahtar: string, p_kayitlar: Durum): Promise<boolean> {
+  const y = await fetch(`${DEPO}/rpc/okuma_gonder`, {
+    method: 'POST', keepalive: true, headers: { apikey: ANAHTAR, 'content-type': 'application/json' },
+    body: JSON.stringify({ p_cihaz, p_anahtar, p_kayitlar }),
+  });
+  if (!y.ok) throw new Error(`gönderilemedi ${y.status}`);
+  return (await y.json()) === true;
+}
+
 /** '1': yerelde de gönder, '0': yayında da gönderme, yoksa adrese bakılır. */
 function denemeMi(): boolean | undefined {
   if (location.hash === '#deneme') {
     history.replaceState(null, '', location.pathname);
     sakla(DENEME, 0);
+    // Gönderme yolu açık mı: sabit deneme cihazı tek bir uydurma kayıt yazar, sonucu konsolda görünür.
+    void gonderIstek('00000000-0000-4000-8000-000000000001', 'deneme'.repeat(8), { 'deneme-kayit': { okunan: ['deneme-kayit-1'], tepki: {} } }).then((d) => console.info('deneme kaydı', d), (h) => console.warn('deneme kaydı', h));
   }
   const d = oku<number>(DENEME);
   return d === undefined ? undefined : d === 1;
@@ -154,11 +165,7 @@ export class UygulamaDepo extends YerelDepo {
       const giden = oku<Record<string, string>>(GIDEN) ?? {};
       const { id, anahtar } = cihaz();
       for (const p_kayitlar of parcala(await this.yukle(), giden)) {
-        const y = await fetch(`${DEPO}/rpc/okuma_gonder`, {
-          method: 'POST', keepalive: true, headers: { apikey: ANAHTAR, 'content-type': 'application/json' },
-          body: JSON.stringify({ p_cihaz: id, p_anahtar: anahtar, p_kayitlar }),
-        });
-        if (!y.ok || (await y.json()) !== true) throw new Error(`gönderilemedi ${y.status}`);
+        if (!(await gonderIstek(id, anahtar, p_kayitlar))) throw new Error('kabul edilmedi');
         for (const [s, k] of Object.entries(p_kayitlar)) giden[s] = iz(JSON.stringify(k));
         sakla(GIDEN, giden);
       }

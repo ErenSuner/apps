@@ -44,15 +44,15 @@ Konuyu hiç bilmeyen biri seriyi baştan sona, durmadan ve geri dönmeden okuyab
 
 ## Görsel
 - Her kartta bir görsel. Önce gerçek fotoğraf, eski çizim ya da harita: Wikimedia Commons, NASA, ESO.
-- Yalnız kamu malı, CC0, CC BY ya da CC BY-SA. Adres, yazar ve lisansı `araclar/gorsel_bilgi.py` Commons'tan alır ve uygun olmayan lisansı geri çevirir.
+- Yalnız kamu malı, CC0, CC BY ya da CC BY-SA. Dosya adı, boyut, yazar ve lisans Commons'taki dosya sayfasından okunur, tahmin edilmez.
 - Görsel kullanılmadan önce mutlaka bakılır: o kartın kendi metninde geçen bir şeyi mi gösteriyor, alt yazısı doğru mu? Başka kartın konusunu gösteren görsel konmaz.
 - Mümkünse yatay ya da kareye yakın görsel seç. Dikeyse önemli kısım kırpılınca da görünmeli.
 - Kan, yara, ceset, dekor amaçlı marka logosu ve tanınan çizgi karakter yok.
-- Uygun fotoğraf yoksa özgün SVG çizilir: 1080x1350, sade şekiller, 3-5 renk, önemli şey üst üçte ikide. Yazı en az. Dosya images klasörüne konur, çizilince PNG'ye çevrilip bakılır (`convert dosya.svg /tmp/dosya.png`). Çevirecek araç yoksa çizim kullanılmaz, fotoğraf bulunur.
-- Commons'ta görsel ararken web aramasını commons.wikimedia.org ile sınırla ve sonuçtaki dosya adını aynen al. İki üç aday varsa hepsini sırayla yaz.
+- Uygun fotoğraf yoksa kart, fotoğrafı olan bir şeyin etrafında anlatılır ya da başka konu seçilir.
+- Commons'ta görsel ararken web aramasını commons.wikimedia.org ile sınırla.
 
 ## Dosya biçimi
-`uretim/cards/<id>.json`, seri başına bir dosya. Çizimler `uretim/images/` içinde. Dosya ancak seri tamamen bitince yazılır.
+Seri başına bir `<id>.json`. `araclar/seri_hazirla.py` denetler ve depoya konacak hale getirir.
 ```json
 {
  "id": "kisa-ve-turkce-karaktersiz",
@@ -60,20 +60,20 @@ Konuyu hiç bilmeyen biri seriyi baştan sona, durmadan ve geri dönmeden okuyab
  "title": "Serinin kısa adı",
  "cards": [
   {"id": "<seri id>-1", "title": "...", "body": "...",
-   "image": {"commons": ["File:Birinci aday.jpg", "File:İkinci aday.jpg"], "alt": "görselde ne var"}}
+   "image": {"commons": "File:Dosyanin tam adi.jpg", "width": 2129, "height": 2657, "credit": "Yazarı", "license": "CC BY 3.0", "alt": "görselde ne var"}}
  ],
  "question": {"text": "...", "options": ["","","",""], "answer": 2, "explain": "..."},
  "sources": ["https://...", "https://..."]
 }
 ```
-- Çizimde image şöyledir: `{"file": "ad.svg", "width": 1080, "height": 1350, "alt": "...", "credit": "Cicero için çizildi", "license": "Özgün çizim"}`.
-- Gerisini (`url`, `width`, `height`, `credit`, `license`, `sourceUrl`) GitHub üzerindeki iş doldurur. Uygun görsel bulamazsa `hata` yazar.
+- `width` ve `height` asıl dosyanın piksel boyutu. `license` kamu malıysa "Public domain" yazılabilir. Yazar bilinmiyorsa `credit` için koleksiyon ya da müze adı.
+- Dikey görselde önemli yer ortada değilse image içine `"focus": "50% 20%"` (soldan, üstten) eklenir.
 - `answer` sıfırdan sayılır.
 
 ## Konu seçimi
 - Konuları yay: art arda iki tarih serisi yerine araya vücut, hayvan, uzay, para, mühendislik, dil, sanat, suç gir.
 - Geri bildirim varsa: "şaşırttı" alan konuya yakın ama aynı olmayan bir şey, "biliyordum" alan alanda daha derin bir köşe, "sıktı" alan alana bir süre ara.
-- Yeni seriye başlamadan `araclar/durum.py` çıktısındaki "var olan seriler" listesine bak. Aynı olayı başka başlıkla tekrar etme.
+- Yeni seriye başlamadan `ozel.durum()` çıktısındaki "var olan seriler" listesine bak. Aynı olayı başka başlıkla tekrar etme.
 
 ## Aday fikirler (araştırılmadı, doğrulanmadan yazılmaz)
 - Hindistan'ın Meghalaya bölgesinde ağaç kökünden yaşayan köprüler
@@ -86,4 +86,4 @@ Konuyu hiç bilmeyen biri seriyi baştan sona, durmadan ve geri dönmeden okuyab
 - Sıtma ile tedavi edilen hastalar ve Nobel
 - Mısır ile Sudan'ın ikisinin de istemediği Bir Tavil
 - Çin restoranı sendromu ve bir mektubun başlattığı MSG korkusu
-- (Bir fikir kullanılınca buradan silinir, yenisi eklenebilir.)
+- (Liste kendiliğinden kısalmaz: fikir "var olan seriler" içindeyse kullanılmıştır.)

@@ -107,7 +107,7 @@ section.kart[data-boy='az'] .resim { flex-shrink: 1; }
 @keyframes sac { 0% { opacity: 1; } 60% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--a)) translateX(var(--u)) scaleX(0.4); } }
 
 /* ---- fotoğrafın üstündeki başlık şeridi ---- */
-.ust { position: absolute; z-index: 2; inset: 0 0 auto; padding: calc(10px + var(--ust-bosluk)) 14px 34px; color: #fff; background: linear-gradient(rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.4) 55%, transparent); pointer-events: none; transition: opacity 0.2s, transform 0.2s; }
+.ust { position: absolute; z-index: 2; inset: 0 0 auto; padding: calc(10px + var(--ust-bosluk)) 14px 34px; color: #fff; background: linear-gradient(rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.52) 55%, transparent); text-shadow: 0 1px 3px rgb(0 0 0 / 0.55); pointer-events: none; transition: opacity 0.2s, transform 0.2s; }
 .ust.gizli { opacity: 0; transform: translateY(-14px); visibility: hidden; transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s; }
 .adimlar { display: flex; gap: 4px; }
 .adimlar i { flex: 1; height: 3px; border-radius: 2px; background: rgb(255 255 255 / 0.38); transition: background 0.3s; }
@@ -115,7 +115,7 @@ section.kart[data-boy='az'] .resim { flex-shrink: 1; }
 .ust-satir { display: flex; align-items: center; gap: 4px; min-height: 40px; margin-top: 4px; }
 .ust-satir .ikon { margin-left: -10px; pointer-events: auto; }
 .ust-satir p { font-size: 14px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ust-satir span { margin-left: 8px; opacity: 0.8; }
+.ust-satir span { margin-left: 8px; opacity: 0.92; }
 .ikon.tek { position: absolute; z-index: 2; top: calc(10px + var(--ust-bosluk)); right: 12px; background: var(--yuzey); }
 .devam { --kagit: var(--zemin); --murek: var(--murekkep); position: absolute; z-index: 1; inset: auto 0 0; height: 64px; display: grid; place-items: end center; padding-bottom: 10px; pointer-events: none; color: var(--murek); background: linear-gradient(transparent, var(--kagit) 62%); opacity: 0; transition: opacity 0.2s; }
 .devam.renkli { --kagit: var(--alan); --murek: var(--yazi); }

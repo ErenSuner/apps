@@ -8,6 +8,8 @@ KAYNAK_KLASORU (verilmezse uretim/) içinde cards/*.json beklenir. Kaynağa doku
 import hashlib, json, sys
 from pathlib import Path
 
+from kurallar import denetle
+
 kok = Path(__file__).resolve().parent.parent
 verilen = [a for a in sys.argv[1:] if not a.startswith("--")]
 kaynak = Path(verilen[0]) if verilen else kok / "uretim"
@@ -20,21 +22,6 @@ ODAK = json.loads((Path(__file__).parent / "odak.json").read_text("utf8"))
 IZINLI = "https://upload.wikimedia.org/"
 
 seriler, atlanan, bekleyen, uyari, kimlikler = [], [], [], [], set()
-
-
-def denetle(kid: str, baslik: str, metin: str) -> None:
-    """Yazım rehberindeki sayılabilir sınırlar."""
-    paragraf, kelime = metin.count("\n\n") + 1, len(metin.split())
-    for kotu, ne in (
-        (len(baslik) > 67, f"başlık {len(baslik)} karakter"),
-        (len(metin) > 750, f"metin {len(metin)} karakter"),
-        (not 70 <= kelime <= 110, f"{kelime} kelime"),
-        (paragraf not in (2, 3), f"{paragraf} paragraf"),
-        (any(c in baslik + metin for c in "—–!"), "uzun tire ya da ünlem var"),
-    ):
-        if kotu:
-            uyari.append(f"{kid}: {ne}")
-
 
 for yol in sorted((kaynak / "cards").glob("*.json")):
     try:
@@ -51,7 +38,7 @@ for yol in sorted((kaynak / "cards").glob("*.json")):
             if kid in kimlikler:
                 raise ValueError(f"yinelenen kart kimliği: {kid}")
             kimlikler.add(kid)
-            denetle(kid, k["title"].strip(), k["body"].strip())
+            uyari += [f"{kid}: {h}" for h in denetle(k["title"].strip(), k["body"].strip())]
             im = k["image"]
             url = im.get("url") or ""
             if im.get("commons") and not url:
