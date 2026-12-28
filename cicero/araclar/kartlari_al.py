@@ -33,7 +33,7 @@ for yol in sorted((kaynak / "cards").glob("*.json")):
             ad = hashlib.sha256(url.encode()).hexdigest()[:14]
             kartlar.append({"id": kid, "title": k["title"].strip(), "body": k["body"].strip(),
                             "image": {"file": f"kartlar/gorsel/{ad}.webp", "url": url,
-                                      **{a: im[a] for a in ("alt", "credit", "license", "sourceUrl") if im.get(a)}}})
+                                      **{a: im[a] for a in ("alt", "credit", "license", "sourceUrl", "width") if im.get(a)}}})
         q = s["question"]
         if not 0 <= q["answer"] < len(q["options"]):
             raise ValueError("sorunun doğru şıkkı listede yok")

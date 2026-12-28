@@ -1,13 +1,13 @@
-# sasirt-beni'yi GitHub Pages'te /apps/sasirt-beni/ altında yayınlar.
+# cicero'yi GitHub Pages'te /apps/cicero/ altında yayınlar.
 # Bir kerelik ayar: Settings > Pages > Source > GitHub Actions.
 # Not: Pages repo başına tek site tutar. Başka uygulama da yayınlanacaksa onu da _site içine ekle.
-name: sasirt-beni yayınla
+name: cicero yayınla
 on:
   push:
     branches: [main]
-    paths: ['sasirt-beni/**', '.github/workflows/sasirt-beni-yayin.yml']
+    paths: ['cicero/**', '.github/workflows/cicero-yayin.yml']
   workflow_run:
-    workflows: ['sasirt-beni görselleri indir']
+    workflows: ['cicero görselleri indir']
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -25,7 +25,7 @@ jobs:
       url: ${{ steps.yayin.outputs.page_url }}
     defaults:
       run:
-        working-directory: sasirt-beni
+        working-directory: cicero
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,11 +34,11 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: sasirt-beni/package-lock.json
+          cache-dependency-path: cicero/package-lock.json
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - run: mkdir -p ../_site && cp -r dist ../_site/sasirt-beni
+      - run: mkdir -p ../_site && cp -r dist ../_site/cicero
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
