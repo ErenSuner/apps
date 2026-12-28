@@ -11,7 +11,7 @@ Commands run from the `cicero/` folder. WORK is a new folder in the session's wo
 2. `tail -3 uretim/calismalar.csv`. If the last line says `basladi` and is less than 2 hours old, another run is working: stop, post nothing.
 3. `db_query` on PAGE for the collections `okuma` and `seriler`, `as_file` true, `limit` 1000. Keep both files outside the clone. If `seriler` is empty and no file comes back, use an empty file.
 4. `python3 -I araclar/durum.py OKUMA_FILE SERILER_FILE`
-   - "yarım kalan" names series that an earlier run wrote but did not put in the database. Take them through step 4 first.
+   - "yarım kalan" names series that an earlier run wrote but did not put in the database. Take them through steps 3 and 4 first.
    - "yazılacak seri" is how many new series to write (at most 4). If it is 0 and nothing is half finished, stop here: no log line, no commit, no post.
 5. Add the line `ZAMAN,basladi,` to `uretim/calismalar.csv` (ZAMAN is `date -u +%FT%H:%MZ`), commit and push. If the push is rejected, pull, look at step 1.2 again and stop if another run has started.
 
