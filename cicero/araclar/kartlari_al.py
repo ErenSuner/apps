@@ -29,12 +29,22 @@ for yol in sorted((kaynak / "cards").glob("*.json")):
             kimlikler.add(kid)
             im = k["image"]
             url = im.get("url") or ""
-            if not url.startswith(IZINLI):
-                raise ValueError(f"{kid}: görsel adresi Wikimedia değil")
-            ad = hashlib.sha256(url.encode()).hexdigest()[:14]
-            kartlar.append({"id": kid, "title": k["title"].strip(), "body": k["body"].strip(),
-                            "image": {"file": f"kartlar/gorsel/{ad}.webp", "url": url,
-                                      **{a: im[a] for a in ("alt", "credit", "license", "sourceUrl", "width") if im.get(a)}}})
+            bilgi = {a: im[a] for a in ("alt", "credit", "license", "sourceUrl", "width") if im.get(a)}
+            if url.startswith(IZINLI):
+                # Fotoğraf: gorsel_indir.py bu adla kaydeder.
+                gorsel = {"file": f"kartlar/gorsel/{hashlib.sha256(url.encode()).hexdigest()[:14]}.webp", "url": url}
+            elif not url and im.get("file"):
+                # Kendi çizimimiz: kaynaktaki SVG olduğu gibi alınır, adı içeriğe bağlıdır.
+                cizim = kaynak / "images" / Path(im["file"]).name
+                if cizim.suffix != ".svg" or not cizim.is_file():
+                    raise ValueError(f"{kid}: çizim bulunamadı: {im['file']}")
+                veri = cizim.read_bytes()
+                ad = f"{hashlib.sha256(veri).hexdigest()[:14]}.svg"
+                (hedef / "gorsel" / ad).write_bytes(veri)
+                gorsel = {"file": f"kartlar/gorsel/{ad}"}
+            else:
+                raise ValueError(f"{kid}: görsel ne Wikimedia adresi ne de çizim")
+            kartlar.append({"id": kid, "title": k["title"].strip(), "body": k["body"].strip(), "image": {**gorsel, **bilgi}})
         q = s["question"]
         if not 0 <= q["answer"] < len(q["options"]):
             raise ValueError("sorunun doğru şıkkı listede yok")
