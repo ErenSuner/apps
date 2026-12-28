@@ -20,4 +20,5 @@ export type Durum = Record<string, Kayit>;
 export type Oge =
   | { tip: 'kart'; seri: Seri; sira: number }
   | { tip: 'soru'; seri: Seri }
+  | { tip: 'bitti'; seri: Seri }
   | { tip: 'son' };

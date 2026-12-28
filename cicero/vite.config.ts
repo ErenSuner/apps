@@ -22,7 +22,8 @@ function kimlik(claude: boolean): Plugin {
         let s = html
           .replaceAll('%AD%', uygulama.ad)
           .replaceAll('%ACIKLAMA%', uygulama.aciklama)
-          .replaceAll('%TEMA%', uygulama.temaRengi)
+          .replaceAll('%ACIK%', uygulama.zeminAcik)
+          .replaceAll('%KOYU%', uygulama.zeminKoyu)
           .replace('<!--pwa-->', pwa);
         // Claude sayfası kum havuzunda çalışır: modül/crossorigin yerine düz script gerekir.
         if (claude) s = s.replace(/<script type="module" crossorigin/g, '<script defer').replace(/ crossorigin/g, '');
@@ -40,8 +41,9 @@ function kimlik(claude: boolean): Plugin {
         scope: './',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: uygulama.temaRengi,
-        theme_color: uygulama.temaRengi,
+        // Açılış ekranı tek renk olabiliyor; koyu olan iki görünümde de göze batmıyor.
+        background_color: uygulama.zeminKoyu,
+        theme_color: uygulama.zeminKoyu,
         icons: [
           { src: './simge-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: './simge-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },

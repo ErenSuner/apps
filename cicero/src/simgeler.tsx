@@ -40,10 +40,34 @@ export const Simge = {
       <path d="M4 6h9L4 18h9M16.5 10H21l-4.5 6H21" />
     </svg>
   ),
-  liste: (
+  akis: (
     <svg viewBox="0 0 24 24" aria-hidden="true" {...cizgi}>
-      <rect x="4" y="4" width="11" height="14" rx="2" />
-      <path d="M18.5 8.5v11a1.5 1.5 0 0 1-1.5 1.5H8.5" />
+      <rect className="dolgu" x="5" y="6.5" width="14" height="11" rx="2.5" />
+      <path d="M8 3h8M8 21h8" />
+    </svg>
+  ),
+  kesfet: (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...cizgi}>
+      <circle className="dolgu" cx="12" cy="12" r="9" />
+      <path className="ters" d="m15.6 8.4-2 5.2-5.2 2 2-5.2z" />
+    </svg>
+  ),
+  kitaplik: (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...cizgi}>
+      <rect className="dolgu" x="3.5" y="4" width="4.6" height="16" rx="1" />
+      <rect className="dolgu" x="8.1" y="4" width="4.6" height="16" rx="1" />
+      <path className="dolgu" d="m14.6 5.4 3.5-.9a.8.8 0 0 1 1 .6l3 12.9-4.4 1.1z" />
+    </svg>
+  ),
+  ara: (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...cizgi}>
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="m15.5 15.5 5 5" />
+    </svg>
+  ),
+  geri: (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...cizgi}>
+      <path d="M20 12H5M11.5 5 4.5 12l7 7" />
     </svg>
   ),
   kapat: (

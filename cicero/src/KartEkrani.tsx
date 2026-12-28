@@ -10,16 +10,6 @@ const TEPKILER: { id: Tepki; ad: string }[] = [
   { id: 'sikti', ad: 'Sıktı' },
 ];
 
-/** Fotoğrafla renk alanı arasındaki kenar; seri içinde her kart başka biçimde. */
-const KENARLAR = [
-  'M0 12V7Q50 -5 100 7V12Z',
-  'M0 12V1L100 9V12Z',
-  'M0 12V6Q12.5 0 25 6T50 6T75 6T100 6V12Z',
-  'M0 12V9H20V6H40V3H60V6H80V9H100V12Z',
-  'M0 12V10L10 3L20 10L30 3L40 10L50 3L60 10L70 3L80 10L90 3L100 10V12Z',
-  'M0 12V2Q50 14 100 2V12Z',
-];
-
 type Props = {
   seri: Seri;
   sira: number;
@@ -35,7 +25,6 @@ export const KartEkrani = memo(function KartEkrani({ seri, sira, tepki, siradaki
   const kart = seri.cards[sira];
   const [yuklendi, setYuklendi] = useState(false);
   const [patlama, setPatlama] = useState(0);
-  const ilk = sira === 0;
   const son = sira === seri.cards.length - 1;
 
   const oran = (kart.image.width ?? 4) / (kart.image.height ?? 3);
@@ -55,10 +44,7 @@ export const KartEkrani = memo(function KartEkrani({ seri, sira, tepki, siradaki
           />
         )}
       </button>
-      <div className={`govde${ilk ? ' ilk' : ''}`}>
-        <svg className="kenar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
-          <path d={KENARLAR[(sira + seri.id.length) % KENARLAR.length]} />
-        </svg>
+      <div className="govde">
         {kart.image.credit && kart.image.credit !== 'Bilinmiyor' && <p className="kunye">{kart.image.credit}</p>}
         <div className="yazi">
           <h2>{kart.title}</h2>
@@ -69,7 +55,9 @@ export const KartEkrani = memo(function KartEkrani({ seri, sira, tepki, siradaki
         {son && siradaki && (
           <p className="sirada">
             {Simge.asagi}
-            <span>Sırada {siradaki.toLocaleLowerCase('tr')} var</span>
+            <span>
+              Sırada: <b>{siradaki}</b>
+            </span>
           </p>
         )}
         <div className="tepkiler" role="group" aria-label="Bu kart nasıldı?">

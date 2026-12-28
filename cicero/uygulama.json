@@ -2,6 +2,7 @@
   "ad": "Cicero",
   "kisaAd": "Cicero",
   "aciklama": "Kaydırarak okunan, şaşırtan ve öğreten bilgi kartları.",
-  "temaRengi": "#f15a38",
+  "zeminAcik": "#ffffff",
+  "zeminKoyu": "#141211",
   "gorselIletisim": "https://github.com/ErenSuner/apps"
 }

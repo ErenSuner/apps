@@ -1,4 +1,4 @@
-import type { Durum, Kayit } from '../tipler';
+import type { Durum, Kayit, Seri } from '../tipler';
 import type { Depo } from './depo';
 
 const ANAHTAR = 'kartlar.durum.v1';
@@ -28,5 +28,5 @@ export class YerelDepo implements Depo {
       /* gizli sekme ya da dolu depo: bellekteki kopya yeter */
     }
   }
-  yeniSeriler() {}
+  yeniSeriler(_gelince: (seriler: Seri[]) => void) {}
 }

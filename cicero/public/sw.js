@@ -50,7 +50,7 @@ self.addEventListener('activate', (e) =>
 async function agOnce(e) {
   const c = await caches.open(KABUK);
   const sayfa = e.request.mode === 'navigate';
-  const eski = () => c.match(sayfa ? './' : e.request, { ignoreSearch: true });
+  const eski = () => c.match(sayfa ? './' : e.request, { ignoreSearch: true, ignoreVary: true });
   const ag = fetch(e.request, { cache: 'no-cache' }).then((y) => {
     if (y.ok) e.waitUntil((sayfa ? sayfayiSakla(y.clone()) : c.put(e.request, y.clone())).catch(() => {}));
     return y;
@@ -62,11 +62,12 @@ async function agOnce(e) {
   if (y?.ok) return y;
   return (await eski()) ?? y ?? ag;
 }
-async function onbellekOnce(istek, ad) {
+async function onbellekOnce(istek, ad, disari = false) {
   const c = await caches.open(ad);
-  const eski = await c.match(istek);
+  const eski = await c.match(istek, { ignoreVary: true });
   if (eski) return eski;
-  const y = await fetch(istek);
+  // Başka sitedeki görsel saklanabilsin diye açık izinle istenir; olmazsa saklanmadan gösterilir.
+  const y = disari ? await fetch(istek.url, { mode: 'cors', credentials: 'omit' }).catch(() => fetch(istek)) : await fetch(istek);
   if (y.ok) {
     await c.put(istek, y.clone());
     if (ad === GORSEL) {
@@ -78,7 +79,10 @@ async function onbellekOnce(istek, ad) {
 }
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || !u.href.startsWith(self.registration.scope)) return;
+  if (e.request.method !== 'GET') return;
+  if (u.hostname === 'upload.wikimedia.org') return e.respondWith(onbellekOnce(e.request, GORSEL, true));
+  if (u.hostname.endsWith('.supabase.co') && u.pathname === '/rest/v1/seriler') return e.respondWith(agOnce(e));
+  if (!u.href.startsWith(self.registration.scope)) return;
   if (u.pathname.includes('/kartlar/gorsel/')) e.respondWith(onbellekOnce(e.request, GORSEL));
   else if (u.pathname.includes('/assets/')) e.respondWith(onbellekOnce(e.request, KABUK));
   else e.respondWith(agOnce(e));
