@@ -1,9 +1,10 @@
-# Kart listesi değişince eksik görselleri Wikimedia'dan indirip aynı dala ekler.
+# Kart listesi ya da uretim/ değişince görsel bilgilerini doldurur, listeyi kurar, eksik görselleri
+# Wikimedia'dan indirip aynı dala ekler.
 name: cicero görselleri indir
 on:
   push:
     branches: ['claude/**', main]
-    paths: ['cicero/public/kartlar/kartlar.json', 'cicero/araclar/gorsel_indir.py']
+    paths: ['cicero/public/kartlar/kartlar.json', 'cicero/uretim/cards/**', 'cicero/uretim/images/**', 'cicero/araclar/gorsel_*.py']
 permissions:
   contents: write
 concurrency:
@@ -18,12 +19,14 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install pillow==11.3.0
+      - run: python -u cicero/araclar/gorsel_bilgi.py
+      - run: python -u cicero/araclar/kartlari_al.py
       - run: python -u cicero/araclar/gorsel_indir.py
       - name: Görselleri kaydet
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add cicero/public/kartlar/gorsel
+          git add cicero/public/kartlar cicero/uretim/cards
           git diff --cached --quiet && exit 0
           git commit -m 'cicero: kart görselleri'
           git pull --rebase origin "$GITHUB_REF_NAME"

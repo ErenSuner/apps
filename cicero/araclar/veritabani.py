@@ -6,10 +6,16 @@
 import json, sys
 from pathlib import Path
 
-public = Path(__file__).resolve().parent.parent / "public"
+kok = Path(__file__).resolve().parent.parent
+public = kok / "public"
+yeni_dosya = kok / "uretim" / "cards" / f"{Path(sys.argv[1]).name}.json"
+if yeni_dosya.is_file():
+    hata = [k["image"]["hata"] for k in json.loads(yeni_dosya.read_text("utf8"))["cards"] if k["image"].get("hata")]
+    if hata:
+        sys.exit("başka görsel seç: " + "; ".join(hata))
 seri = next((s for s in json.loads((public / "kartlar" / "kartlar.json").read_text("utf8")) if s["id"] == sys.argv[1]), None)
 if not seri:
-    sys.exit("böyle bir seri yok")
+    sys.exit("seri henüz listede yok, görsel bilgisi bekleniyor olabilir")
 dosyalar = list(dict.fromkeys(k["image"]["file"] for k in seri["cards"]))
 eksik = [d for d in dosyalar if not (public / d).is_file()]
 if eksik:

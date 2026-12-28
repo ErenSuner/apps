@@ -19,7 +19,7 @@ KORUNAN = set() if verilen else set((kok / "uretim" / "sayfadaki.txt").read_text
 ODAK = json.loads((Path(__file__).parent / "odak.json").read_text("utf8"))
 IZINLI = "https://upload.wikimedia.org/"
 
-seriler, atlanan, uyari, kimlikler = [], [], [], set()
+seriler, atlanan, bekleyen, uyari, kimlikler = [], [], [], [], set()
 
 
 def denetle(kid: str, baslik: str, metin: str) -> None:
@@ -43,7 +43,7 @@ for yol in sorted((kaynak / "cards").glob("*.json")):
             continue
         if s["id"] in KORUNAN:
             raise ValueError("bu kimlik sayfadaki eski bir serinin, başka kimlik seç")
-        kartlar = []
+        kartlar, bilgisiz = [], []
         for i, k in enumerate(s["cards"], 1):
             kid = str(k.get("id") or i)
             if not kid.startswith(s["id"]):
@@ -54,6 +54,9 @@ for yol in sorted((kaynak / "cards").glob("*.json")):
             denetle(kid, k["title"].strip(), k["body"].strip())
             im = k["image"]
             url = im.get("url") or ""
+            if im.get("commons") and not url:
+                bilgisiz.append(f"{kid}: {im.get('hata') or 'görsel bilgisi GitHub üzerinde doldurulacak'}")
+                continue
             bilgi = {a: im[a] for a in ("alt", "credit", "license", "sourceUrl", "width", "height") if im.get(a)}
             if kid in ODAK:
                 bilgi["focus"] = ODAK[kid]
@@ -73,6 +76,9 @@ for yol in sorted((kaynak / "cards").glob("*.json")):
             else:
                 raise ValueError(f"{kid}: görsel ne Wikimedia adresi ne de çizim")
             kartlar.append({"id": kid, "title": k["title"].strip(), "body": k["body"].strip(), "image": {**gorsel, **bilgi}})
+        if bilgisiz:
+            bekleyen += bilgisiz
+            continue
         q = s["question"]
         if not 0 <= q["answer"] < len(q["options"]):
             raise ValueError("sorunun doğru şıkkı listede yok")
@@ -89,5 +95,7 @@ liste.write_text("[\n" + ",\n".join(json.dumps(s, ensure_ascii=False) for s in s
 eksik = [k["image"]["file"] for s in seriler for k in s["cards"] if not (hedef.parent / k["image"]["file"]).exists()]
 print(f"{len(seriler)} seri, {sum(len(s['cards']) for s in seriler)} kart, {len({s['topic'] for s in seriler})} konu, inmemiş görsel: {len(eksik)}")
 print("\n".join(["ATLANAN:"] + atlanan) if atlanan else "atlanan yok")
+if bekleyen:
+    print("\n".join(["GÖRSEL BEKLEYEN:"] + bekleyen))
 if uyari:
     print("\n".join(["DÜZELT:"] + uyari))

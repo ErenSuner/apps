@@ -44,13 +44,12 @@ Konuyu hiç bilmeyen biri seriyi baştan sona, durmadan ve geri dönmeden okuyab
 
 ## Görsel
 - Her kartta bir görsel. Önce gerçek fotoğraf, eski çizim ya da harita: Wikimedia Commons, NASA, ESO.
-- Yalnız kamu malı, CC0, CC BY ya da CC BY-SA. Yazar, lisans ve sayfa adresi kaydedilir. "GFDL", "NC" ya da "ND" olan alınmaz.
+- Yalnız kamu malı, CC0, CC BY ya da CC BY-SA. Adres, yazar ve lisansı `araclar/gorsel_bilgi.py` Commons'tan alır ve uygun olmayan lisansı geri çevirir.
 - Görsel kullanılmadan önce mutlaka bakılır: o kartın kendi metninde geçen bir şeyi mi gösteriyor, alt yazısı doğru mu? Başka kartın konusunu gösteren görsel konmaz.
 - Mümkünse yatay ya da kareye yakın görsel seç. Dikeyse önemli kısım kırpılınca da görünmeli.
 - Kan, yara, ceset, dekor amaçlı marka logosu ve tanınan çizgi karakter yok.
 - Uygun fotoğraf yoksa özgün SVG çizilir: 1080x1350, sade şekiller, 3-5 renk, önemli şey üst üçte ikide. Yazı en az. Dosya images klasörüne konur, çizilince PNG'ye çevrilip bakılır (`convert dosya.svg /tmp/dosya.png`). Çevirecek araç yoksa çizim kullanılmaz, fotoğraf bulunur.
-- Wikimedia adresi: `https://upload.wikimedia.org/wikipedia/commons/thumb/{a}/{ab}/AD/{en}px-AD`. a ve ab, alt çizgili dosya adının md5'inin ilk hanesi ve ilk iki hanesi. En: dikeyde 960, yatayda 1280. Görsel bundan küçükse özgün adres (thumb ve en olmadan).
-- Wikimedia arka arkaya çok istekte geçici olarak kapatır. Bir seferde en çok 6 görsel aç.
+- Commons'ta görsel ararken web aramasını commons.wikimedia.org ile sınırla ve sonuçtaki dosya adını aynen al. İki üç aday varsa hepsini sırayla yaz.
 
 ## Dosya biçimi
 `uretim/cards/<id>.json`, seri başına bir dosya. Çizimler `uretim/images/` içinde. Dosya ancak seri tamamen bitince yazılır.
@@ -61,14 +60,14 @@ Konuyu hiç bilmeyen biri seriyi baştan sona, durmadan ve geri dönmeden okuyab
  "title": "Serinin kısa adı",
  "cards": [
   {"id": "<seri id>-1", "title": "...", "body": "...",
-   "image": {"file": null, "url": "https://upload.wikimedia.org/...", "width": 1280, "height": 853,
-             "alt": "görselde ne var", "credit": "yazar", "license": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:..."}}
+   "image": {"commons": ["File:Birinci aday.jpg", "File:İkinci aday.jpg"], "alt": "görselde ne var"}}
  ],
  "question": {"text": "...", "options": ["","","",""], "answer": 2, "explain": "..."},
  "sources": ["https://...", "https://..."]
 }
 ```
-- Çizimde `file` dosya adı, `url` null, `credit` "Cicero için çizildi", `license` "Özgün çizim", `sourceUrl` null.
+- Çizimde image şöyledir: `{"file": "ad.svg", "width": 1080, "height": 1350, "alt": "...", "credit": "Cicero için çizildi", "license": "Özgün çizim"}`.
+- Gerisini (`url`, `width`, `height`, `credit`, `license`, `sourceUrl`) GitHub üzerindeki iş doldurur. Uygun görsel bulamazsa `hata` yazar.
 - `answer` sıfırdan sayılır.
 
 ## Konu seçimi

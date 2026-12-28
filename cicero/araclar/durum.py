@@ -26,7 +26,7 @@ kok = Path(__file__).resolve().parent.parent
 seriler = {s["id"]: s for s in json.loads((kok / "public" / "kartlar" / "kartlar.json").read_text("utf8"))}
 veritabani = dict(satirlar(sys.argv[2])) if len(sys.argv) > 2 else {}
 gorunen = set((kok / "uretim" / "sayfadaki.txt").read_text("utf8").split()) | set(veritabani)
-yarim = [k for k in seriler if k not in gorunen]
+yarim = sorted(({y.stem for y in (kok / "uretim" / "cards").glob("*.json")} | set(seriler)) - gorunen)
 seriler.update(veritabani)
 
 okunmamis, konu, sikan, sasirtan = 0, defaultdict(Counter), [], []
