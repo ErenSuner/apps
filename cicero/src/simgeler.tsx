@@ -1,17 +1,22 @@
-/** Uygulamanın yüzü: şaşırmış yıldız. Bilerek harf içermez, ad değişince aynı kalır. */
+const PAPYON = 'M45.5 76 30.5 68.5 29.5 70V88L30.5 89.5 45.5 82H54.5L69.5 89.5 70.5 88V70L69.5 68.5 54.5 76Z';
+
+const MUHUR = Array.from({ length: 16 }, (_, i) => [50 + 40 * Math.sin((i * Math.PI) / 8), 50 - 40 * Math.cos((i * Math.PI) / 8)]);
+
+/** Uygulamanın yüzü: papyonlu, şaşırmış bir mühür. Ankara'daki uşak casus Cicero'dan geliyor. */
 export function Yuz({ mutsuz = false }: { mutsuz?: boolean }) {
-  const uc = Array.from({ length: 24 }, (_, i) => {
-    const r = i % 2 ? 36 : 48;
-    const a = (i / 24) * Math.PI * 2;
-    return `${(50 + r * Math.sin(a)).toFixed(1)},${(50 - r * Math.cos(a)).toFixed(1)}`;
-  }).join(' ');
   return (
     <svg className="yuz" viewBox="0 0 100 100" aria-hidden="true">
-      <polygon points={uc} fill="currentColor" strokeLinejoin="round" stroke="currentColor" strokeWidth="4" />
+      <g fill="currentColor">
+        <circle cx="50" cy="50" r="42" />
+        {MUHUR.map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r="9" />
+        ))}
+      </g>
       <g className="yuz-ic">
-        <circle cx="38" cy="43" r="6" />
-        <circle cx="62" cy="43" r="6" />
-        {mutsuz ? <rect x="40" y="61" width="20" height="5" rx="2.5" /> : <ellipse cx="50" cy="64" rx="7" ry="9" />}
+        <circle cx="38" cy="38" r="6" />
+        <circle cx="62" cy="38" r="6" />
+        {mutsuz ? <rect x="41" y="54" width="18" height="5" rx="2.5" /> : <ellipse cx="50" cy="56" rx="6" ry="7.5" />}
+        <path d={PAPYON} />
       </g>
     </svg>
   );

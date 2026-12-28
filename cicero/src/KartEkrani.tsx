@@ -45,7 +45,7 @@ export function KartEkrani({ seri, sira, tepki, siradaki, onTepki, onBuyut }: Pr
       const ekran = el.parentElement!;
       for (let o = 1.08; o >= 0.74; o -= 0.04) {
         el.style.setProperty('--olcek', o.toFixed(2));
-        if (el.offsetHeight <= ekran.clientHeight * 0.65) break;
+        if (el.offsetHeight <= ekran.clientHeight * (ekran.clientHeight < 700 ? 0.72 : 0.65)) break;
       }
     };
     sigdir();

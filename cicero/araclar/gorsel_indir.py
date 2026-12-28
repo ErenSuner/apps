@@ -11,7 +11,11 @@ IZINLI = "https://upload.wikimedia.org/"
 Image.MAX_IMAGE_PIXELS = 400_000_000
 
 
-UA = "cicero-card-images/1.0 (non-commercial personal reading app; python-urllib)"
+# Wikimedia otomatik istemcilerden iletişim adresi ister: https://w.wiki/4wJS
+ILETISIM = json.loads((PUBLIC.parent / "uygulama.json").read_text("utf8")).get("gorselIletisim")
+if not ILETISIM:
+    sys.exit("uygulama.json içinde gorselIletisim boş; indirme yapılmadı")
+UA = f"cicero-card-images/1.0 ({ILETISIM}) python-urllib"
 
 
 def adresler(url: str, genislik: int) -> list[str]:
@@ -37,7 +41,7 @@ def indir(url: str, genislik: int) -> bytes:
             except urllib.error.HTTPError as h:
                 son = h
                 bekle = h.headers.get("Retry-After", "")
-                print("  ", h.code, h.reason, "retry-after:", bekle, a[-60:], h.read(200))
+                print("  ", h.code, h.reason, "retry-after:", bekle, a[-60:])
                 if h.code == 429:
                     time.sleep(min(int(bekle) if bekle.isdigit() else 8, 30))
     raise son or RuntimeError("erişilemedi")
@@ -66,6 +70,6 @@ for seri in json.loads((PUBLIC / "kartlar" / "kartlar.json").read_text("utf8")):
         except Exception as h:  # tek görsel yüzünden diğerleri durmasın
             hata += 1
             print("INMEDI", kart["id"], repr(h))
-        time.sleep(1)
+        time.sleep(2)
 print("inmeyen:", hata)
 sys.exit(0)
