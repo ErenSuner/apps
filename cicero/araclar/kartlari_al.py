@@ -1,8 +1,9 @@
 """Yazılan serileri denetler ve uygulamanın okuduğu tek dosyayı (public/kartlar/kartlar.json) üretir.
 
-    python3 araclar/kartlari_al.py KAYNAK_KLASORU
+    python3 araclar/kartlari_al.py KAYNAK_KLASORU [--bastan]
 
-KAYNAK_KLASORU içinde cards/*.json beklenir. Kaynağa dokunmaz. Görselleri gorsel_indir.py indirir.
+KAYNAK_KLASORU içinde cards/*.json beklenir. Kaynağa dokunmaz. Önceden alınmış seriler kalır;
+--bastan verilirse liste yalnızca kaynaktakilerden yeniden kurulur. Görselleri gorsel_indir.py indirir.
 """
 import hashlib, json, sys
 from pathlib import Path
@@ -41,7 +42,12 @@ for yol in sorted((kaynak / "cards").glob("*.json")):
     except (KeyError, ValueError, TypeError) as h:
         atlanan.append(f"{yol.name}: {h!r}")
 
-(hedef / "kartlar.json").write_text("[\n" + ",\n".join(json.dumps(s, ensure_ascii=False) for s in seriler) + "\n]\n", "utf8")
+liste = hedef / "kartlar.json"
+if liste.exists() and "--bastan" not in sys.argv:
+    gelen = {s["id"]: s for s in seriler}
+    eski = [gelen.pop(s["id"], s) for s in json.loads(liste.read_text("utf8"))]
+    seriler = eski + list(gelen.values())
+liste.write_text("[\n" + ",\n".join(json.dumps(s, ensure_ascii=False) for s in seriler) + "\n]\n", "utf8")
 eksik = [k["image"]["file"] for s in seriler for k in s["cards"] if not (hedef.parent / k["image"]["file"]).exists()]
 print(f"{len(seriler)} seri, {sum(len(s['cards']) for s in seriler)} kart, {len({s['topic'] for s in seriler})} konu, inmemiş görsel: {len(eksik)}")
 print("\n".join(["ATLANAN:"] + atlanan) if atlanan else "atlanan yok")

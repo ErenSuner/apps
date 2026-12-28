@@ -74,7 +74,7 @@ export function KartEkrani({ seri, sira, tepki, siradaki, onTepki, onBuyut }: Pr
         <svg className="kenar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
           <path d={KENARLAR[(sira + seri.id.length) % KENARLAR.length]} />
         </svg>
-        {kart.image.credit && <p className="kunye">{kart.image.credit}</p>}
+        {kart.image.credit && kart.image.credit !== 'Bilinmiyor' && <p className="kunye">{kart.image.credit}</p>}
         <div className="yazi">
           <h2>{kart.title}</h2>
           {kart.body.split(/\n+/).map((p, i) => (
