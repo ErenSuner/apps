@@ -14,6 +14,7 @@ const RENKLER: Renk[] = [
 
 const KONULAR: [RegExp, number][] = [
   [/hayali dünya/i, 5],
+  [/sevilen kitap/i, 7],
   [/çizgi/i, 4],
   [/animasyon/i, 2],
   [/oyun/i, 6],

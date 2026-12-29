@@ -27,7 +27,8 @@ export function oneriSec(seriler: Seri[], diziler: Dizi[], durum: Durum, an: num
   const hepsi: Oneri[] = [
     ...diziler.filter((d) => !diziBasladi(d, durum) && seriler.some((s) => s.dizi === d.id)).map((is) => ({ tip: 'dizi', is }) as const),
     ...seriler.filter((s) => !s.dizi && !durum[s.id]?.basladi && !durum[s.id]?.gecildi).map((is) => ({ tip: 'seri', is }) as const),
-  ].filter((o) => durum[o.is.id]?.begeni !== -1);
+    // Ağırlığı 1 olan yan bilgiler burada önerilmez; akışta ve Keşfet'te durur.
+  ].filter((o) => durum[o.is.id]?.begeni !== -1 && (o.is.agirlik ?? 2) > 1);
   const kayit = (o: Oneri) => durum[o.is.id]?.oneri;
   const elenen = hepsi.filter((o) => eskidi(kayit(o), an)).map((o) => o.is.id);
   const dinlenen = (o: Oneri) => elenen.includes(o.is.id) || (!!kayit(o)?.elendi && an - Date.parse(kayit(o)!.elendi!) < DINLENME);
@@ -44,9 +45,9 @@ export function oneriSec(seriler: Seri[], diziler: Dizi[], durum: Durum, an: num
   };
   const okunanKonular = new Set(seriler.filter((s) => durum[s.id]?.basladi).map((s) => s.topic));
   const ayri = (o: Oneri) => !secilen.some((x) => x.is.topic === o.is.topic);
-  // Yeni gelen dizi hemen görünsün: en başa geçer, gerekirse sondaki öneri yerini verir. Uygulama açıkken ekrandaki dizi değişmez.
+  // Yeni gelen temel bir dizi hemen görünsün: en başa geçer, gerekirse sondaki öneri yerini verir. Uygulama açıkken ekrandaki dizi değişmez.
   const sonDizi = secilen.reduce((t, o) => (o.tip === 'dizi' && (o.is.eklendi ?? '') > t ? o.is.eklendi! : t), '');
-  const dizi = (!gosterilen.length || !sonDizi) && sirali.find((o) => o.tip === 'dizi' && !dinlenen(o) && (!sonDizi || (o.is.eklendi ?? '') > sonDizi));
+  const dizi = (!gosterilen.length || !sonDizi) && sirali.find((o) => o.tip === 'dizi' && !dinlenen(o) && (!sonDizi || (o.is.agirlik === 3 && (o.is.eklendi ?? '') > sonDizi)));
   if (dizi) {
     sirali.splice(sirali.indexOf(dizi), 1);
     secilen.unshift(dizi);

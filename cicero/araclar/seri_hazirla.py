@@ -57,7 +57,7 @@ def gorsel(kid: str, im: dict) -> dict:
 
 KONULAR = ("Mitoloji", "Destanlar", "Efsaneler", "Din ve kutsal metinler", "Tarih", "Atatürk ve Cumhuriyet", "Siyaset tarihi", "Edebiyat", "Masallar",
            "Sanat", "Müzik", "Felsefe", "Bilim", "Doğa ve canlılar", "İnsan vücudu", "Beyin ve davranış", "İcatlar ve teknoloji",
-           "Film ve dizi dünyası", "Hayali dünyalar", "Çizgi roman", "Animasyon", "Oyunlar", "Popüler müzik", "Popüler kültür", "Dil ve kültür", "Yemek", "Para ve insan", "Coğrafya ve yerler")
+           "Film ve dizi dünyası", "Hayali dünyalar", "Animasyon", "Sevilen kitaplar", "Oyunlar", "Popüler müzik", "Popüler kültür", "Dil ve kültür", "Yemek", "Para ve insan", "Coğrafya ve yerler")
 
 degistir = "--degistir" in sys.argv
 yol = Path(next(a for a in sys.argv[1:] if not a.startswith("--")))

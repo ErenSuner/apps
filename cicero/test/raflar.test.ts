@@ -6,7 +6,7 @@ test('her konu doğru rafa gider', () => {
     'Destanlar ve efsaneler': ['Destanlar', 'Mitoloji', 'Efsaneler', 'Masallar'],
     'Din ve düşünce': ['Din ve kutsal metinler', 'Felsefe'],
     Sanat: ['Sanat', 'Müzik', 'Sanat ve dolandırıcılık'],
-    'Popüler kültür': ['Popüler kültür', 'Film ve dizi dünyası', 'Hayali dünyalar', 'Çizgi roman', 'Animasyon', 'Oyunlar', 'Popüler müzik'],
+    'Popüler kültür': ['Popüler kültür', 'Film ve dizi dünyası', 'Hayali dünyalar', 'Çizgi roman', 'Animasyon', 'Sevilen kitaplar', 'Oyunlar', 'Popüler müzik'],
     'Edebiyat ve dil': ['Edebiyat', 'Dil ve kültür'],
     'Bilim ve canlılar': ['Bilim', 'Doğa ve canlılar', 'Doğa ve tarih', 'Hayvanlar', 'İnsan vücudu', 'Beyin ve davranış', 'İcatlar ve teknoloji', 'Mühendislik', 'Uzay'],
     Tarih: ['Tarih', 'Atatürk ve Cumhuriyet', 'Siyaset tarihi'],
