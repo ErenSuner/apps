@@ -1,0 +1,384 @@
+[
+ {
+  "id": "osmanli-matbaa",
+  "agirlik": 3,
+  "durum": "uygun",
+  "ozet": "Matbaanın Osmanlı'ya neden geç yayıldığını ve herkesin bildiği yasağın neden tartışmalı olduğunu öğreneceksin.",
+  "hatirla": [
+   {
+    "soru": "Osmanlı'da matbaa neden geç yayıldı?",
+    "cevap": "Kesin bir yasaktan çok, işleyen el yazması düzeni, az sayıda okur ve basması zor bitişik harfler yüzünden."
+   },
+   {
+    "soru": "Osmanlı'da ilk Türkçe matbaayı kim kurdu?",
+    "cevap": "İbrahim Müteferrika, Müslüman olmuş bir Macar."
+   }
+  ]
+ },
+ {
+  "id": "haiti-ozgurluk-borcu",
+  "agirlik": 3,
+  "durum": "uygun",
+  "ozet": "Köleliği kendi yıkan ilk ülkenin özgürlüğü için neden para ödediğini ve bunun bugüne etkisini öğreneceksin.",
+  "hatirla": [
+   {
+    "soru": "Haiti bağımsızlığını kazandığı halde Fransa'ya neden para ödedi?",
+    "cevap": "Limanında savaş gemileri bekliyordu ve kimse onu tanımıyordu. Ödeme, tanınmanın bedeli oldu."
+   },
+   {
+    "soru": "Haiti'yi tarihte özel yapan şey nedir?",
+    "cevap": "Kölelerin ayaklanıp kendi devletini kurduğu yer olması."
+   }
+  ]
+ },
+ {
+  "id": "iskorbut-unutulan-care",
+  "agirlik": 3,
+  "durum": "uygun",
+  "ozet": "Bir hastalığın çaresinin nasıl bulunup sonra unutulduğunu ve ilk ilaç deneylerinden birini öğreneceksin.",
+  "hatirla": [
+   {
+    "soru": "Denizciler neden iskorbüt oluyordu?",
+    "cevap": "Uzun yolculukta taze meyve sebze yiyemedikleri, yani C vitamini alamadıkları için."
+   },
+   {
+    "soru": "İngiliz donanması bulduğu çareyi nasıl kaybetti?",
+    "cevap": "Limonu, neden işe yaradığını bilmeden C vitamini az olan misket limonuyla değiştirdi."
+   }
+  ]
+ },
+ {
+  "id": "guano-savasi",
+  "agirlik": 2,
+  "durum": "uygun",
+  "ozet": "Kuş dışkısı için neden adalar işgal edildiğini ve bugün yediğimiz yemeğin havadan nasıl geldiğini öğreneceksin.",
+  "hatirla": [
+   {
+    "soru": "19. yüzyılda kuş dışkısı neden çok değerliydi?",
+    "cevap": "Hasatla topraktan eksilen azotu geri veriyordu, yani en iyi gübreydi."
+   },
+   {
+    "soru": "Guanonun yerini ne aldı?",
+    "cevap": "Azotu havadan çeken fabrika gübresi. Bugün dünyayı besleyen de bu."
+   }
+  ]
+ },
+ {
+  "id": "laki-yanardagi",
+  "agirlik": 2,
+  "durum": "uygun",
+  "ozet": "Bir yanardağın kıtalar ötesinde nasıl kıtlık çıkardığını ve iklimle bağının nasıl fark edildiğini öğreneceksin.",
+  "hatirla": [
+   {
+    "soru": "Laki yanardağı insanları en çok nasıl öldürdü?",
+    "cevap": "Lavla değil, yaydığı zehirli gazlarla ve ardından gelen kıtlıkla."
+   },
+   {
+    "soru": "Büyük bir yanardağ patlaması havayı neden soğutur?",
+    "cevap": "Yaydığı gazlar gökyüzünde güneş ışığını kesen bir pus oluşturur."
+   }
+  ]
+ },
+ {
+  "id": "konteyner",
+  "agirlik": 2,
+  "durum": "uygun",
+  "ozet": "Dünya ticaretini neden metal bir kutunun değiştirdiğini ve bazı limanları nasıl bitirdiğini öğreneceksin.",
+  "hatirla": [
+   {
+    "soru": "Konteyneri devrim yapan asıl şey neydi?",
+    "cevap": "Herkesin aynı ölçü ve kilitte anlaşması. Kutu gemiden trene hiç açılmadan geçiyor."
+   },
+   {
+    "soru": "Konteynerden önce yük gemiye nasıl konurdu?",
+    "cevap": "İşçiler tarafından tek tek, elle. Bu yüzden taşımak pahalı ve yavaştı."
+   }
+  ]
+ },
+ {
+  "id": "rosenhan-deneyi",
+  "agirlik": 2,
+  "durum": "uygun",
+  "ozet": "Psikiyatriyi sarsan ünlü deneyi ve sonradan deneyin kendisinin neden sorgulandığını öğreneceksin.",
+  "hatirla": [
+   {
+    "soru": "Rosenhan deneyinde hastaneye yatan sağlıklı insanlar neden fark edilmedi?",
+    "cevap": "Teşhis konduktan sonra yaptıkları her şey hastalık belirtisi sayıldı."
+   },
+   {
+    "soru": "Rosenhan deneyine bugün neden temkinli bakılıyor?",
+    "cevap": "Sonradan yapılan araştırma, verilerin ve katılımcıların bir kısmını doğrulayamadı."
+   }
+  ]
+ },
+ {
+  "id": "sahte-vermeer",
+  "agirlik": 2,
+  "durum": "uygun",
+  "ozet": "Büyük sanat uzmanlarının sahte bir tabloya neden kandığını ve ressamın kendini nasıl kurtardığını okuyacaksın.",
+  "hatirla": [
+   {
+    "soru": "Uzmanlar sahte Vermeer tablosuna neden kandı?",
+    "cevap": "Bulmayı umdukları şeye uyuyordu. Beklenti, şüphenin önüne geçti."
+   },
+   {
+    "soru": "Ressam Van Meegeren neden kendi sahtekârlığını kanıtladı?",
+    "cevap": "Nazilere milli hazine satmakla suçlanıyordu. Tablonun sahte olduğunu göstererek kurtuldu."
+   }
+  ]
+ },
+ {
+  "id": "nikaragua-isaret-dili",
+  "agirlik": 2,
+  "durum": "uygun",
+  "ozet": "Çocukların sıfırdan nasıl bir dil kurduğunu ve bunun dilin doğası hakkında ne söylediğini öğreneceksin.",
+  "hatirla": [
+   {
+    "soru": "Nikaragua'da sıfırdan doğan işaret dilini kim düzenli bir dile çevirdi?",
+    "cevap": "Okula sonradan gelen küçük çocuklar. Hazır işaretleri kurala bağladılar."
+   },
+   {
+    "soru": "Bir dilin doğması için en çok ne gerekiyor?",
+    "cevap": "Öğretmen değil, konuşacak başka insanlar."
+   }
+  ]
+ },
+ {
+  "id": "kus-dili",
+  "agirlik": 2,
+  "durum": "uygun",
+  "ozet": "Giresun'da Türkçenin ıslıkla nasıl konuşulduğunu ve beynin bunu nasıl anladığını öğreneceksin.",
+  "hatirla": [
+   {
+    "soru": "Islıkla konuşulan Türkçe neden Giresun'un dağlarında ortaya çıktı?",
+    "cevap": "Islık vadide bağırmaktan çok daha uzağa gidiyor, yamaçtan yamaca haber taşıyor."
+   },
+   {
+    "soru": "Kuş dili ayrı bir dil mi?",
+    "cevap": "Hayır, Türkçenin ıslıkla söylenmiş hali."
+   }
+  ]
+ },
+ {
+  "id": "yilan-baligi",
+  "agirlik": 2,
+  "durum": "uygun",
+  "ozet": "Aristoteles'ten Freud'a kadar herkesi yenen bir bilmeceyi, yılan balığının nereden geldiğini öğreneceksin.",
+  "hatirla": [
+   {
+    "soru": "Avrupa'daki yılan balıkları nerede doğuyor?",
+    "cevap": "Atlas Okyanusu'ndaki Sargasso Denizi'nde. Oradan nehirlere geliyor, ölmeden önce geri dönüyorlar."
+   },
+   {
+    "soru": "Yılan balığının doğum yeri nasıl bulundu?",
+    "cevap": "Schmidt, larvaların gittikçe küçüldüğü yöne doğru yıllarca denizi taradı."
+   }
+  ]
+ },
+ {
+  "id": "bal-kilavuzu",
+  "agirlik": 2,
+  "durum": "uygun",
+  "ozet": "Yabani bir kuşun insanlarla neden ortaklık kurduğunu ve bu ortaklığın ne kadar eski olduğunu öğreneceksin.",
+  "hatirla": [
+   {
+    "soru": "Bal kılavuzu kuşu insanlara neden arı kovanı gösteriyor?",
+    "cevap": "Yeri biliyor ama kovanı açamıyor. İnsan açınca balmumu ona kalıyor."
+   },
+   {
+    "soru": "Bal kılavuzunu çağıran sesler neden bölgeden bölgeye değişiyor?",
+    "cevap": "Her topluluğun kendi çağrısı var, kuş da yaşadığı yerin çağrısını tanıyor."
+   }
+  ]
+ },
+ {
+  "id": "korgoru",
+  "agirlik": 2,
+  "durum": "uygun",
+  "ozet": "Göremeyen bir insanın engellerden nasıl kaçtığını ve bilincin görmekten ayrı bir şey olduğunu öğreneceksin.",
+  "hatirla": [
+   {
+    "soru": "Kör görüşü olan biri engellerden nasıl kaçabiliyor?",
+    "cevap": "Bilince ulaşmayan başka görme yolları bedeni yönlendirmeye devam ediyor."
+   },
+   {
+    "soru": "Kör görüş bize bilinç hakkında ne öğretiyor?",
+    "cevap": "Görmek ile gördüğünü bilmek beyinde ayrı işler."
+   }
+  ]
+ },
+ {
+  "id": "kendi-ikizi",
+  "agirlik": 2,
+  "durum": "uygun",
+  "ozet": "Bir insanın nasıl iki ayrı DNA taşıyabildiğini ve annelerin çocuklarından ne sakladığını öğreneceksin.",
+  "hatirla": [
+   {
+    "soru": "Bir insan nasıl iki ayrı DNA taşıyabilir?",
+    "cevap": "Anne karnında iki embriyo birleşip tek beden olursa."
+   },
+   {
+    "soru": "Hamilelikten sonra annenin bedeninde ne kalabiliyor?",
+    "cevap": "Çocuğunun hücreleri. On yıllar sonra bile bulunabiliyorlar."
+   }
+  ]
+ },
+ {
+  "id": "vanilya",
+  "agirlik": 2,
+  "durum": "uygun",
+  "ozet": "Vanilyayı bütün dünyaya yayan buluşun sahibi olan köle çocuğu ve neden karşılığını alamadığını öğreneceksin.",
+  "hatirla": [
+   {
+    "soru": "Vanilya Meksika dışında neden uzun süre meyve vermedi?",
+    "cevap": "Çiçeğini dölleyen arılar orada yaşamıyordu."
+   },
+   {
+    "soru": "Vanilyayı elle döllemenin yolunu kim buldu?",
+    "cevap": "Réunion adasında köle olan 12 yaşındaki Edmond Albius."
+   }
+  ]
+ },
+ {
+  "id": "roma-betonu",
+  "agirlik": 2,
+  "durum": "uygun",
+  "ozet": "Roma yapılarının iki bin yıl nasıl ayakta kaldığını ve bugünkü betondan neden farklı olduğunu öğreneceksin.",
+  "hatirla": [
+   {
+    "soru": "Roma betonu çatlayınca nasıl kendini onarıyor?",
+    "cevap": "İçindeki kireç topakları sızan suyla çözülüp çatlağı dolduruyor."
+   },
+   {
+    "soru": "Romalılar deniz içinde sertleşen betonu neyle yapıyordu?",
+    "cevap": "Kireç ve deniz suyuna yanardağ külü katarak."
+   }
+  ]
+ },
+ {
+  "id": "canli-kok-kopruler",
+  "agirlik": 2,
+  "durum": "uygun",
+  "ozet": "Hindistan'da köprülerin neden yapılmayıp yetiştirildiğini ve eskidikçe nasıl güçlendiğini öğreneceksin.",
+  "hatirla": [
+   {
+    "soru": "Meghalaya'da köprüler neden ağaç kökünden büyütülüyor?",
+    "cevap": "Dünyanın en yağışlı yeri, tahta çabuk çürüyor. Canlı kök çürümüyor."
+   },
+   {
+    "soru": "Kök köprüler neden yıllar geçtikçe güçleniyor?",
+    "cevap": "Ağaç yaşadıkça kökler kalınlaşıyor ve birbirine kaynaşıyor."
+   }
+  ]
+ },
+ {
+  "id": "kayip-nufus-sayimi",
+  "agirlik": 2,
+  "durum": "yeniden",
+  "ozet": "Stalin'in bir nüfus sayımını neden yasakladığını ve gerçeği söyleyenlere ne olduğunu öğreneceksin.",
+  "hatirla": [
+   {
+    "soru": "Stalin 1937 nüfus sayımını neden gizletti?",
+    "cevap": "Rakamlar, inkâr ettiği milyonlarca ölümü gösteriyordu."
+   },
+   {
+    "soru": "Sovyetler'de 1930'larda milyonlarca insan neden öldü?",
+    "cevap": "Zorla ortak çiftliklere geçirilen köylerde büyük bir kıtlık çıktı."
+   }
+  ]
+ },
+ {
+  "id": "cicero-sahte-sterlin",
+  "agirlik": 2,
+  "durum": "yeniden",
+  "ozet": "İkinci Dünya Savaşı'nda tarafsız Türkiye'nin neden casus merkezine döndüğünü öğreneceksin.",
+  "hatirla": [
+   {
+    "soru": "Ankara, İkinci Dünya Savaşı'nda neden casuslarla doluydu?",
+    "cevap": "Türkiye tarafsızdı, İngiliz ve Alman elçilikleri aynı şehirde yan yanaydı."
+   },
+   {
+    "soru": "Almanlar İngiltere'ye neden sahte sterlin saçmak istedi?",
+    "cevap": "Paraya duyulan güveni yıkıp ülkeyi içeriden sarsmak için."
+   }
+  ]
+ },
+ {
+  "id": "hanoi-fareler",
+  "agirlik": 2,
+  "durum": "yeniden",
+  "ozet": "İyi niyetli bir ödülün neden ters teptiğini, yöneticilerin bugün de düştüğü bir tuzağı öğreneceksin.",
+  "hatirla": [
+   {
+    "soru": "Hanoi'de fare kuyruğuna verilen ödül neden ters tepti?",
+    "cevap": "Az fareyi değil çok kuyruğu ödüllendirdiği için insanlar fare yetiştirdi."
+   }
+  ]
+ },
+ {
+  "id": "stradivarius-testi",
+  "agirlik": 1,
+  "durum": "yeniden",
+  "ozet": "Stradivarius kemanlarının neden bu kadar pahalı olduğunu ve farkın gerçekten duyulup duyulmadığını öğreneceksin."
+ },
+ {
+  "id": "tren-tekerlegi",
+  "agirlik": 1,
+  "durum": "uygun",
+  "ozet": "Trenin direksiyon olmadan virajı nasıl döndüğünü ve rayda nasıl kaldığını öğreneceksin."
+ },
+ {
+  "id": "azorian-denizalti",
+  "agirlik": 1,
+  "durum": "yeniden",
+  "ozet": "Soğuk Savaş'ın en büyük casusluk işlerinden birini ve \"ne doğrularız ne yalanlarız\" sözünü öğreneceksin."
+ },
+ {
+  "id": "cin-lokantasi-sendromu",
+  "agirlik": 1,
+  "durum": "geri",
+  "ozet": "Bir çeşninin adının tek bir mektupla nasıl kötüye çıktığını öğreneceksin."
+ },
+ {
+  "id": "citicorp-gokdeleni",
+  "agirlik": 1,
+  "durum": "geri",
+  "ozet": "Bir gökdelenin hatasının nasıl fark edildiğini ve gizlice nasıl onarıldığını öğreneceksin."
+ },
+ {
+  "id": "moresnet",
+  "agirlik": 1,
+  "durum": "geri",
+  "ozet": "Paylaşılamayan bir maden yüzünden doğan küçük bir ülkenin hikâyesini öğreneceksin."
+ },
+ {
+  "id": "gece-neden-karanlik",
+  "agirlik": 1,
+  "durum": "geri",
+  "ozet": "Gecenin karanlık olmasının evrenin başlangıcı hakkında ne söylediğini öğreneceksin."
+ },
+ {
+  "id": "venera-venus",
+  "agirlik": 1,
+  "durum": "geri",
+  "ozet": "Venüs'e inen araçların başına neler geldiğini öğreneceksin."
+ },
+ {
+  "id": "parkes-mikrodalga",
+  "agirlik": 1,
+  "durum": "geri",
+  "ozet": "Bir teleskobu yıllarca şaşırtan sinyalin nereden çıktığını öğreneceksin."
+ },
+ {
+  "id": "guguk-yumurtasi",
+  "agirlik": 1,
+  "durum": "geri",
+  "ozet": "Küçük bir hesap hatasının bir casusu nasıl ele verdiğini öğreneceksin."
+ },
+ {
+  "id": "telgraf-hack-1834",
+  "agirlik": 1,
+  "durum": "geri",
+  "ozet": "Elektrikten önceki haberleşme ağının nasıl kandırıldığını öğreneceksin."
+ }
+]
