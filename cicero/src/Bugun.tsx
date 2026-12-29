@@ -66,7 +66,7 @@ export function Bugun({ acik, durum, seriler, diziler, oneriler, soruSayisi, sir
       {suren && (
         <button className="suren" style={konuRengi(suren.d.topic)} onClick={() => onBolum(suren.b!.id)}>
           <span className="suren-resim">
-            <Resim gorsel={suren.d.kapak} className={gorselSinifi(suren.d.kapak)} />
+            <Resim kucuk gorsel={suren.d.kapak} className={gorselSinifi(suren.d.kapak)} />
           </span>
           <span className="suren-yazi">
             <small>

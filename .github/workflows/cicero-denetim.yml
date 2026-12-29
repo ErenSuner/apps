@@ -1,0 +1,16 @@
+# Yayındaki hikâyeleri denetler: görseller açılıyor mu, dizilerin bölümleri tam mı.
+name: cicero denetim
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['cicero/araclar/denetim.py', '.github/workflows/cicero-denetim.yml']
+permissions:
+  contents: read
+jobs:
+  denetle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 cicero/araclar/denetim.py

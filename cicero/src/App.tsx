@@ -348,7 +348,7 @@ export function App({ depo }: { depo: Depo }) {
         {gorulen.map((s) => (
           <div key={s} className={`kap${sekme === s ? '' : ' gizli'}`} inert={sekme !== s}>
             {s === 'diziler' ? (
-              <Diziler diziler={diziler} durum={durum} onAc={diziAc} />
+              <Diziler diziler={diziler} seriler={seriler} durum={durum} onAc={diziAc} />
             ) : s === 'kesfet' ? (
               <Kesfet seriler={seriler} diziler={diziler} durum={durum} gunun={gunun} onAc={hikayeAc} onDizi={diziAc} />
             ) : (

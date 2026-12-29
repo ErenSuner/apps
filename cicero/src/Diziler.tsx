@@ -9,46 +9,76 @@ import type { Dizi, Durum, Gorsel, Seri } from './tipler';
 
 export const gorselSinifi = (g: Gorsel) => ((g.width ?? 4) / (g.height ?? 3) < 0.95 ? 'dikey' : '');
 
-/** Büyük eserlerin listesi: başlananlar üstte, son okunan en önde. */
-export function Diziler({ diziler, durum, onAc }: { diziler: Dizi[]; durum: Durum; onAc(d: Dizi): void }) {
-  const son = (d: Dizi) => d.bolumler.reduce((t, b) => (durum[b.id]?.basladi && durum[b.id].basladi! > t ? durum[b.id].basladi! : t), '');
-  const suren = (d: Dizi) => diziBasladi(d, durum) && diziOkunan(d, durum) < d.bolumler.length;
-  const sirali = [...diziler].sort((a, b) => Number(suren(b)) - Number(suren(a)) || son(b).localeCompare(son(a)) || (b.eklendi ?? '').localeCompare(a.eklendi ?? ''));
+const COK = 5;
+
+/** Bir dizinin kapağı: "genis" olunca tam enli, değilse ızgarada dik afiş. */
+function DiziKarti({ dizi, durum, seriler, genis, onAc }: { dizi: Dizi; durum: Durum; seriler: Seri[]; genis: boolean; onAc(d: Dizi): void }) {
+  const n = diziOkunan(dizi, durum);
+  const toplam = dizi.bolumler.length;
+  const hazir = dizi.bolumler.filter((b) => seriler.some((s) => s.id === b.id)).length;
+  const suruyor = diziBasladi(dizi, durum) && n < toplam;
+  return (
+    <button className={`hikaye${genis ? ' genis' : ''}`} style={konuRengi(dizi.topic)} onClick={() => onAc(dizi)}>
+      <span className="kapak-resmi">
+        <Resim kucuk={!genis} gorsel={dizi.kapak} className={gorselSinifi(dizi.kapak)} lazy />
+        {!genis && n > 0 && (
+          <span className="ilerleme">
+            <i style={{ width: `${(n / toplam) * 100}%` }} />
+          </span>
+        )}
+      </span>
+      <span className="hikaye-yazi">
+        <small>{genis ? `${dizi.topic}, ${toplam} bölüm` : `${toplam} bölüm`}</small>
+        <b>{dizi.title}</b>
+        {genis &&
+          (suruyor ? (
+            <span className="dizi-yol">
+              <span className="ilerleme">
+                <i style={{ width: `${(n / toplam) * 100}%` }} />
+              </span>
+              {n} bölüm okundu
+            </span>
+          ) : (
+            <span>{n ? 'Bitirdin' : dizi.ozet}</span>
+          ))}
+        {genis && hazir < toplam && !suruyor && <span className="hazir-sayi">Şimdilik {hazir} bölümü okunabiliyor</span>}
+      </span>
+    </button>
+  );
+}
+
+/** Büyük eserlerin listesi: başlananlar üstte. Çoğalınca öbürleri konularına göre raflara dizilir. */
+export function Diziler({ diziler, seriler, durum, onAc }: { diziler: Dizi[]; seriler: Seri[]; durum: Durum; onAc(d: Dizi): void }) {
+  const son = (d: Dizi) => d.bolumler.reduce((t, b) => ((durum[b.id]?.basladi ?? '') > t ? durum[b.id].basladi! : t), '');
+  const suren = diziler.filter((d) => diziBasladi(d, durum) && diziOkunan(d, durum) < d.bolumler.length).sort((a, b) => son(b).localeCompare(son(a)));
+  const kalan = diziler
+    .filter((d) => !suren.includes(d))
+    .sort((a, b) => Number(!!son(a)) - Number(!!son(b)) || (durum[b.id]?.begeni ?? 0) - (durum[a.id]?.begeni ?? 0) || (b.eklendi ?? '').localeCompare(a.eklendi ?? ''));
+  const cok = diziler.length > COK;
+  const buyuk = cok ? [...suren.slice(0, 1), ...(suren.length ? [] : kalan.slice(0, 1))] : [...suren, ...kalan];
+  const raftaki = [...suren, ...kalan].filter((d) => !buyuk.includes(d));
+  const raflar = new Map<string, Dizi[]>();
+  for (const d of raftaki) {
+    const ad = suren.includes(d) ? 'Devam ettiklerin' : d.topic;
+    raflar.set(ad, [...(raflar.get(ad) ?? []), d]);
+  }
+  const kart = (d: Dizi, genis: boolean) => <DiziKarti key={d.id} dizi={d} durum={durum} seriler={seriler} genis={genis} onAc={onAc} />;
   return (
     <div className="ekran diziler">
       <h1>Diziler</h1>
       <p className="alt-baslik">Büyük eserler ve uzun hikâyeler, bölüm bölüm.</p>
-      {sirali.map((d) => {
-        const n = diziOkunan(d, durum);
-        return (
-          <button key={d.id} className="hikaye genis" style={konuRengi(d.topic)} onClick={() => onAc(d)}>
-            <span className="kapak-resmi">
-              <Resim gorsel={d.kapak} className={gorselSinifi(d.kapak)} lazy />
-            </span>
-            <span className="hikaye-yazi">
-              <small>
-                {d.topic}, {d.bolumler.length} bölüm
-              </small>
-              <b>{d.title}</b>
-              {suren(d) ? (
-                <span className="dizi-yol">
-                  <span className="ilerleme">
-                    <i style={{ width: `${(n / d.bolumler.length) * 100}%` }} />
-                  </span>
-                  {n} bölüm okundu
-                </span>
-              ) : (
-                <span>{n ? 'Bitirdin' : d.ozet}</span>
-              )}
-            </span>
-          </button>
-        );
-      })}
+      {buyuk.map((d) => kart(d, true))}
+      {[...raflar].map(([ad, l]) => (
+        <section key={ad} className="raf">
+          <h2>{ad}</h2>
+          <div className="raf-ic">{l.map((d) => kart(d, false))}</div>
+        </section>
+      ))}
       {!diziler.length && (
         <div className="bos">
           <Yuz />
-          <h2>İlk dizi yazılıyor</h2>
-          <p>Hazır olunca burada kendiliğinden görünür.</p>
+          <h2>Diziler birazdan burada</h2>
+          <p>İnternete bağlanınca kendiliğinden gelirler.</p>
         </div>
       )}
     </div>
@@ -101,7 +131,7 @@ export function DiziSayfasi({ dizi, seriler, durum, onBolum, onBegeni, onKapat }
             <li key={b.id} className={hal} aria-current={hal === 'simdi' ? 'step' : undefined}>
               <button disabled={!s} onClick={() => onBolum(b.id)}>
                 <span className="halka">
-                  {s ? <Resim gorsel={s.cards[0].image} className={gorselSinifi(s.cards[0].image)} lazy /> : <em>{i + 1}</em>}
+                  {s ? <Resim kucuk gorsel={s.cards[0].image} className={gorselSinifi(s.cards[0].image)} lazy /> : <em>{i + 1}</em>}
                   {bitti && <span className="tik">{Simge.tamam}</span>}
                 </span>
                 <span className="halka-yazi">

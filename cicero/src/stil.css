@@ -205,6 +205,13 @@ section.bugun { height: 100%; }
 /* ---- diziler ---- */
 .alt-baslik { margin: 6px 0 18px; color: var(--soluk); }
 .diziler .hikaye + .hikaye { margin-top: 16px; }
+.hazir-sayi { font-weight: 600; opacity: 0.85; }
+.ekran section.raf { min-height: 0; overflow: visible; background: none; margin-top: 26px; }
+.raf h2 { font-size: 27px; margin-bottom: 12px; }
+.raf-ic { display: flex; gap: 12px; margin: 0 -16px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.raf-ic::-webkit-scrollbar { display: none; }
+.raf-ic .hikaye { flex: none; width: 42%; margin: 0 !important; }
+.raf-ic .hikaye:only-child { width: 60%; }
 .dizi-yol { display: flex !important; align-items: center; gap: 12px; font-weight: 600; }
 .dizi-yol .ilerleme { position: static; flex: 1; height: 6px; border-radius: 3px; overflow: hidden; background: color-mix(in oklab, var(--yazi) 20%, transparent); }
 .ekran.dizi-sayfa { padding: 0 0 calc(32px + var(--alt-bosluk)); }

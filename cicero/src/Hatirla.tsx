@@ -25,7 +25,7 @@ export function HatirlaKarti({ seri, no, kayit, onCevap, onHikaye, onSonra }: So
   return (
     <div className="hatirla">
       <button className="soru-ust" onClick={onHikaye} disabled={!onHikaye || !acik}>
-        <Resim gorsel={seri.cards[0].image} />
+        <Resim kucuk gorsel={seri.cards[0].image} />
         <span>
           Aklında mı?
           <b>{seri.title}</b>
