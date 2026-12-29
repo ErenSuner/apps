@@ -8,9 +8,16 @@ export const olanlar = (seriler: Seri[], seri: Seri) => seriler.filter((s) => s.
 
 /** Bu bölümde adı geçenler önce gelir; henüz çıkmamış kişi listede yoktur. */
 export function kisiler(dizi: Dizi, seri: Seri): { burada: Kisi[]; once: Kisi[] } {
-  const metin = seri.cards.map((k) => `${k.title} ${k.body}`).join(' ');
+  let metin = seri.cards.map((k) => `${k.title} ${k.body}`).join(' ');
   const cikan = (dizi.kisiler ?? []).filter((k) => k.bolum <= seri.sira!);
-  const burada = cikan.filter((k) => metin.includes(k.ad));
+  // Uzun ad önce aranır ve metinden düşer: "Henry Tudor" geçen yerde "Henry", "Konstantinopolis"te "Konstantin" bulunmuş sayılmaz.
+  const gecen = new Set<Kisi>();
+  for (const k of [...(dizi.kisiler ?? [])].sort((x, y) => y.ad.length - x.ad.length)) {
+    const kalan = metin.replace(new RegExp(`(?<!\\p{L})${k.ad.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\p{L})`, 'gu'), ' ');
+    if (kalan !== metin) gecen.add(k);
+    metin = kalan;
+  }
+  const burada = cikan.filter((k) => gecen.has(k));
   return { burada, once: cikan.filter((k) => !burada.includes(k)) };
 }
 
