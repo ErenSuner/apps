@@ -225,7 +225,7 @@ section.bugun { height: 100%; }
 .dizi-kapak .kunye { bottom: 10px; }
 .dizi-ust { padding: 18px 20px 20px; }
 .dizi-ust small { font-size: 15px; }
-.dizi-ust h1 { margin: 4px 0 10px; font-size: clamp(46px, 14vw, 64px); line-height: 0.92; }
+.ekran .dizi-ust h1 { margin: 4px 0 10px; font-size: clamp(46px, 14vw, 64px); line-height: 0.92; }
 .dizi-ust p { line-height: 1.42; }
 .dizi-eylem { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
 .dizi-eylem .dugme { flex: 1; min-height: 54px; border-radius: 27px; font-size: 17px; background: var(--yazi); color: var(--alan); }
