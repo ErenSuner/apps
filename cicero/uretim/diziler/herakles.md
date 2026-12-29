@@ -10,7 +10,7 @@ En güçlü kahramanın adı "Hera'nın şanı" demek. Peki ondan en çok nefret
 - Kocanın kılığında bir misafir [File:Zeus Otricoli Pio-Clementino Inv257.jpg]
 - Bir yeminle kaybedilen krallık [File:Hera Barberini Chiaramonti Inv1210.jpg]
 - Beşikteki yılanlar [File:Herakles strangling snakes Louvre G192.jpg]
-- Hera'nın şanı [File:Milky Way over Brod, Dragash – Long-Exposure Astrophotography.jpg]
+- Hera'nın şanı [File:Milky way above the kaitake range (18980375643).jpg]
 - Kaynak: https://en.wikipedia.org/wiki/Heracles, https://en.wikipedia.org/wiki/Alcmene
 
 ### 2. Yol ayrımındaki delikanlı
