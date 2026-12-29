@@ -38,7 +38,7 @@ Elfçenin gerçek bir dil gibi kurulduğunu ve Orta Dünya'nın o diller yaşas�
 
 - Çocuklar gizli dil uydurur, o durmadı [File:GOTHMOG-1.jpg]
 - Elfçenin annesi Finceydi [File:Gallen Kallela The Forging of the Sampo.jpg]
-- Bir dilin konuşanları olmalıydı [File:Tolkien Welsh is beautiful.jpg]
+- Bir dilin konuşanları olmalıydı [File:Yr Wyddfa o Harlech D.Cox W.Radclyffe.JPG]
 - Her şeyi başlatan bir tek kelime [File:Exeter Cathedral, West Front 1997 - geograph.org.uk - 2888634.jpg]
 - Kaynak: https://en.wikipedia.org/wiki/Languages_constructed_by_Tolkien, https://en.wikipedia.org/wiki/E%C3%A4rendil_and_Elwing, https://en.wikipedia.org/wiki/Kalevala
 
@@ -67,7 +67,7 @@ Orta Dünya'nın nasıl yaratıldığını ve kötülüğün o ilk şarkıya nas
 
 - Işığı taşa hapseden elf [File:HopeDiamondwithLighting2.JPG]
 - Barış içinde bir yalan dolaşıyordu [File:Morgoth by SpentaMainyu.jpg]
-- Bir örümcek dünyanın ışığını içti [File:Morgoth y Ungoliant.jpg]
+- Bir örümcek dünyanın ışığını içti [File:Pur 12 aracne (2).jpg]
 - Verilen söz, ölümden kötüydü [File:Jacques-Louis David, Le Serment des Horaces.jpg]
 - Elfler elfleri öldürdü [File:Caspar David Friedrich - Das Eismeer - Hamburger Kunsthalle - 02.jpg]
 - Kaynak: https://en.wikipedia.org/wiki/The_Silmarillion, https://en.wikipedia.org/wiki/F%C3%ABanor
@@ -97,7 +97,7 @@ Orta Dünya'nın en karanlık hikâyesini, ne yapsa yanlış giden bir kahraman�
 - Babası bir sandalyeye bağlandı [File:Akseli Gallen-Kallela - Kullervon kirous - A II 765 - Finnish National Gallery.jpg]
 - İyi niyetle attığı her adım bir mezardı [File:Turin Turambar.png]
 - Ejderha yalanı gerçeğin içine sakladı [File:Sigurd kills Fafnir by Rackham.jpg]
-- Kız kardeşini tanımadı [File:Anglachel - Gurthang - Kara Kılıç.png]
+- Kız kardeşini tanımadı [File:Akseli Gallen-Kallela - Kullervo Sets Off for War (tempera).jpg]
 - Bu hikâyenin aslı Finlandiya'da [File:Akseli Gallen-Kallela - Regretful Kullervo.jpg]
 - Kaynak: https://en.wikipedia.org/wiki/The_Children_of_H%C3%BArin, https://en.wikipedia.org/wiki/T%C3%BArin_Turambar, https://en.wikipedia.org/wiki/Kullervo
 
@@ -183,7 +183,7 @@ Yüzüğün son anda nasıl yok olduğunu ve Tolkien'in Frodo için "başarısı
 Hobbitlerin eve döndüğünde ne bulduğunu ve filmden çıkarılan bu bölümün neden önemli olduğunu öğreneceksin.
 
 - Köprüde kapı vardı [File:Philipp Jakob Loutherbourg d. J. 002.jpg]
-- Bu kez Gandalf yoktu [File:Aragorn.png]
+- Bu kez Gandalf yoktu [File:Bag End, Bilbo Baggins House, Hobbiton Movie Set, Matamata, New Zealand 2016 (50797408347).jpg]
 - Kapıdan çıkan Saruman'dı [File:Idylls of the King 10.jpg]
 - Jackson neden çıkardı, Tolkien neden yazdı [File:A view of Hobbiton from the Green Dragon Inn, Hobbiton Movie Set, Matamata, New Zealand 2016 (50796593188).jpg]
 - Bir kutu toprak [File:The Original Party Tree!, Hobbiton, New Zealand.jpg]
