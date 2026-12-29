@@ -117,6 +117,14 @@ for d in diziler:
         for k in s["cards"]:
             ayni[k["image"]["url"]].append(k["id"])
     sorun += [f"{d['id']}: aynı görsel {len(l)} kartta: {', '.join(l)}" for l in ayni.values() if len(l) > 1]
+for sema in ("extensions", "ozel"):
+    try:
+        urllib.request.urlopen(urllib.request.Request(f"{DEPO}/seriler?limit=1", headers={"apikey": ANAHTAR, "Accept-Profile": sema}), timeout=60)
+        sorun.append(f"{sema} şeması dışarıya açık")
+    except urllib.error.HTTPError as h:
+        print(f"{sema} şeması kapalı mı: {h.code} {json.load(h).get('code')}")
+        if h.code != 406:
+            sorun.append(f"{sema} şeması dışarıya açık olabilir (HTTP {h.code})")
 basliklar = collections.Counter(s["title"].lower() for s in [*seriler, *paket])
 sorun += [f"aynı başlık {n} kez: {b}" for b, n in basliklar.items() if n > 1]
 supheli = toplu_bak(list(gorseller))
