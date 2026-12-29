@@ -15,7 +15,7 @@ test('her konu doğru rafa gider', () => {
   for (const [raf, konular] of Object.entries(beklenen)) for (const k of konular) expect(rafi(k), k).toBe(raf);
 });
 
-test('son yazılanın rafı öne geçer', () => {
-  const l = raflaraDiz([{ topic: 'Tarih', eklendi: '2026-12-29T01' }, { topic: 'Oyunlar', eklendi: '2026-12-29T09' }, { topic: 'Tarih', eklendi: '2026-12-29T05' }, { topic: 'Yemek' }]);
-  expect(l.map((r) => [r.ad, r.isler.length])).toEqual([['Popüler kültür', 1], ['Tarih', 2], ['Gündelik hayat', 1]]);
+test('popüler kültür başta, öbürleri son yazılana göre', () => {
+  const l = raflaraDiz([{ topic: 'Tarih', eklendi: '2026-12-29T01' }, { topic: 'Oyunlar', eklendi: '2026-12-29T00' }, { topic: 'Bilim', eklendi: '2026-12-29T03' }, { topic: 'Tarih', eklendi: '2026-12-29T05' }, { topic: 'Yemek' }]);
+  expect(l.map((r) => [r.ad, r.isler.length])).toEqual([['Popüler kültür', 1], ['Tarih', 2], ['Bilim ve canlılar', 1], ['Gündelik hayat', 1]]);
 });

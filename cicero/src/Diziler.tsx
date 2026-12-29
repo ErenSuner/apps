@@ -3,7 +3,7 @@ import { siradakiBolum } from './akis';
 import { okunanSayisi } from './HikayeKarti';
 import { diziBasladi, diziOkunan } from './oneri';
 import { notuVar } from './KimKim';
-import { rafi } from './raflar';
+import { rafi, rafSirasi } from './raflar';
 import { konuRengi } from './renkler';
 import { Resim } from './Resim';
 import { Simge, Yuz } from './simgeler';
@@ -12,6 +12,7 @@ import type { Dizi, Durum, Gorsel, Seri } from './tipler';
 export const gorselSinifi = (g: Gorsel) => ((g.width ?? 4) / (g.height ?? 3) < 0.95 ? 'dikey' : '');
 
 const COK = 5;
+const SUREN = 'Devam ettiklerin';
 
 /** Bir dizinin kapağı: "genis" olunca tam enli, değilse ızgarada dik afiş. */
 export function DiziKarti({ dizi, durum, seriler, genis, onAc }: { dizi: Dizi; durum: Durum; seriler: Seri[]; genis: boolean; onAc(d: Dizi): void }) {
@@ -61,7 +62,7 @@ export function Diziler({ diziler, seriler, durum, onAc }: { diziler: Dizi[]; se
   const raftaki = [...suren, ...kalan].filter((d) => !buyuk.includes(d));
   const raflar = new Map<string, Dizi[]>();
   for (const d of raftaki) {
-    const ad = suren.includes(d) ? 'Devam ettiklerin' : rafi(d.topic, 'Başka seriler');
+    const ad = suren.includes(d) ? SUREN : rafi(d.topic, 'Başka seriler');
     raflar.set(ad, [...(raflar.get(ad) ?? []), d]);
   }
   const kart = (d: Dizi, genis: boolean) => <DiziKarti key={d.id} dizi={d} durum={durum} seriler={seriler} genis={genis} onAc={onAc} />;
@@ -70,7 +71,7 @@ export function Diziler({ diziler, seriler, durum, onAc }: { diziler: Dizi[]; se
       <h1>Seriler</h1>
       <p className="alt-baslik">Büyük eserler ve uzun hikâyeler, bölüm bölüm.</p>
       {buyuk.map((d) => kart(d, true))}
-      {[...raflar].map(([ad, l]) => (
+      {[...raflar].sort(([a], [b]) => Number(b === SUREN) - Number(a === SUREN) || rafSirasi(a, b)).map(([ad, l]) => (
         <section key={ad} className="raf">
           <h2>{ad}</h2>
           <div className="raf-ic">{l.map((d) => kart(d, false))}</div>
