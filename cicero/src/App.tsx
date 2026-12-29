@@ -122,11 +122,14 @@ export function App({ depo }: { depo: Depo }) {
     const g = guncel.current;
     const hepsi = birlesik(g.seriler, gelen);
     const yeniSeri = hepsi.length !== g.seriler.length;
+    // Düzeltilen hikâye de hemen yenilenir. Okunmakta olan akış kendi kopyasını taşır, o yüzden parmağın altında değişmez.
+    const surum = new Map(g.seriler.map((s) => [s.id, s.guncellendi]));
+    const duzelen = gelen.some((s) => surum.has(s.id) && surum.get(s.id) !== s.guncellendi);
     const yeniDizi = !!gelenDiziler?.length && JSON.stringify(gelenDiziler) !== JSON.stringify(g.diziler);
-    if (!yeniSeri && !yeniDizi) return;
-    if (yeniSeri) setSeriler((g.seriler = hepsi));
+    if (!yeniSeri && !yeniDizi && !duzelen) return;
+    if (yeniSeri || duzelen) setSeriler((g.seriler = hepsi));
     if (yeniDizi) setDiziler((g.diziler = gelenDiziler));
-    if (!yuklendi.current) return;
+    if (!yuklendi.current || (!yeniSeri && !yeniDizi)) return;
     onerileriSec();
     if (yeniSeri) setAkis((a) => a && { ...a, ogeler: akisaEkle(a.ogeler, hepsi, g.durum, aktif.current) });
   }, [onerileriSec]);

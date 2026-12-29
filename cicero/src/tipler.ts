@@ -26,6 +26,8 @@ export type Seri = {
   olan?: string;
   /** Depodan sonradan gelen hikâyenin eklendiği an. */
   eklendi?: string;
+  /** Depodaki son düzeltmenin anı. */
+  guncellendi?: string;
 };
 /** Dizide adı geçen kişi: metinde yazıldığı gibi adı, kim olduğu, ilk çıktığı bölüm. */
 export type Kisi = { ad: string; kim: string; bolum: number };

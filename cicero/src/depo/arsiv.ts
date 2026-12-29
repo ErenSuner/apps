@@ -81,7 +81,7 @@ const sirayla = <T,>(t: Tablo<T>) => Object.values(t).sort((a, b) => (a.eklendi 
 export function arsivdekiler(a: Arsiv): { seriler: Seri[]; diziler: Dizi[] } {
   return {
     seriler: sirayla(a.seriler)
-      .map(({ veri, eklendi }) => ({ ...veri, eklendi, cards: veri?.cards?.map((k) => ({ ...k, image: gorsel(k.image) })) }))
+      .map(({ veri, eklendi, guncellendi }) => ({ ...veri, eklendi, guncellendi, cards: veri?.cards?.map((k) => ({ ...k, image: gorsel(k.image) })) }))
       .filter(seriGecerliMi),
     diziler: sirayla(a.diziler)
       .map(({ veri, eklendi }) => ({ ...veri, eklendi, kapak: gorsel(veri?.kapak) }))
