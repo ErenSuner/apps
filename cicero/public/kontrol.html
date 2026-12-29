@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Bütün kart görsellerini uygulamadaki kırpmayla yan yana dizer; kötü kadrajı gözle bulmak için. Okuma göndermez.
-     kontrol.html?seri=ilyada  (kimliği böyle başlayanlar)   &saat=3  (son üç saatte eklenenler)   &atla=20  (ilk 20 satırı atla) -->
+     kontrol.html?seri=ilyada  (kimliği böyle başlayanlar, virgülle birden çok)   &saat=3  (son üç saatte eklenenler)   &atla=20  (ilk 20 satırı atla) -->
 <html lang="tr">
 <meta charset="utf-8" />
 <meta name="robots" content="noindex" />
@@ -23,7 +23,7 @@
   const al = async (ad) => (await fetch(`${DEPO}/${ad}?select=id,veri,guncellendi&order=eklendi&limit=1000`, { headers: { apikey: ANAHTAR } })).json();
   const [diziler, seriler] = await Promise.all([al('diziler'), al('seriler')]);
   const sinir = q.get('saat') ? Date.now() - q.get('saat') * 36e5 : 0;
-  const uyar = (x) => (!q.get('seri') || x.id.startsWith(q.get('seri'))) && Date.parse(x.guncellendi) >= sinir;
+  const uyar = (x) => (q.get('seri') ?? '').split(',').some((o) => x.id.startsWith(o)) && Date.parse(x.guncellendi) >= sinir;
   const satir = [
     ...diziler.filter(uyar).map((d) => [{ id: `${d.id} KAPAK`, title: d.veri.title, image: d.veri.kapak }]),
     ...seriler.filter(uyar).sort((a, b) => (a.veri.dizi ?? '').localeCompare(b.veri.dizi ?? '') || (a.veri.sira ?? 0) - (b.veri.sira ?? 0)).map((s) => s.veri.cards),
