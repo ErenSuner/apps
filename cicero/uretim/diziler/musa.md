@@ -43,7 +43,7 @@ Yanan ama tükenmeyen bir çalı. Ve seçilen adamın ardı ardına beş bahanes
 ### 5. Firavun'un huzurunda
 Bir çoban değneğiyle saraya girdi. En iyi büyücüler o gün taraf değiştirdi.
 
-- "Rab da kim?" [File:Abou Simbel 2004.jpg]
+- "Rab da kim?" [File:Templo de Nefertari, Abu Simbel, Egipto, 2022-04-02, DD 153.jpg]
 - Samansız kerpiç [File:Brick stamped with cartouches of Amenhotep III MET 11.215.455.jpg]
 - Yılanı yutan yılan [File:NYPL, Spencer Coll. Persian MS. 1, fol. 89r, Musa winning magic battle.jpg]
 - Taraf değiştiren uzmanlar [File:Gold Death Mask of Tutankhamun.jpg]
