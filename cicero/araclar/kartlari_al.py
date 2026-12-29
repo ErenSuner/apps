@@ -8,6 +8,7 @@ KAYNAK_KLASORU (verilmezse uretim/) içinde cards/*.json beklenir. Kaynağa doku
 import hashlib, json, sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I ile de çalışsın
 from kurallar import denetle
 
 kok = Path(__file__).resolve().parent.parent

@@ -85,9 +85,14 @@ async function gonderIstek(p_cihaz: string, p_anahtar: string, p_kayitlar: Durum
   return (await y.json()) === true;
 }
 
+/** `#deneme=ID` ile gelindiyse doğrudan açılacak hikâye. */
+export let acilacak: string | undefined;
+
 /** '1': yerelde de gönder, '0': yayında da gönderme, yoksa adrese bakılır. */
 function denemeMi(): boolean | undefined {
-  if (location.hash === '#deneme') {
+  const h = location.hash.match(/^#deneme(?:=([a-z0-9-]+))?$/);
+  if (h) {
+    acilacak = h[1];
     history.replaceState(null, '', location.pathname);
     sakla(DENEME, 0);
     // Gönderme yolu açık mı: sabit deneme cihazı tek bir uydurma kayıt yazar, sonucu konsolda görünür.

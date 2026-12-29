@@ -9,6 +9,7 @@ Dikey görselde önemli yer ortada değilse "focus": "50% 20%" eklenir. Adresler
 import hashlib, json, re, sys, urllib.parse
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I ile de çalışsın
 from kurallar import denetle
 
 KOK = Path(__file__).resolve().parent.parent

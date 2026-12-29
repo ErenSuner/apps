@@ -7,7 +7,7 @@ Meraklı, ortalama bir üniversiteli. Garip ve şaşırtan şeyler ister ama kar
 
 ## Ses
 - Akademik anlatım ile arkadaş ağzı arasında: ne ders kitabı ne sokak ağzı. Düz, akan cümle.
-- Terim kullanma. Şart olan terimi aynı cümlede açıkla ("bal küpü: saldırganı oyalayan sahte hedef").
+- Terim kullanma. Mineral, tepkime, kurum gibi adlar hikâyeye bir şey katmıyorsa hiç yazılmaz. Şart olan terimi aynı cümlede açıkla ("bal küpü: saldırganı oyalayan sahte hedef").
 - Okura görev verme: "dene, olmuyor", "düşünsene", "biliyor muydun" yok.
 - Tahmin edilebilir ve basit bilgi yok (insan kendini neden gıdıklayamaz gibi). Ölçü: ortalama bir üniversiteli bunu zaten biliyorsa yazma.
 - Çeviri kokan cümle yok. Yüksek sesle okuyunca bir Türk böyle demezse yeniden yaz.
@@ -23,6 +23,7 @@ Konuyu hiç bilmeyen biri seriyi baştan sona, durmadan ve geri dönmeden okuyab
 - Kişi, yer ve eşya kullanılmadan önce tanıtılır. "Kutunun anahtarı" demeden önce kutu, "elçi" demeden önce hangi elçi olduğu söylenir. Yabancı isim ilk geçtiğinde kim olduğu yazılır, kısaltmaların ne olduğu söylenir (KGB: Sovyet istihbaratı).
 - Mecaz ve benzetme serbest, hatta iyi. Ama dayandığı olay daha önce düz cümleyle anlatılmış olmalı. Mecazı silince bilgi kaybolmuyorsa doğru yerdedir. Bir kartta en çok bir mecaz.
 - Kart özdeyişle bitmek zorunda değil. Genel söz ancak hikâyedeki somut bir şeye bağlanıyorsa kalır.
+- Aynı şeyi iki kartta aynı sözlerle söyleme. İlk kartta söylenen, sonra ancak yeni bir ayrıntıyla döner.
 - Sebep sonuç açık yazılır: "bu yüzden", "çünkü", "ama", "sonra". Arka arkaya kopuk kısa cümle dizme.
 
 ## Seri yapısı (5 ya da 6 kart)
@@ -37,6 +38,7 @@ Konuyu hiç bilmeyen biri seriyi baştan sona, durmadan ve geri dönmeden okuyab
 ## Doğruluk
 - Her iddia, sayfası açılıp okunan bir kaynağa dayanır. Arama sonucundaki özet yetmez.
 - Seri başına en az 2 kaynak adresi. Doğrulanamayan şey yazılmaz ya da "anlatılır", "tahmin ediliyor" diye yumuşatılır.
+- Kişi adı, tarih ve sayı ikinci bir kaynaktan da doğrulanır. Kaynak "benzer" diyorsa "aynı" yazılmaz.
 - Kaynaklar çelişiyorsa çelişki söylenir (örnek: matbaa yasağı, Rosenhan deneyi, Citicorp hesabı).
 - İnternette dolaşan yıpranmış bilgiler ve efsaneler yasak. Bir efsaneyi düzeltmek serbest.
 - Metin kendi sözlerimizle yazılır, kaynaktan cümle alınmaz.

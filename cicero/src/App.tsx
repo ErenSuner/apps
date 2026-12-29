@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import uygulama from '../uygulama.json';
 import { akisaEkle, akisKur, baslangicSirasi, birlestir, bittiMi, bosKayit, gectiYaz, kalinan, kartOgeleri, okunduYaz, sirala } from './akis';
 import type { Depo } from './depo/depo';
+import { acilacak } from './depo/uygulama';
 import { seridiKarart } from './gorunum';
 import { Kesfet } from './Kesfet';
 import { Kitaplik } from './Kitaplik';
@@ -145,6 +146,13 @@ export function App({ depo }: { depo: Depo }) {
   const hikayeAc = useCallback((s: Seri, kart?: number) => {
     setOkunan((o) => ({ ogeler: [...kartOgeleri(s), { tip: 'bitti', seri: s }], baslangic: kart ?? kalinan(s, guncel.current.durum), no: (o?.no ?? 0) + 1 }));
   }, []);
+  const acildi = useRef(false);
+  useEffect(() => {
+    const s = !acildi.current && akis && seriler.find((x) => x.id === acilacak);
+    if (!s) return;
+    acildi.current = true;
+    hikayeAc(s, 0);
+  }, [akis, seriler, hikayeAc]);
   const hikayeKapat = useCallback(() => {
     const bakilan = (ogeler: Oge[]) => {
       const o = ogeler[aktif.current];
