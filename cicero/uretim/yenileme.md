@@ -32,6 +32,10 @@ Keep the names, the tone and the thread of the story. Don't tell again what an e
 - About one story in three comes from a topic with few or no stories, so that new interests can show themselves.
 - Never the topic of the last one in "son eklenen", never something in "var olan".
 
+**Others may be writing at the same time**, and the output of step 1 is only true for the moment you asked. So read the list again right before you settle on a topic, and once more right before you publish (step 5):
+`select id, coalesce(veri->>'dizi', '') dizi, veri->>'title' baslik from public.seriler order by eklendi desc;`
+If your subject is there, under any id or title, take another one. If it turns up only at step 5, leave your piece out. That is no error: finish with step 6, and name the subject in `sonuc`.
+
 ## 4. Write
 Do steps 4 and 5 for one piece at a time, so that a run that is cut short still leaves finished work.
 1. **Facts.** Every claim rests on a source page that you opened (search, then fetch), at least two sources. For an epic or a holy book, one of them is the text itself in translation. Check names, dates and numbers in a second source. Write what the source says, not a stronger version of it, and say it where accounts differ. If a page can't be opened, use another source or leave the claim out. Never go round a refusal.
@@ -47,10 +51,11 @@ Do steps 4 and 5 for one piece at a time, so that a run that is cut short still 
 1. `python3 araclar/seri_hazirla.py PATH/ID.json`. Fix what it lists under "DÜZELT" and repeat.
 2. Read it once from start to end as someone who knows nothing about the topic. Fix what would make them ask "who is this?" or "why?", take out names and terms that the story does not need, and say each thing once. Check that `alt` is right.
 3. It prints one picture address per card. Open the first one and any whose name has unusual characters. If one does not load, choose another picture.
-4. Run the SQL from the file it names, character for character. The database compares a checksum and answers "eklendi: ID", or "eklenmedi: ..." with the reason. If the text changed on the way, send it again from the file. After three tries leave it out. To correct something that this run published, run the script with `--degistir` at the end and send the new SQL.
+4. Read the list from step 3 again: the subject may have been added meanwhile. Then run the SQL from the file it names, character for character. The database compares a checksum and answers "eklendi: ID", or "eklenmedi: ..." with the reason. If the text changed on the way, send it again from the file. After three tries leave it out. To correct something that this run published, run the script with `--degistir` at the end and send the new SQL.
 5. Look at it in the app: open https://erensuner.github.io/apps/cicero/#deneme=ID with the browser and take one screenshot after about 4 seconds. It must show the first card with its picture (for a dizi, its page). Never open that address without `#deneme`, because only then does the browser send no reads. Don't take page snapshots there, they are very long. Then close the browser window.
 
 ## 6. Finish
 `update ozel.calisma set bitti = now(), sonuc = 'tamam', seriler = array['ID1','ID2'] where id = RUN;`
+- If your piece was already there ("eklenmedi: bu kimlik var", or the same subject under another id), that is not an error: write `'tamam: SUBJECT zaten vardı'` as `sonuc`.
 - If something stopped you, write `'hata: a few words'` as `sonuc`, with the ids that did get finished.
 - Post nothing on success. If `select sonuc from ozel.calisma where bitti is not null order by id desc limit 3` shows three times `hata`, post one Turkish line that says what stopped.

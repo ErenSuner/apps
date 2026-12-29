@@ -83,6 +83,7 @@ self.addEventListener('fetch', (e) => {
   if (u.hostname === 'upload.wikimedia.org') return e.respondWith(onbellekOnce(e.request, GORSEL, true));
   if (u.hostname !== self.location.hostname) return; // hikâye deposu: uygulama kendi arşivini tutar
   if (!u.href.startsWith(self.registration.scope)) return;
+  if (u.pathname.endsWith('.html')) return; // kontrol.html uygulamanın kendisi değil, saklanan sayfanın yerine geçmemeli
   if (u.pathname.includes('/kartlar/gorsel/')) e.respondWith(onbellekOnce(e.request, GORSEL));
   else if (u.pathname.includes('/assets/')) e.respondWith(onbellekOnce(e.request, KABUK));
   else e.respondWith(agOnce(e));
