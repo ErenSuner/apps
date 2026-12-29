@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { BegeniYaz } from './Begeni';
 import { Gecis } from './Gecis';
 import { HatirlaKarti } from './Hatirla';
@@ -9,6 +9,8 @@ import { konuRengi } from './renkler';
 import { Simge, Yuz } from './simgeler';
 import type { Dizi, Durum, Kart, Oge, Seri } from './tipler';
 
+/** Akış bu kadarlık parçalarla uzar. */
+const PARCA = 50;
 /** Kart bu kadar ekranda kalınca okunmuş sayılır; daha hızlı kaydırılan sayılmaz. */
 const OKUNDU_MS = 3500;
 const bolum = (el: HTMLElement, i: number) => el.children[i] as HTMLElement | undefined;
@@ -40,11 +42,16 @@ type Props = {
 /** Kartların dikey kaydırıldığı ekran. Hem ana akış hem de Keşfet'ten açılan tek hikâye bunu kullanır. */
 export function Okuyucu({ ogeler, baslangic, durum, ortulu, oneriler, dizi, bugun, onAktif, onOkundu, onGecti, onBegeni, onCevap, onBuyut, onKesfet, onAc, onKapat }: Props) {
   const [aktif, setAktif] = useState(baslangic);
-  const [icerde, setIcerde] = useState({ ust: true, devam: false });
+  /** Geri düğmesi aşağı okurken yazının üstünden çekilir, yukarı kaydırınca döner. */
+  const [geriAcik, setGeriAcik] = useState(true);
+  const sonYer = useRef(0);
+  /** Akış uzundur: yaklaşıldıkça sona eklenerek çizilir. */
+  const [sinir, setSinir] = useState(() => baslangic + PARCA);
+  const cizilen = useMemo(() => ogeler.slice(0, sinir), [ogeler, sinir]);
   const kaydirici = useRef<HTMLElement>(null);
   const aktifRef = useRef(baslangic);
 
-  /** Ekranın ortasındaki kartı bulur; uzun kartın neresinde olunduğuna göre üst şeridi ve devam okunu ayarlar. */
+  /** Ekranın ortasındaki kart. Ekran kendiliğinden hiçbir karta oturmaz, parmağın bıraktığı yerde kalır. */
   const konumla = useCallback(() => {
     const el = kaydirici.current;
     if (!el || !el.clientHeight) return;
@@ -54,45 +61,48 @@ export function Okuyucu({ ogeler, baslangic, durum, ortulu, oneriler, dizi, bugu
     while (i < el.children.length - 1 && bolum(el, i + 1)!.offsetTop <= orta) i++;
     aktifRef.current = i;
     setAktif(i);
-    const b = bolum(el, i)!;
-    const icte = el.scrollTop - b.offsetTop;
-    const ust = icte < 60;
-    const devam = icte < 30 && b.offsetHeight - el.clientHeight > 40;
-    setIcerde((e) => (e.ust === ust && e.devam === devam ? e : { ust, devam }));
+    const fark = el.scrollTop - sonYer.current;
+    if (Math.abs(fark) > 6) {
+      setGeriAcik(fark < 0 || el.scrollTop < 60);
+      sonYer.current = el.scrollTop;
+    }
   }, []);
   useEffect(() => onAktif?.(aktif), [aktif, onAktif]);
+  useEffect(() => {
+    if (aktif > sinir - PARCA / 2) setSinir((n) => n + PARCA);
+  }, [aktif, sinir]);
 
-  // Kart boylarını ölç: ekrandan belirgin uzunsa sonuna ikinci bir durak koy (hızlı kaydırma yazının sonunu
-  // atlamasın), azıcık taşıyorsa fotoğrafı kısıp tek ekrana sığdır. Ekran boyu değişince aynı kartta kal.
+  // Açılışta başlanacak karta gidilir. Ekran boyu değişince (yan çevirme, klavye) kartın aynı yerinde kalınır.
   useLayoutEffect(() => {
     const el = kaydirici.current;
     if (!el) return;
-    const olc = () => {
-      const kartlar = [...el.querySelectorAll<HTMLElement>('section.kart')];
-      for (const k of kartlar) delete k.dataset.boy;
-      const fazla = kartlar.map((k) => k.offsetHeight - el.clientHeight);
-      kartlar.forEach((k, i) => {
-        if (fazla[i] > 56) k.dataset.boy = 'uzun';
-        else if (fazla[i] > 0) k.dataset.boy = 'az';
-      });
+    const git = (i: number, oran = 0) => {
+      const b = bolum(el, i);
+      if (b) el.scrollTo({ top: b.offsetTop + oran * b.offsetHeight, behavior: 'instant' });
+      sonYer.current = el.scrollTop;
     };
+    git(aktifRef.current);
+    const ilk = el.scrollTop;
+    void document.fonts?.ready.then(() => el.scrollTop === ilk && git(aktifRef.current));
     let boy = `${el.clientWidth}x${el.clientHeight}`;
-    const yerlestir = () => {
-      olc();
-      el.scrollTo({ top: bolum(el, aktifRef.current)?.offsetTop ?? 0, behavior: 'instant' });
-      konumla();
+    let yer = { i: aktifRef.current, oran: 0 };
+    const izle = () => {
+      const b = bolum(el, aktifRef.current);
+      if (b && `${el.clientWidth}x${el.clientHeight}` === boy) yer = { i: aktifRef.current, oran: (el.scrollTop - b.offsetTop) / b.offsetHeight };
     };
-    yerlestir();
-    void document.fonts?.ready.then(yerlestir);
+    el.addEventListener('scroll', izle, { passive: true });
     const g = new ResizeObserver(() => {
       const yeni = `${el.clientWidth}x${el.clientHeight}`;
       if (yeni === boy) return;
       boy = yeni;
-      yerlestir();
+      git(yer.i, yer.oran);
     });
     g.observe(el);
-    return () => g.disconnect();
-  }, [ogeler, konumla]);
+    return () => {
+      g.disconnect();
+      el.removeEventListener('scroll', izle);
+    };
+  }, []);
 
   const simdiki = ogeler[Math.min(aktif, ogeler.length - 1)];
 
@@ -138,27 +148,27 @@ export function Okuyucu({ ogeler, baslangic, durum, ortulu, oneriler, dizi, bugu
     onGecti(seri);
     el.scrollTo({ top: bolum(el, i)?.offsetTop, behavior: 'instant' });
   }, [ogeler, onGecti]);
-  const kapakta = simdiki?.tip === 'kart' && simdiki.sira === 0;
 
   return (
     <div className="okuyucu">
       <main ref={kaydirici} tabIndex={-1} onScroll={konumla}>
-        {ogeler.map((o, i) => (
+        {cizilen.map((o, i) => (
           <section
             key={anahtar(o)}
-            className={`${o.tip}${o.tip === 'kart' && o.sira === 0 ? ' kapak' : ''}${Math.abs(i - aktif) <= 2 ? ' yakin' : ''}`}
+            className={`${o.tip}${o.tip === 'kart' && o.sira === 0 ? ' kapak' : ''}${Math.abs(i - aktif) <= 3 ? ' yakin' : ''}`}
             style={o.tip === 'son' || o.tip === 'bugun' ? undefined : konuRengi((o.tip === 'gecis' && sonraki(i)?.topic) || o.seri.topic)}
-            inert={i !== aktif || ortulu}
+            inert={Math.abs(i - aktif) > 1 || ortulu}
             aria-label={o.tip === 'kart' ? `${o.seri.title}, kart ${o.sira + 1}` : undefined}
           >
             {o.tip === 'kart' ? (
               <KartEkrani
                 seri={o.seri}
                 sira={o.sira}
-                yakin={Math.abs(i - aktif) <= 2}
+                yakin={Math.abs(i - aktif) <= 3}
                 diziAdi={o.seri.dizi ? dizi?.title : undefined}
                 begeni={durum[o.seri.dizi ?? o.seri.id]?.begeni}
                 onBuyut={onBuyut}
+                geri={!!onKapat}
                 onBegeni={onBegeni}
                 onAtla={onKapat ? undefined : atla}
               />
@@ -167,7 +177,7 @@ export function Okuyucu({ ogeler, baslangic, durum, ortulu, oneriler, dizi, bugu
             ) : o.tip === 'bugun' ? (
               bugun?.(i === aktif && !ortulu, () => ilerle(i))
             ) : o.tip === 'gecis' ? (
-              <Gecis dizi={dizi} biten={o.seri} okundu={!durum[o.seri.id]?.gecildi} sonraki={sonraki(i)} yakin={Math.abs(i - aktif) <= 2} onBasla={() => ilerle(i)} onKesfet={onKesfet} />
+              <Gecis dizi={dizi} biten={o.seri} okundu={!durum[o.seri.id]?.gecildi} sonraki={sonraki(i)} yakin={Math.abs(i - aktif) <= 3} onBasla={() => ilerle(i)} onKesfet={onKesfet} />
             ) : o.tip === 'bitti' ? (
               <HikayeSonu seri={o.seri} dizi={dizi} oneriler={oneriler ?? []} onAc={onAc} onKapat={onKapat} />
             ) : (
@@ -184,34 +194,10 @@ export function Okuyucu({ ogeler, baslangic, durum, ortulu, oneriler, dizi, bugu
         ))}
       </main>
 
-      {simdiki?.tip === 'kart' ? (
-        <header className={`ust${icerde.ust ? '' : ' gizli'}`} inert={ortulu}>
-          {onKapat && (
-            <button className="ikon" onClick={onKapat} aria-label="Geri">
-              {Simge.geri}
-            </button>
-          )}
-          <p>
-            <b>{simdiki.seri.title}</b>
-            <span className="noktalar" role="img" aria-label={`Kart ${simdiki.sira + 1}, toplam ${simdiki.seri.cards.length}`}>
-              {simdiki.seri.cards.map((k, i) => (
-                <i key={k.id} className={i === simdiki.sira ? 'burada' : i < simdiki.sira ? 'gecti' : ''} />
-              ))}
-            </span>
-          </p>
-        </header>
-      ) : (
-        onKapat && (
-          <button className="ikon tek" onClick={onKapat} aria-label="Kapat" inert={ortulu}>
-            {Simge.kapat}
-          </button>
-        )
-      )}
-
-      {simdiki?.tip === 'kart' && (
-        <div className={`devam${icerde.devam ? ' acik' : ''}${kapakta ? ' renkli' : ''}`} style={konuRengi(simdiki.seri.topic)} aria-hidden="true">
-          {Simge.asagi}
-        </div>
+      {onKapat && (
+        <button className={`ikon geri${geriAcik ? '' : ' gizli'}`} onClick={onKapat} aria-label="Geri" inert={ortulu}>
+          {Simge.geri}
+        </button>
       )}
     </div>
   );

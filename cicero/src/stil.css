@@ -57,22 +57,18 @@ small { font-size: inherit; }
 
 /* ---- akış ---- */
 .okuyucu { isolation: isolate; position: relative; height: 100%; overflow: hidden; background: var(--zemin); }
-main { container-type: size; height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; outline: none; }
+main { container-type: size; height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; outline: none; }
 main::-webkit-scrollbar, .konular::-webkit-scrollbar { display: none; }
 section {
   --kagit: var(--zemin); --murek: var(--murekkep); --dokunma: var(--yuzey);
-  position: relative; min-height: 100%; overflow: clip; scroll-snap-align: start; scroll-snap-stop: always;
+  position: relative; min-height: 100%; overflow: clip;
   background: var(--kagit); color: var(--murek);
   view-timeline: --ekran block;
 }
 /* Her hikâyenin ilk kartı konusunun renginde açılır; devamı sade zeminde okunur. */
 section.kapak { --kagit: var(--alan); --murek: var(--yazi); --dokunma: color-mix(in oklab, var(--yazi) 11%, var(--alan)); }
 .son, section.gecis, section.bitti { height: 100%; }
-/* Kart ekrandan uzunsa içinde doğal biçimde kayar, sonra bir sonrakine oturur. */
 section.kart { display: flex; flex-direction: column; }
-section.kart[data-boy='uzun'] .govde { scroll-snap-align: end; scroll-snap-stop: always; }
-section.kart[data-boy='az'] { height: 100%; }
-section.kart[data-boy='az'] .resim { flex-shrink: 1; }
 
 /* Fotoğrafın yeri kendi oranına göre: yatay olan bütünüyle, dikey olan ekranın yarıdan fazlasıyla görünür. */
 .resim { --bin: 24px; position: relative; flex: 1 0 calc(clamp(38cqh, 100cqw / var(--oran), 60cqh) + var(--bin)); width: 100%; background: var(--golge); display: block; margin-bottom: calc(-1 * var(--bin)); overflow: hidden; }
@@ -86,7 +82,7 @@ section.kart[data-boy='az'] .resim { flex-shrink: 1; }
 .resim.dikey img { object-position: 50% 8%; }
 .resim.baski img { inset: calc(var(--ust-bosluk) + 68px) 5% calc(var(--bin) + 14px); width: 90%; height: calc(100% - var(--ust-bosluk) - 82px - var(--bin)); object-fit: contain; object-position: center; filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.35)); }
 
-.govde { position: relative; flex: none; background: var(--kagit); border-radius: 24px 24px 0 0; padding: 22px max(20px, env(safe-area-inset-right)) 14px max(20px, env(safe-area-inset-left)); }
+.govde { position: relative; flex: none; background: var(--kagit); border-radius: 24px 24px 0 0; padding: 22px max(20px, env(safe-area-inset-right)) 20px max(20px, env(safe-area-inset-left)); }
 .govde h2 { font-size: clamp(30px, 8.6cqw, 40px); margin-bottom: 11px; }
 .kapak .govde h2 { font-size: clamp(34px, 10cqw, 48px); font-weight: 860; line-height: 0.96; }
 .yazi p { font-size: clamp(17px, 4.6cqw, 19px); line-height: 1.45; font-weight: 440; max-width: 34em; text-wrap: pretty; }
@@ -113,22 +109,16 @@ section.kapak .begeni [aria-pressed='true'] { background: var(--yazi); color: va
 .atla { margin-right: auto; min-height: 44px; padding: 0 16px; display: flex; align-items: center; gap: 7px; border-radius: 22px; font-size: 15px; font-weight: 650; background: var(--dokunma); }
 .atla svg { width: 17px; }
 
-/* ---- fotoğrafın üstündeki etiket: hangi hikâye, kaçıncı kart ---- */
-.ust { position: absolute; z-index: 2; top: calc(12px + var(--ust-bosluk)); left: 12px; right: 12px; display: flex; align-items: center; gap: 8px; color: #fff; pointer-events: none; transition: opacity 0.2s, transform 0.2s; }
-.ust.gizli { opacity: 0; transform: translateY(-14px); visibility: hidden; transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s; }
-.ust p, .ust .ikon { background: rgb(20 18 17 / 0.78); }
-.ust .ikon { pointer-events: auto; }
-.ust p { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 15px; border-radius: 18px; font-size: 14px; line-height: 1.25; }
+/* ---- fotoğrafın üstündeki etiket: hangi hikâye, kaçıncı kart; kartla birlikte kayar ---- */
+.ust { position: absolute; z-index: 1; top: calc(12px + var(--ust-bosluk)); left: 12px; max-width: calc(100% - 24px); display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 15px; border-radius: 18px; font-size: 14px; line-height: 1.25; color: #fff; background: rgb(20 18 17 / 0.78); pointer-events: none; }
+.ust.geriyle { left: 60px; max-width: calc(100% - 72px); }
 .ust b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .noktalar { flex: none; display: flex; align-items: center; gap: 6px; }
-.noktalar i { width: 6px; height: 6px; border-radius: 50%; background: rgb(255 255 255 / 0.32); transition: background 0.25s, transform 0.25s; }
+.noktalar i { width: 6px; height: 6px; border-radius: 50%; background: rgb(255 255 255 / 0.32); }
 .noktalar .gecti { background: rgb(255 255 255 / 0.75); }
 .noktalar .burada { background: #fff; transform: scale(1.5); }
-.ikon.tek { position: absolute; z-index: 2; top: calc(10px + var(--ust-bosluk)); right: 12px; background: var(--yuzey); }
-.devam { --kagit: var(--zemin); --murek: var(--murekkep); position: absolute; z-index: 1; inset: auto 0 0; height: 64px; display: grid; place-items: end center; padding-bottom: 10px; pointer-events: none; color: var(--murek); background: linear-gradient(transparent, var(--kagit) 62%); opacity: 0; transition: opacity 0.2s; }
-.devam.renkli { --kagit: var(--alan); --murek: var(--yazi); }
-.devam.acik { opacity: 1; }
-.devam svg { width: 24px; animation: insin 1.6s ease-in-out infinite; }
+.ikon.geri { position: absolute; z-index: 2; left: 12px; top: calc(10px + var(--ust-bosluk)); background: rgb(20 18 17 / 0.78); color: #fff; transition: opacity 0.2s, transform 0.2s; }
+.ikon.geri.gizli { opacity: 0; transform: translateY(-14px); pointer-events: none; }
 
 /* ---- iki hikâyenin arası ---- */
 section.gecis { --kagit: var(--menu); --murek: #f4f0ee; }
@@ -192,9 +182,9 @@ section.bugun { height: 100%; }
 .tekrar-cagri { padding: 12px 0 12px 18px; background: var(--yuzey); font-size: 15px; line-height: 1.3; }
 .tekrar-cagri > span { flex: 1; }
 .tekrar-cagri b { display: block; font-size: 17px; }
-.serit { flex: 1; min-height: 0; display: flex; gap: 12px; margin: 0 -16px; padding: 0 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.serit { flex: 1; min-height: 0; display: flex; gap: 12px; margin: 0 -16px; padding: 0 16px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 16px; scrollbar-width: none; overscroll-behavior-x: contain; }
 .serit::-webkit-scrollbar { display: none; }
-.oneri { position: relative; flex: none; width: 80%; scroll-snap-align: start; scroll-snap-stop: always; border-radius: 24px; overflow: hidden; background: var(--alan); color: var(--yazi); }
+.oneri { position: relative; flex: none; width: 80%; scroll-snap-align: start; border-radius: 24px; overflow: hidden; background: var(--alan); color: var(--yazi); }
 .oneri > button { width: 100%; height: 100%; display: flex; flex-direction: column; text-align: left; }
 .oneri > button:active { opacity: 0.85; }
 .oneri-resim { flex: 1; min-height: 0; width: 100%; background: var(--golge); }
@@ -231,8 +221,6 @@ section.bugun { height: 100%; }
 .dizi-eylem .dugme { flex: 1; min-height: 54px; border-radius: 27px; font-size: 17px; background: var(--yazi); color: var(--alan); }
 .dizi-durum { flex: 1; font-weight: 650; }
 .dizi-eylem .begeni [aria-pressed='true'] { background: var(--yazi); color: var(--alan); }
-.ikon.geri { position: fixed; z-index: 2; left: 12px; top: calc(12px + var(--ust-bosluk)); background: rgb(20 18 17 / 0.78); color: #fff; }
-@media (min-width: 700px) { .ikon.geri { left: auto; margin-left: 12px; } }
 
 /* Zincir: halkaları birbirine bağlayan çizgi, okunan yere kadar dizinin rengindedir. */
 .zincir { --halka: 76px; list-style: none; padding: 26px 20px 0; }
@@ -361,7 +349,6 @@ section.bugun { height: 100%; }
 .ortu { position: absolute; inset: 0; z-index: 5; background: var(--zemin); animation: ac 0.24s cubic-bezier(0.2, 0.8, 0.3, 1); }
 @keyframes ac { from { opacity: 0; transform: translateY(5%); } }
 .ortu .govde { padding-bottom: calc(16px + var(--alt-bosluk)); }
-.ortu .devam { height: calc(64px + var(--alt-bosluk)); padding-bottom: calc(10px + var(--alt-bosluk)); }
 .buyuk { background: #000; color: #fff; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 .buyuk img { width: 100%; height: 100%; object-fit: contain; }
 .buyuk .ikon { background: rgb(60 60 60 / 0.8); }
@@ -369,20 +356,13 @@ section.bugun { height: 100%; }
 .buyuk small { display: block; margin-top: 6px; font-size: 13px; opacity: 0.75; }
 .buyuk a { color: inherit; padding: 10px 4px; margin: -10px 0; }
 
-/* ---- kaydırma hissi: kart gelirken fotoğraf ağır, yazı hafif hareket eder; kart otururken durur ---- */
+/* ---- kaydırma hissi: fotoğraf kart girerken yazıdan biraz ağır kayar. Yazı hep parmakla birlikte gider. ---- */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-range: entry) {
-    .yakin .resim img { animation: agir linear both, uzaklas linear forwards; animation-timeline: --ekran, --ekran; animation-range: entry, exit; }
-    .yakin .resim.baski img { animation: salla linear both; animation-timeline: --ekran; animation-range: entry; }
-    .yakin .yazi h2 { animation: kay1 linear both; animation-timeline: --ekran; animation-range: entry; }
-    .yakin .yazi p { animation: kay2 linear both; animation-timeline: --ekran; animation-range: entry; }
+    .yakin .resim:not(.baski) img { animation: agir linear both; animation-timeline: --ekran; animation-range: entry 0% entry 60%; }
   }
 }
-@keyframes agir { from { transform: translateY(-22%) scale(1.25); } to { transform: none; } }
-@keyframes uzaklas { from { transform: none; } to { transform: translateY(20%) scale(1.1); } }
-@keyframes salla { from { transform: translateY(-30%); } to { transform: none; } }
-@keyframes kay1 { from { transform: translateY(50px); } to { transform: none; } }
-@keyframes kay2 { from { transform: translateY(90px); } to { transform: none; } }
+@keyframes agir { from { transform: translateY(-9%) scale(1.18); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
 /* ---- geniş ekran ---- */

@@ -64,6 +64,7 @@ export function DiziSayfasi({ dizi, seriler, durum, onBolum, onBegeni, onKapat }
   const yazilan = (id: string) => seriler.find((s) => s.id === id);
   const basladi = diziBasladi(dizi, durum);
   return (
+    <>
     <div className="ekran dizi-sayfa" style={konuRengi(dizi.topic)}>
       <header>
         <div className="dizi-kapak">
@@ -113,9 +114,10 @@ export function DiziSayfasi({ dizi, seriler, durum, onBolum, onBegeni, onKapat }
           );
         })}
       </ol>
+    </div>
       <button className="ikon geri" onClick={onKapat} aria-label="Geri">
         {Simge.geri}
       </button>
-    </div>
+    </>
   );
 }

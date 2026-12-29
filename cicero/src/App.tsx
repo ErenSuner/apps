@@ -217,8 +217,10 @@ export function App({ depo }: { depo: Depo }) {
   /** Tek bir hikâyeyi açar: verilen karttan, yoksa kalınan yerden, bitmişse baştan. */
   const hikayeAc = useCallback((s: Seri, kart?: number) => {
     const dizi = s.dizi && guncel.current.diziler.find((d) => d.id === s.dizi);
-    if (dizi)
+    if (dizi) {
+      setAcikDizi(dizi.id); // kapatınca bölüm zincirine dönülür
       return setOkunan((o) => ({ ogeler: diziOgeleri(dizi, guncel.current.seriler, s.id), baslangic: kart ?? kalinan(s, guncel.current.durum), no: (o?.no ?? 0) + 1, dizi }));
+    }
     setOkunan((o) => ({ ogeler: [...kartOgeleri(s), { tip: 'bitti', seri: s }], baslangic: kart ?? kalinan(s, guncel.current.durum), no: (o?.no ?? 0) + 1 }));
   }, []);
   const bolumAc = useCallback((id: string) => {

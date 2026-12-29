@@ -43,7 +43,7 @@ function kimlik(claude: boolean): Plugin {
         orientation: 'portrait',
         // Açılış ekranı tek renk olabiliyor; koyu olan iki görünümde de göze batmıyor.
         background_color: uygulama.zeminKoyu,
-        theme_color: uygulama.zeminKoyu,
+        // theme_color bilerek yok: Android onu alt gezinme şeridine boyar. Olmayınca şerit telefonun kendi renginde kalır.
         icons: [
           { src: './simge-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: './simge-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },

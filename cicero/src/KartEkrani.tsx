@@ -12,14 +12,16 @@ type Props = {
   diziAdi?: string;
   begeni?: 1 | -1;
   yakin: boolean;
+  /** Sol üstte geri düğmesi var; etiket ona yer bırakır. */
+  geri?: boolean;
   onBegeni: BegeniYaz;
   /** Akışta: beğenilmeyen hikâyenin kalanını atlar. */
   onAtla?(seri: Seri): void;
   onBuyut(k: Kart): void;
 };
 
-/** Bütün kartların yazısı hep sayfadadır, böylece boylar değişmez; görsel yalnızca yakındakilerde yüklenir. */
-export const KartEkrani = memo(function KartEkrani({ seri, sira, diziAdi, begeni, yakin, onBegeni, onAtla, onBuyut }: Props) {
+/** Yazı hep sayfadadır, böylece kart boyu okurken değişmez; görsel yalnızca yakındakilerde yüklenir. */
+export const KartEkrani = memo(function KartEkrani({ seri, sira, diziAdi, begeni, yakin, geri, onBegeni, onAtla, onBuyut }: Props) {
   const kart = seri.cards[sira];
   const [yuklendi, setYuklendi] = useState(false);
   const son = sira === seri.cards.length - 1;
@@ -42,6 +44,14 @@ export const KartEkrani = memo(function KartEkrani({ seri, sira, diziAdi, begeni
           />
         )}
       </button>
+      <p className={`ust${geri ? ' geriyle' : ''}`}>
+        <b>{seri.title}</b>
+        <span className="noktalar" role="img" aria-label={`Kart ${sira + 1}, toplam ${seri.cards.length}`}>
+          {seri.cards.map((k, i) => (
+            <i key={k.id} className={i === sira ? 'burada' : i < sira ? 'gecti' : ''} />
+          ))}
+        </span>
+      </p>
       <div className="govde">
         {kart.image.credit && kart.image.credit !== 'Bilinmiyor' && <p className="kunye">{kart.image.credit}</p>}
         <div className="yazi">
