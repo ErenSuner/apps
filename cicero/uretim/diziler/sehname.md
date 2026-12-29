@@ -79,7 +79,7 @@ Pehlivan uyurken aslanı kim öldürdü? Rüstem'in en sadık dostu iki değil d
 ### 9. Kartallarla göğe
 Şah gökyüzünü fethetmek için dört aç kartal kullandı. Planın tek kusuru, kartalların yorulmasıydı.
 
-- Mızrağın ucundaki et [File:"Kai Kavus Ascends to the Sky", Folio 134r from the Shahnama (Book of Kings) of Shah Tahmasp MET sf1970-301-21b.jpg]
+- Mızrağın ucundaki et [File:"Kai Kavus Ascends to the Sky", Folio 134r from the Shahnama (Book of Kings) of Shah Tahmasp MET DP107137.jpg]
 - Yine mi sen? [File:"Kai Kavus and Rustam Embrace", Folio 123r from the Shahnama (Book of Kings) of Shah Tahmasp MET DP107198.jpg]
 - Çalınan at [File:Rostam and Tahmina by Joseph Rotter.jpg]
 - Koldaki akik [File:Triangular Amulet Holder MET DP145297.jpg]
@@ -116,7 +116,7 @@ Bir dağ dolusu odun yakıldı. Beyaz giysili prens siyah atıyla alevlerin içi
 Düşmanının ülkesinde damat oldu, bir şehir kurdu. Sonra biri kulağına, seni öldürecekler, dedi. Ötekinin kulağına da aynısını.
 
 - Düşmanın sofrası [File:"Siyavush Plays Polo before Afrasiyab", Folio 180v from the Shahnama (Book of Kings) of Shah Tahmasp MET DP107142.jpg]
-- Düşman kızı [File:"The Wedding of Siyavush and Farangis", Folio 185v from the Shahnama (Book of Kings) of Shah Tahmasp MET sf1970-301-28b.jpg]
+- Düşman kızı [File:"The Wedding of Siyavush and Farangis", Folio 185v from the Shahnama (Book of Kings) of Shah Tahmasp MET DP107144.jpg]
 - İki kulağa iki yalan [File:"Siyavush Recounts His Nightmare to Farangis", Folio 195r from the Shahnama (Book of Kings) of Shah Tahmasp MET ISL131.jpg]
 - Toprağın unutmadığı [File:Firdawsi - The Beheading of Siyavush - Walters W600145A - Full Page.jpg]
 - Kaynak: https://en.wikipedia.org/wiki/Siy%C3%A2vash, https://en.wikipedia.org/wiki/Garsivaz, https://en.wikipedia.org/wiki/Farangis
@@ -124,7 +124,7 @@ Düşmanının ülkesinde damat oldu, bir şehir kurdu. Sonra biri kulağına, s
 ### 14. Tacını bırakan şah
 Bütün düşmanlarını yendi, dünyayı gösteren bir kadehi vardı. Sonra bir sabah kalktı, tacı çıkardı, dağa yürüdü.
 
-- Deli numarası yapan çocuk [File:"Kai Khusrau is Discovered by Giv", Folio 210v from the Shahnama (Book of Kings) of Shah Tahmasp MET sf1970-301-32b.jpg]
+- Deli numarası yapan çocuk [File:"Kai Khusrau is Discovered by Giv", Folio 210v from the Shahnama (Book of Kings) of Shah Tahmasp MET DP107148.jpg]
 - Aşk yüzünden kuyu [File:"Bizhan Receives an Invitation through Manizha's Nurse", Folio 300v from the Shahnama (Book of Kings) of Shah Tahmasp MET DT11245.jpg]
 - Tavuğun içindeki yüzük [File:Firdawsi - Rustam Rescues Bizhan from the Pit - Walters W600236B - Full Page.jpg]
 - Karda silinen izler [File:Firdawsi - Kay Khusraw Enthroned - Walters W602163A - Full Page.jpg]
@@ -135,7 +135,7 @@ Bedenine hiçbir silah işlemiyordu. Bir baba oğlunu, öleceğini bile bile yol
 
 - Tahtı isteyen oğul [File:"Isfandiyar's Third Course- He Slays a Dragon", Folio 434v from the Shahnama (Book of Kings) of Shah Tahmasp MET ISL136.jpg]
 - İki haklı adam [File:Firdawsi - Rustam and Isfandiyar Parley - Walters W602391B - Full Page.jpg]
-- Tüy son kez yanıyor [File:"Rustam and Isfandiyar Begin Their Combat", Folio 461v from the Shahnama (Book of Kings) of Shah Tahmasp MET sf1970-301-54b.jpg]
+- Tüy son kez yanıyor [File:"Rustam and Isfandiyar Begin Their Combat", Folio 461v from the Shahnama (Book of Kings) of Shah Tahmasp MET DP107169.jpg]
 - Topuk ve göz [File:"Rustam Slays Isfandiyar", Folio 466r from the Shahnama (Book of Kings) of Shah Tahmasp MET DP107170.jpg]
 - Kaynak: https://en.wikipedia.org/wiki/Esfandiyar, https://en.wikipedia.org/wiki/Rostam
 
