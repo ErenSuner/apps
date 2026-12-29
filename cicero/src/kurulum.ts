@@ -14,13 +14,16 @@ export async function kur() {
 const SURE = 10 * 60 * 1000;
 const YENILENDI = 'cicero.yenilendi';
 
+/** Okumanın ortasında sayfa yeniden açılmaz; yeni sürüm bir sonraki açılışta zaten gelir. */
+const okuyor = () => !!document.querySelector('.ortu') || (document.querySelector('main')?.scrollTop ?? 0) > 100;
+
 /** Yayındaki sayfa başka bir sürümü gösteriyorsa bir kez yeniden açar. Kalınan kart zaten kayıtlıdır. */
 async function surumeBak() {
   const benim = document.querySelector<HTMLScriptElement>('script[src*="assets/"]')?.src.split('/').pop();
   const y = await fetch('./', { cache: 'no-cache' });
   if (!y.ok || !benim) return;
   const yeni = (await y.text()).match(/assets\/([\w.-]+\.js)/)?.[1];
-  if (!yeni || yeni === benim || sessionStorage.getItem(YENILENDI) === yeni) return;
+  if (!yeni || yeni === benim || okuyor() || sessionStorage.getItem(YENILENDI) === yeni) return;
   sessionStorage.setItem(YENILENDI, yeni);
   location.reload();
 }
@@ -46,6 +49,9 @@ export async function ondenIndir(ogeler: Oge[], aktif: number, dur: AbortSignal)
   if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
   for (const o of ogeler.slice(aktif, aktif + ONDEN)) {
     if (dur.aborted || !navigator.onLine) return;
-    if (o.tip === 'kart') await fetch(o.seri.cards[o.sira].image.file, { priority: 'low' } as RequestInit).then((y) => y.blob()).catch(() => {});
+    if (o.tip !== 'kart') continue;
+    const y = await fetch(o.seri.cards[o.sira].image.file, { priority: 'low' } as RequestInit).catch(() => undefined);
+    if (y?.status === 429) return; // Wikimedia yavaşlamamızı istedi, sonraki kartta yeniden denenir
+    await y?.blob().catch(() => {});
   }
 }

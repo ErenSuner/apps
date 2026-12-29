@@ -1,20 +1,29 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Gorsel } from './tipler';
 
 /** Wikimedia'nın hazır tuttuğu daha küçük boy: listelerde sayfa hızlı açılsın, veri az gitsin. */
 const ufak = (y: string) => (/\/thumb\/.+\/960px-/.test(y) ? y.replace('/960px-', '/500px-') : undefined);
 
+/** Wikimedia arada bir kısa süre "yavaşla" der; açılmayan görsel bu aralarla yeniden denenir. */
+const YENIDEN_MS = [3000, 12_000, 45_000];
+
 /** Kendi kopyayı gösterir; o yoksa asıl adresi dener, o da olmazsa yerini boş bırakır. */
 export function Resim({ gorsel, alt = '', className = '', onHazir, lazy, kucuk }: { gorsel: Gorsel; alt?: string; className?: string; lazy?: boolean; kucuk?: boolean; onHazir?(img: HTMLImageElement): void }) {
   const [asama, setAsama] = useState(0);
+  const deneme = useRef(0);
   const src = [kucuk ? ufak(gorsel.file) : undefined, gorsel.file, gorsel.url?.startsWith('https://') ? gorsel.url : undefined].filter((y, i, l) => y && l.indexOf(y) === i)[asama];
-  // İnternet yokken açılamayan görsel, bağlantı gelince yeniden denenir.
+  // Açılamayan görsel biraz sonra ve bağlantı gelince yeniden denenir.
   const yok = !src;
   useEffect(() => {
     if (!yok) return;
     const dene = () => setAsama(0);
     addEventListener('online', dene);
-    return () => removeEventListener('online', dene);
+    const ara = YENIDEN_MS[deneme.current++];
+    const z = ara && setTimeout(dene, ara);
+    return () => {
+      removeEventListener('online', dene);
+      clearTimeout(z);
+    };
   }, [yok]);
   if (!src) return null;
   return (
