@@ -2,6 +2,7 @@ import { Begeni, type BegeniYaz } from './Begeni';
 import { siradakiBolum } from './akis';
 import { okunanSayisi } from './HikayeKarti';
 import { diziBasladi, diziOkunan } from './oneri';
+import { notuVar } from './KimKim';
 import { konuRengi } from './renkler';
 import { Resim } from './Resim';
 import { Simge, Yuz } from './simgeler';
@@ -85,14 +86,16 @@ export function Diziler({ diziler, seriler, durum, onAc }: { diziler: Dizi[]; se
   );
 }
 
-type SayfaProps = { dizi: Dizi; seriler: Seri[]; durum: Durum; onBolum(id: string): void; onBegeni: BegeniYaz; onKapat(): void };
+type SayfaProps = { dizi: Dizi; seriler: Seri[]; durum: Durum; onBolum(id: string): void; onBegeni: BegeniYaz; onNot(s: Seri): void; onKapat(): void };
 
 /** Dizinin kendi sayfası: kapak, özet ve bölümlerin zinciri. */
-export function DiziSayfasi({ dizi, seriler, durum, onBolum, onBegeni, onKapat }: SayfaProps) {
+export function DiziSayfasi({ dizi, seriler, durum, onBolum, onBegeni, onNot, onKapat }: SayfaProps) {
   const siradaki = siradakiBolum(dizi, durum);
   const no = siradaki ? dizi.bolumler.indexOf(siradaki) : -1;
   const yazilan = (id: string) => seriler.find((s) => s.id === id);
   const basladi = diziBasladi(dizi, durum);
+  // Bitiren okura son bölüm kadarı, sürdürene sıradaki bölüme kadarı hatırlatılır.
+  const notlu = basladi ? yazilan((siradaki ?? dizi.bolumler.at(-1)!).id) : undefined;
   return (
     <>
     <div className="ekran dizi-sayfa" style={konuRengi(dizi.topic)}>
@@ -117,6 +120,11 @@ export function DiziSayfasi({ dizi, seriler, durum, onBolum, onBegeni, onKapat }
             )}
             <Begeni sade id={dizi.id} ad={dizi.title} deger={durum[dizi.id]?.begeni} onBegeni={onBegeni} />
           </div>
+          {notlu && notuVar(dizi, seriler, notlu) && (
+            <button className="kim-kim" onClick={() => onNot(notlu)}>
+              {Simge.kisiler} Kim kim, ne olmuştu?
+            </button>
+          )}
         </div>
       </header>
       <ol className="zincir">
@@ -126,7 +134,7 @@ export function DiziSayfasi({ dizi, seriler, durum, onBolum, onBegeni, onKapat }
           const bitti = !!k?.bitti;
           const okunan = s ? okunanSayisi(s, k) : 0;
           const hal = !s ? 'yakinda' : bitti ? 'bitti' : i === no ? 'simdi' : '';
-          const alt = !s ? 'Hazırlanıyor' : bitti ? 'Okundu' : okunan ? `${okunan}/${s.cards.length} kart okundu` : i === no && basladi ? 'Buradasın' : `${s.cards.length} kart`;
+          const alt = !s ? 'Hazırlanıyor' : bitti ? (s.olan ?? 'Okundu') : okunan ? `${okunan}/${s.cards.length} kart okundu` : i === no && basladi ? 'Buradasın' : `${s.cards.length} kart`;
           return (
             <li key={b.id} className={hal} aria-current={hal === 'simdi' ? 'step' : undefined}>
               <button disabled={!s} onClick={() => onBolum(b.id)}>

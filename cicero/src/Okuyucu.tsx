@@ -37,10 +37,13 @@ type Props = {
   onKesfet(): void;
   onAc?(s: Seri): void;
   onKapat?(): void;
+  /** Dizide: kişileri ve önceki bölümleri hatırlatan pencere. Bölümde gösterecek bir şey varsa düğmesi çıkar. */
+  notVar?(s: Seri): boolean;
+  onNot?(s: Seri): void;
 };
 
 /** Kartların dikey kaydırıldığı ekran. Hem ana akış hem de Keşfet'ten açılan tek hikâye bunu kullanır. */
-export function Okuyucu({ ogeler, baslangic, durum, ortulu, oneriler, dizi, bugun, onAktif, onOkundu, onGecti, onBegeni, onCevap, onBuyut, onKesfet, onAc, onKapat }: Props) {
+export function Okuyucu({ ogeler, baslangic, durum, ortulu, oneriler, dizi, bugun, onAktif, onOkundu, onGecti, onBegeni, onCevap, onBuyut, onKesfet, onAc, onKapat, notVar, onNot }: Props) {
   const [aktif, setAktif] = useState(baslangic);
   /** Geri düğmesi aşağı okurken yazının üstünden çekilir, yukarı kaydırınca döner. */
   const [geriAcik, setGeriAcik] = useState(true);
@@ -149,6 +152,7 @@ export function Okuyucu({ ogeler, baslangic, durum, ortulu, oneriler, dizi, bugu
     el.scrollTo({ top: bolum(el, i)?.offsetTop, behavior: 'instant' });
   }, [ogeler, onGecti]);
 
+  const notlu = simdiki?.tip === 'kart' && notVar?.(simdiki.seri) ? simdiki.seri : undefined;
   return (
     <div className="okuyucu">
       <main ref={kaydirici} tabIndex={-1} onScroll={konumla}>
@@ -169,6 +173,7 @@ export function Okuyucu({ ogeler, baslangic, durum, ortulu, oneriler, dizi, bugu
                 begeni={durum[o.seri.dizi ?? o.seri.id]?.begeni}
                 onBuyut={onBuyut}
                 geri={!!onKapat}
+                not={!!notVar?.(o.seri)}
                 onBegeni={onBegeni}
                 onAtla={onKapat ? undefined : atla}
               />
@@ -197,6 +202,11 @@ export function Okuyucu({ ogeler, baslangic, durum, ortulu, oneriler, dizi, bugu
       {onKapat && (
         <button className={`ikon geri${geriAcik ? '' : ' gizli'}`} onClick={onKapat} aria-label="Geri" inert={ortulu}>
           {Simge.geri}
+        </button>
+      )}
+      {notlu && (
+        <button className={`ikon geri kimler${geriAcik ? '' : ' gizli'}`} onClick={() => onNot?.(notlu)} aria-label="Kim kim, ne oldu" inert={ortulu}>
+          {Simge.kisiler}
         </button>
       )}
     </div>

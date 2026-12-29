@@ -118,6 +118,8 @@ section.kapak .begeni [aria-pressed='true'] { background: var(--yazi); color: va
 .noktalar .gecti { background: rgb(255 255 255 / 0.75); }
 .noktalar .burada { background: #fff; transform: scale(1.5); }
 .ikon.geri { position: absolute; z-index: 2; left: 12px; top: calc(10px + var(--ust-bosluk)); background: rgb(20 18 17 / 0.78); color: #fff; transition: opacity 0.2s, transform 0.2s; }
+.ikon.geri.kimler { left: auto; right: 12px; }
+.ust.notla.geriyle { max-width: calc(100% - 120px); }
 .ikon.geri.gizli { opacity: 0; transform: translateY(-14px); pointer-events: none; }
 
 /* ---- iki hikâyenin arası ---- */
@@ -252,6 +254,25 @@ section.bugun { height: 100%; }
 .halka-yazi > span { display: block; margin-top: 4px; font-size: 14px; color: var(--soluk); }
 .simdi .halka-yazi > span { color: var(--murekkep); font-weight: 650; }
 .yakinda .halka-yazi b { color: var(--soluk); }
+
+.kim-kim { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 48px; margin-top: 10px; border-radius: 24px; font-weight: 650; background: color-mix(in oklab, var(--yazi) 11%, var(--alan)); }
+.kim-kim svg { width: 22px; }
+
+/* Alttan açılan pencere: arkadaki sayfa görünür kalır. */
+.ortu.perde { display: flex; align-items: flex-end; background: rgb(0 0 0 / 0.5); animation: belir 0.18s ease-out; z-index: 6; }
+.cekmece { display: flex; flex-direction: column; width: 100%; max-height: 82%; border-radius: 26px 26px 0 0; background: var(--zemin); overflow: hidden; animation: yuksel 0.26s cubic-bezier(0.2, 0.8, 0.3, 1); }
+@keyframes yuksel { from { transform: translateY(40px); } }
+.cekmece header { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 16px 12px 6px 20px; }
+.cekmece h2 { font-size: 34px; }
+.cekmece-ic { overflow-y: auto; overscroll-behavior: contain; padding: 4px 20px calc(28px + var(--alt-bosluk)); }
+.cekmece h3 { margin: 24px 0 8px; font-size: 24px; }
+.cekmece dl div { padding: 9px 0; }
+.cekmece dl div + div { border-top: 1px solid var(--cizgi); }
+.cekmece dt { font-weight: 700; }
+.cekmece dd { margin: 0; color: var(--soluk); line-height: 1.38; }
+.olanlar { list-style: none; padding: 0; display: grid; gap: 12px; }
+.olanlar small { display: block; font-size: 14px; font-weight: 650; color: var(--soluk); }
+.cekmece .suzgec { margin-top: 16px; }
 
 /* ---- hikâye sonu ---- */
 .hikaye-sonu { min-height: 100%; overflow-y: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: calc(60px + var(--ust-bosluk)) 16px calc(20px + var(--alt-bosluk)); text-align: center; }

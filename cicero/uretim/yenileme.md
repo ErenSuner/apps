@@ -21,6 +21,7 @@ Write what makes a person cultured and stays with them: something people are exp
 
 **A chapter.** Read `uretim/diziler/DIZI.md` if it exists: it says what each chapter holds and how names are spelled. Then read the chapter before it, and the titles and last cards of the others:
 `select id, veri->'cards' from public.seriler where veri->>'dizi' = 'DIZI' order by (veri->>'sira')::int;`
+Add `olan`: one or two sentences (30 to 220 characters) that remind someone who read the chapter days ago what happened in it, names included. The app shows it after the chapter is read. If the chapter brings in a person who matters later, add them to the dizi's list: `select veri->'kisiler' from public.diziler where id = 'DIZI';`, then the whole list with the new entry through `select ozel.not_ekle('{"DIZI": {"kisiler": [{"ad": "name exactly as in the text", "kim": "who this is, at most 120 characters", "bolum": 4}]}}');`. `bolum` is the chapter where the person first appears, and `kim` gives away nothing that happens later.
 Keep the names, the tone and the thread of the story. Don't tell again what an earlier chapter told, half a sentence of reminder is enough.
 
 **A new dizi.** A great work, a person or an age that fills 6 to 20 chapters. Write the full chapter list, a cover and the first chapter. The database takes the dizi first, then its chapters.

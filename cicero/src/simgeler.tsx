@@ -74,6 +74,12 @@ export const Simge = {
       <path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4L19.5 9M19.5 4.5V9H15" />
     </svg>
   ),
+  kisiler: (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...cizgi}>
+      <circle cx="9" cy="8" r="3.6" />
+      <path d="M2.8 19.5c.4-3.6 2.8-5.6 6.2-5.6s5.8 2 6.2 5.6M15.8 4.7a3.6 3.6 0 0 1 0 6.6M17.9 14.3c1.9.8 3.1 2.6 3.3 5.2" />
+    </svg>
+  ),
   ileri: (
     <svg viewBox="0 0 24 24" aria-hidden="true" {...cizgi}>
       <path d="m9.5 5.5 6.5 6.5-6.5 6.5" />

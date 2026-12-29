@@ -22,11 +22,15 @@ export type Seri = {
   /** Bir dizinin bölümüyse dizinin kimliği ve bölümün sırası. */
   dizi?: string;
   sira?: number;
+  /** Bölümde ne olduğu, bir iki cümle; okuduktan sonra hatırlatmak için. */
+  olan?: string;
   /** Depodan sonradan gelen hikâyenin eklendiği an. */
   eklendi?: string;
 };
+/** Dizide adı geçen kişi: metinde yazıldığı gibi adı, kim olduğu, ilk çıktığı bölüm. */
+export type Kisi = { ad: string; kim: string; bolum: number };
 /** Bölüm bölüm okunan uzun seri. Listedeki her bölüm yazılmış olmayabilir. */
-export type Dizi = { id: string; topic: string; title: string; ozet: string; etiket?: string[]; agirlik?: number; kapak: Gorsel; bolumler: { id: string; title: string }[]; sources: string[]; eklendi?: string };
+export type Dizi = { id: string; topic: string; title: string; ozet: string; etiket?: string[]; agirlik?: number; kapak: Gorsel; bolumler: { id: string; title: string }[]; kisiler?: Kisi[]; sources: string[]; eklendi?: string };
 
 export type Tepki = 'sasirtti' | 'biliyordum' | 'sikti';
 export type SoruCevabi = { secim: number; dogru: boolean; zaman: string };

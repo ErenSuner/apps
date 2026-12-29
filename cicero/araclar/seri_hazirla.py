@@ -92,6 +92,12 @@ if dizi_mi:
         if x["id"] != f"{sid}-{n}" or not 3 <= len(x["title"]) <= 60:
             hata.append(f"{n}. bölüm: id {sid}-{n} olmalı, başlık en çok 60 karakter")
     cikti |= {"kapak": gorsel("kapak", s["kapak"]), "bolumler": [{"id": x["id"], "title": x["title"].strip()} for x in b]}
+    kisiler = s.get("kisiler", [])
+    for x in kisiler:
+        if not 2 <= len(x["ad"]) <= 40 or not 10 <= len(x["kim"]) <= 120 or not isinstance(x["bolum"], int) or not 1 <= x["bolum"] <= len(b):
+            hata.append(f"kisiler, {x['ad']}: ad 2-40, kim 10-120 karakter, bolum dizideki bir sıra olmalı")
+    if kisiler:
+        cikti["kisiler"] = [{"ad": x["ad"].strip(), "kim": x["kim"].strip(), "bolum": x["bolum"]} for x in kisiler]
     bakilacak = [("kapak", cikti["kapak"])]
 else:
     if ("dizi" in s) != ("sira" in s) or ("dizi" in s and sid != f"{s['dizi']}-{s['sira']}"):
@@ -115,7 +121,10 @@ else:
     if len({k["image"]["url"] for k in kartlar}) < len(kartlar):
         hata.append("aynı görsel iki kartta kullanılmış")
     if "dizi" in s:
-        cikti |= {"dizi": s["dizi"], "sira": s["sira"]}
+        olan = s.get("olan", "").strip()
+        if not 30 <= len(olan) <= 220:
+            hata.append(f"olan {len(olan)} karakter, 30-220 olmalı: bölümde ne olduğu, okumuş birine hatırlatır gibi")
+        cikti |= {"dizi": s["dizi"], "sira": s["sira"], "olan": olan}
     cikti |= {"cards": kartlar, "hatirla": [{"soru": x["soru"].strip(), "cevap": x["cevap"].strip()} for x in h]}
     bakilacak = [(k["id"], k["image"]) for k in kartlar]
 if hata:
