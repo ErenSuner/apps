@@ -35,7 +35,28 @@ export function gorunumSec(g: Gorunum) {
   }
   seritRengi();
 }
+export type YaziBoyu = 'kucuk' | 'normal' | 'buyuk';
+const OLCEK: Record<YaziBoyu, string> = { kucuk: '0.92', normal: '1', buyuk: '1.16' };
+const BOY = 'cicero.yazi';
+export function yaziBoyu(): YaziBoyu {
+  try {
+    const b = localStorage.getItem(BOY);
+    return b === 'kucuk' || b === 'buyuk' ? b : 'normal';
+  } catch {
+    return 'normal';
+  }
+}
+export function yaziBoyuSec(b: YaziBoyu) {
+  document.documentElement.style.setProperty('--olcek', OLCEK[b]);
+  try {
+    if (b === 'normal') localStorage.removeItem(BOY);
+    else localStorage.setItem(BOY, b);
+  } catch {
+    /* kapalı depo: yalnız bu açılışta geçerli */
+  }
+}
 export function gorunumBaslat() {
+  document.documentElement.style.setProperty('--olcek', OLCEK[yaziBoyu()]);
   const g = gorunum();
   if (g !== 'sistem') document.documentElement.dataset.theme = g;
   koyuMu.addEventListener('change', seritRengi);

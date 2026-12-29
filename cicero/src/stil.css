@@ -85,7 +85,7 @@ section.kart { display: flex; flex-direction: column; }
 .govde { position: relative; flex: none; background: var(--kagit); border-radius: 24px 24px 0 0; padding: 22px max(20px, env(safe-area-inset-right)) 20px max(20px, env(safe-area-inset-left)); }
 .govde h2 { font-size: clamp(30px, 8.6cqw, 40px); margin-bottom: 11px; }
 .kapak .govde h2 { font-size: clamp(34px, 10cqw, 48px); font-weight: 860; line-height: 0.96; }
-.yazi p { font-size: clamp(17px, 4.6cqw, 19px); line-height: 1.45; font-weight: 440; max-width: 34em; text-wrap: pretty; }
+.yazi p { font-size: calc(var(--olcek, 1) * clamp(17px, 4.6cqw, 19px)); line-height: 1.45; font-weight: 440; max-width: 34em; text-wrap: pretty; }
 .yazi p + p { margin-top: 0.75em; }
 .kunye { position: absolute; right: 14px; bottom: calc(100% + 10px); max-width: 62%; font-size: 11px; line-height: 1.2; color: #fff; background: rgb(0 0 0 / 0.5); padding: 3px 8px; border-radius: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 .sonu { display: flex; align-items: center; gap: 12px; margin-top: 18px; font-size: 14px; font-weight: 600; color: var(--soluk); }
@@ -157,7 +157,7 @@ section.soru .hatirla { min-height: 100cqh; }
 .soru-ust b { display: block; font-size: 17px; }
 .hatirla h2 { margin-top: auto; font-size: clamp(34px, 10cqw, 46px); font-weight: 840; line-height: 0.99; }
 .cevap { margin-bottom: auto; min-height: 7.6em; }
-.cevap p { font-size: 20px; line-height: 1.4; font-weight: 500; animation: belir 0.25s ease-out; }
+.cevap p { font-size: calc(var(--olcek, 1) * 20px); line-height: 1.4; font-weight: 500; animation: belir 0.25s ease-out; }
 .cevap .ipucu { font-size: 16px; font-weight: 440; opacity: 0.8; }
 .hatirla-alt { flex: none; display: flex; gap: 10px; min-height: 54px; align-items: center; }
 .hatirla-alt .dugme { flex: 1; min-height: 54px; border-radius: 27px; background: var(--yazi); color: var(--alan); font-size: 17px; }
@@ -273,6 +273,8 @@ section.bugun { height: 100%; }
 .olanlar { list-style: none; padding: 0; display: grid; gap: 12px; }
 .olanlar small { display: block; font-size: 14px; font-weight: 650; color: var(--soluk); }
 .cekmece .suzgec { margin-top: 16px; }
+
+.yazi-ornek { margin-top: 12px; font-size: calc(var(--olcek, 1) * 18px); line-height: 1.45; font-weight: 440; }
 
 /* ---- hikâye sonu ---- */
 .hikaye-sonu { min-height: 100%; overflow-y: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: calc(60px + var(--ust-bosluk)) 16px calc(20px + var(--alt-bosluk)); text-align: center; }

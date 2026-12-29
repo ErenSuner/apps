@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { bittiMi } from './akis';
-import { gorunum, gorunumSec, type Gorunum } from './gorunum';
+import { gorunum, gorunumSec, yaziBoyu, yaziBoyuSec, type Gorunum, type YaziBoyu } from './gorunum';
 import { okunanSayisi, Satir } from './HikayeKarti';
 import { kur, kurulabilir } from './kurulum';
 import { diziBasladi, diziOkunan } from './oneri';
@@ -12,6 +12,7 @@ type Props = { seriler: Seri[]; diziler: Dizi[]; durum: Durum; soruSayisi: numbe
 type Raf = 'yarim' | 'biten' | 'begenilen';
 
 const GORUNUMLER: [Gorunum, string][] = [['sistem', 'Telefona uy'], ['light', 'Açık'], ['dark', 'Koyu']];
+const BOYLAR: [YaziBoyu, string][] = [['kucuk', 'Küçük'], ['normal', 'Normal'], ['buyuk', 'Büyük']];
 
 type RafSatiri = { id: string; an: string; konu: string; etiket: string; baslik: string; gorsel: Gorsel; alt: string; oran?: number; ac(): void };
 
@@ -38,6 +39,7 @@ export function Kitaplik({ seriler, diziler, durum, soruSayisi, onAc, onDizi, on
   };
   const [secim, setRaf] = useState<Raf | null>(null);
   const [tema, setTema] = useState(gorunum);
+  const [boy, setBoy] = useState(yaziBoyu);
   const [kurulur, setKurulur] = useState(kurulabilir);
   const raf = secim ?? (satirlar.yarim.length ? 'yarim' : 'biten');
   const kart = okunan.reduce((t, s) => t + okunanSayisi(s, kayit(s.id)), 0);
@@ -109,6 +111,15 @@ export function Kitaplik({ seriler, diziler, durum, soruSayisi, onAc, onDizi, on
           </button>
         ))}
       </div>
+      <h2 className="ayar-basi">Yazı boyu</h2>
+      <div className="sekme-sec" role="group" aria-label="Yazı boyu">
+        {BOYLAR.map(([id, ad]) => (
+          <button key={id} aria-pressed={boy === id} onClick={() => (yaziBoyuSec(id), setBoy(id))}>
+            {ad}
+          </button>
+        ))}
+      </div>
+      <p className="yazi-ornek">Kartların yazısı bu boyda görünür.</p>
       {kurulur && (
         <button className="dugme kur" onClick={() => (setKurulur(false), void kur())}>
           Ana ekrana ekle
