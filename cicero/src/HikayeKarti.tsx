@@ -27,6 +27,8 @@ const kapakSinifi = (s: Seri) => {
   return i.license === 'Özgün çizim' ? 'cizim' : oran < 0.95 ? 'dikey' : '';
 };
 
+const yeniMi = (s: Seri, k?: Kayit) => !!s.eklendi && !k?.basladi && Date.now() - Date.parse(s.eklendi) < 7 * 86_400_000;
+
 /** Fotoğraflı kapak: ızgarada küçük, "genis" olunca başlığı fotoğrafın üstünde. */
 export function HikayeKarti({ seri, kayit, genis = false, onAc }: { seri: Seri; kayit?: Kayit; genis?: boolean; onAc(): void }) {
   return (
@@ -35,6 +37,7 @@ export function HikayeKarti({ seri, kayit, genis = false, onAc }: { seri: Seri; 
         <Resim gorsel={seri.cards[0].image} className={kapakSinifi(seri)} lazy />
         <Ilerleme seri={seri} kayit={kayit} />
       </span>
+      {yeniMi(seri, kayit) && <span className="yeni">Yeni</span>}
       <span className="hikaye-yazi">
         <small>{genis ? `Günün hikâyesi, ${seri.topic.toLocaleLowerCase('tr')}` : seri.topic}</small>
         <b>{seri.title}</b>

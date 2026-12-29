@@ -11,7 +11,7 @@ export function SoruEkrani({ seri, cevap, onCevap }: { seri: Seri; cevap?: SoruC
       <div className="soru-ust">
         <Resim gorsel={seri.cards[0].image} />
         <p>
-          Birkaç gün önce okuduğun
+          Kısa bir soru, birkaç gün önce okuduğun
           <b>{seri.title}</b>
         </p>
       </div>

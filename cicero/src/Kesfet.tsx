@@ -26,6 +26,7 @@ export function Kesfet({ seriler, durum, gunun, onAc }: Props) {
 
   const secili = konu && konular.some(([k]) => k === konu) ? konu : null;
   const liste = seriler.filter((s) => (!secili || s.topic === secili) && (!okunmamis || !bittiMi(s, durum)));
+  liste.sort((a, b) => (b.eklendi ?? '').localeCompare(a.eklendi ?? '')); // son yazılanlar önde
   const oneCikan = !secili && gunun && liste.includes(gunun) ? gunun : undefined;
   const sec = (k: string | null) => {
     setKonu(k);

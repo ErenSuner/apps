@@ -43,7 +43,7 @@ export function parcala(durum: Durum, giden: Record<string, string>, enCok = EN_
   const parcalar: Durum[] = [];
   let boy = Infinity;
   for (const [id, k] of Object.entries(durum)) {
-    if (!k.okunan.length && !Object.keys(k.tepki).length && !k.soru) continue;
+    if (!k.okunan.length && !Object.keys(k.tepki).length && !k.soru && !k.gecildi) continue;
     const metin = JSON.stringify(k);
     if (giden[id] === iz(metin)) continue;
     const b = new TextEncoder().encode(metin).length + id.length + 8;
@@ -108,6 +108,7 @@ function cihaz(): { id: string; anahtar: string } {
 export class UygulamaDepo extends YerelDepo {
   /** Denemeler gerçek okuma gibi görünmesin: yalnız yayındaki adres gönderir, `#deneme` ile açılan tarayıcı hiç göndermez. */
   private acik = denemeMi() ?? location.hostname.endsWith('.github.io');
+  private vakit = 0;
   private zaman?: ReturnType<typeof setTimeout>;
   private gidiyor = false;
   private hata = 0;
@@ -141,9 +142,9 @@ export class UygulamaDepo extends YerelDepo {
     try {
       const y = await fetch(`${DEPO}/seriler?select=id,veri,eklendi&order=eklendi`, { headers: { apikey: ANAHTAR } });
       if (!y.ok) return;
-      const satirlar = (await y.json()) as { veri: Seri }[];
+      const satirlar = (await y.json()) as { veri: Seri; eklendi: string }[];
       const seriler = satirlar
-        .map(({ veri }) => ({ ...veri, cards: veri?.cards?.map((k) => ({ ...k, image: { ...k.image, file: k.image?.file || k.image?.url } })) }))
+        .map(({ veri, eklendi }) => ({ ...veri, eklendi, cards: veri?.cards?.map((k) => ({ ...k, image: { ...k.image, file: k.image?.file || k.image?.url || '' } })) }))
         .filter(seriGecerliMi);
       if (seriler.length) this.gelince?.(seriler);
     } catch {
@@ -153,11 +154,15 @@ export class UygulamaDepo extends YerelDepo {
 
   private planla(ms: number) {
     if (!this.acik) return;
+    const an = Date.now() + ms;
+    if (this.vakit && this.vakit <= an) return; // zaten daha erken gidecek
     clearTimeout(this.zaman);
+    this.vakit = an;
     this.zaman = setTimeout(() => void this.gonder(), ms);
   }
 
   private async gonder() {
+    this.vakit = 0;
     if (!this.acik || this.gidiyor || !navigator.onLine) return;
     this.gidiyor = true;
     clearTimeout(this.zaman);

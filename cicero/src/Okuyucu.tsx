@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Gecis } from './Gecis';
 import { HikayeSonu } from './HikayeSonu';
 import { KartEkrani } from './KartEkrani';
 import { ondenIndir } from './kurulum';
@@ -7,7 +8,8 @@ import { Simge, Yuz } from './simgeler';
 import { SoruEkrani } from './SoruEkrani';
 import type { Durum, Kart, Oge, Seri, SoruCevabi, Tepki } from './tipler';
 
-const OKUNDU_MS = 1200;
+/** Kart bu kadar ekranda kalınca okunmuş sayılır; daha hızlı kaydırılan sayılmaz. */
+const OKUNDU_MS = 3500;
 const bolum = (el: HTMLElement, i: number) => el.children[i] as HTMLElement | undefined;
 export const anahtar = (o: Oge) => (o.tip === 'kart' ? o.seri.cards[o.sira].id : o.tip === 'son' ? 'son' : `${o.tip}-${o.seri.id}`);
 
@@ -20,6 +22,8 @@ type Props = {
   oneriler?: Seri[];
   onAktif?(i: number): void;
   onOkundu(seri: Seri, sira: number): void;
+  /** Hikâyenin sonu aşıldı. */
+  onGecti(seri: Seri): void;
   onTepki(seri: Seri, kartId: string, t: Tepki): void;
   onCevap(seri: Seri, c: SoruCevabi): void;
   onBuyut(k: Kart): void;
@@ -29,7 +33,7 @@ type Props = {
 };
 
 /** Kartların dikey kaydırıldığı ekran. Hem ana akış hem de Keşfet'ten açılan tek hikâye bunu kullanır. */
-export function Okuyucu({ ogeler, baslangic, durum, ortulu, oneriler, onAktif, onOkundu, onTepki, onCevap, onBuyut, onKesfet, onAc, onKapat }: Props) {
+export function Okuyucu({ ogeler, baslangic, durum, ortulu, oneriler, onAktif, onOkundu, onGecti, onTepki, onCevap, onBuyut, onKesfet, onAc, onKapat }: Props) {
   const [aktif, setAktif] = useState(baslangic);
   const [icerde, setIcerde] = useState({ ust: true, devam: false });
   const kaydirici = useRef<HTMLElement>(null);
@@ -93,6 +97,16 @@ export function Okuyucu({ ogeler, baslangic, durum, ortulu, oneriler, onAktif, o
     return () => clearTimeout(z);
   }, [simdiki, ortulu, onOkundu]);
 
+  // Sonuna varılıp ileri geçilen hikâye ya biter ya da geçilmiş olur; yarım diye durmadan geri gelmez.
+  const onceki = useRef(simdiki);
+  useEffect(() => {
+    const o = onceki.current;
+    onceki.current = simdiki;
+    if (o?.tip !== 'kart' || o.sira !== o.seri.cards.length - 1 || !simdiki || ortulu) return;
+    const yer = ogeler.indexOf(o);
+    if (yer >= 0 && ogeler.indexOf(simdiki) > yer) onGecti(o.seri);
+  }, [simdiki, ogeler, ortulu, onGecti]);
+
   // Sonraki kartların görselleri önceden iner; internet kesilse de okuma sürer.
   useEffect(() => {
     const dur = new AbortController();
@@ -107,6 +121,10 @@ export function Okuyucu({ ogeler, baslangic, durum, ortulu, oneriler, onAktif, o
     const o = ogeler[i + 1];
     return o?.tip === 'kart' ? o.seri : undefined;
   };
+  const ilerle = (i: number) => {
+    const el = kaydirici.current!;
+    el.scrollTo({ top: bolum(el, i + 1)?.offsetTop, behavior: 'smooth' });
+  };
   const kapakta = simdiki?.tip === 'kart' && simdiki.sira === 0;
 
   return (
@@ -116,7 +134,7 @@ export function Okuyucu({ ogeler, baslangic, durum, ortulu, oneriler, onAktif, o
           <section
             key={anahtar(o)}
             className={`${o.tip}${o.tip === 'kart' && o.sira === 0 ? ' kapak' : ''}${Math.abs(i - aktif) <= 2 ? ' yakin' : ''}`}
-            style={o.tip === 'son' ? undefined : konuRengi(o.seri.topic)}
+            style={o.tip === 'son' ? undefined : konuRengi((o.tip === 'gecis' && sonraki(i)?.topic) || o.seri.topic)}
             inert={i !== aktif || ortulu}
             aria-label={o.tip === 'kart' ? `${o.seri.title}, kart ${o.sira + 1}` : undefined}
           >
@@ -126,12 +144,13 @@ export function Okuyucu({ ogeler, baslangic, durum, ortulu, oneriler, onAktif, o
                 sira={o.sira}
                 yakin={Math.abs(i - aktif) <= 2}
                 tepki={durum[o.seri.id]?.tepki[o.seri.cards[o.sira].id]}
-                siradaki={o.sira === o.seri.cards.length - 1 ? sonraki(i)?.title : undefined}
                 onBuyut={onBuyut}
                 onTepki={onTepki}
               />
             ) : o.tip === 'soru' ? (
               <SoruEkrani seri={o.seri} cevap={durum[o.seri.id]?.soru} onCevap={(c) => onCevap(o.seri, c)} />
+            ) : o.tip === 'gecis' ? (
+              <Gecis biten={o.seri} okundu={!durum[o.seri.id]?.gecildi} sonraki={sonraki(i)} yakin={Math.abs(i - aktif) <= 2} onBasla={() => ilerle(i)} onKesfet={onKesfet} />
             ) : o.tip === 'bitti' ? (
               <HikayeSonu seri={o.seri} oneriler={oneriler ?? []} onAc={onAc} onKapat={onKapat} />
             ) : (
@@ -150,22 +169,19 @@ export function Okuyucu({ ogeler, baslangic, durum, ortulu, oneriler, onAktif, o
 
       {simdiki?.tip === 'kart' ? (
         <header className={`ust${icerde.ust ? '' : ' gizli'}`} inert={ortulu}>
-          <div className="adimlar" role="img" aria-label={`Kart ${simdiki.sira + 1}, toplam ${simdiki.seri.cards.length}`}>
-            {simdiki.seri.cards.map((k, i) => (
-              <i key={k.id} className={i <= simdiki.sira ? 'dolu' : ''} />
-            ))}
-          </div>
-          <div className="ust-satir">
-            {onKapat && (
-              <button className="ikon" onClick={onKapat} aria-label="Geri">
-                {Simge.geri}
-              </button>
-            )}
-            <p>
-              <b>{simdiki.seri.title}</b>
-              <span>{simdiki.seri.topic}</span>
-            </p>
-          </div>
+          {onKapat && (
+            <button className="ikon" onClick={onKapat} aria-label="Geri">
+              {Simge.geri}
+            </button>
+          )}
+          <p>
+            <b>{simdiki.seri.title}</b>
+            <span className="noktalar" role="img" aria-label={`Kart ${simdiki.sira + 1}, toplam ${simdiki.seri.cards.length}`}>
+              {simdiki.seri.cards.map((k, i) => (
+                <i key={k.id} className={i === simdiki.sira ? 'burada' : i < simdiki.sira ? 'gecti' : ''} />
+              ))}
+            </span>
+          </p>
         </header>
       ) : (
         onKapat && (

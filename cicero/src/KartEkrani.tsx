@@ -14,14 +14,13 @@ type Props = {
   seri: Seri;
   sira: number;
   tepki?: Tepki;
-  siradaki?: string;
   yakin: boolean;
   onTepki(seri: Seri, kartId: string, t: Tepki): void;
   onBuyut(k: Kart): void;
 };
 
 /** Bütün kartların yazısı hep sayfadadır, böylece boylar değişmez; görsel yalnızca yakındakilerde yüklenir. */
-export const KartEkrani = memo(function KartEkrani({ seri, sira, tepki, siradaki, yakin, onTepki, onBuyut }: Props) {
+export const KartEkrani = memo(function KartEkrani({ seri, sira, tepki, yakin, onTepki, onBuyut }: Props) {
   const kart = seri.cards[sira];
   const [yuklendi, setYuklendi] = useState(false);
   const [patlama, setPatlama] = useState(0);
@@ -47,19 +46,17 @@ export const KartEkrani = memo(function KartEkrani({ seri, sira, tepki, siradaki
       <div className="govde">
         {kart.image.credit && kart.image.credit !== 'Bilinmiyor' && <p className="kunye">{kart.image.credit}</p>}
         <div className="yazi">
+          {sira === 0 && (
+            <p className="acilis-etiketi">
+              <b>{seri.topic}</b> {seri.cards.length} kartlık hikâye
+            </p>
+          )}
           <h2>{kart.title}</h2>
           {paragraflar(kart.body).map((p, i) => (
             <p key={i}>{p}</p>
           ))}
         </div>
-        {son && siradaki && (
-          <p className="sirada">
-            {Simge.asagi}
-            <span>
-              Sırada: <b>{siradaki}</b>
-            </span>
-          </p>
-        )}
+        {son && <p className="sonu">Hikâyenin sonu</p>}
         <div className="tepkiler" role="group" aria-label="Bu kart nasıldı?">
           {TEPKILER.map((t) => (
             <button

@@ -2,7 +2,7 @@
 type Renk = { alan: string; yazi: string; golge: string; gAlan: string; gYazi: string; gGolge: string };
 
 const RENKLER: Renk[] = [
-  { alan: '#f4633f', yazi: '#250902', golge: '#c8411f', gAlan: '#3d1208', gYazi: '#ffd9cc', gGolge: '#250903' }, // domates
+  { alan: '#dcae84', yazi: '#26150a', golge: '#a97a50', gAlan: '#3a2616', gYazi: '#f6dcc4', gGolge: '#21150b' }, // kil
   { alan: '#f7b92f', yazi: '#261700', golge: '#d8930c', gAlan: '#352302', gYazi: '#ffe7b0', gGolge: '#1f1400' }, // hardal
   { alan: '#3dbdb8', yazi: '#03211f', golge: '#218d89', gAlan: '#05302f', gYazi: '#c4f2ef', gGolge: '#021d1c' }, // turkuaz
   { alan: '#f696b4', yazi: '#2e0514', golge: '#d96a8d', gAlan: '#421025', gYazi: '#ffd7e4', gGolge: '#280613' }, // gül

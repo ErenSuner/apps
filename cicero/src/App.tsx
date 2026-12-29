@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import uygulama from '../uygulama.json';
-import { akisaEkle, akisKur, baslangicSirasi, birlestir, bittiMi, bosKayit, seriOgeleri, sirala } from './akis';
+import { akisaEkle, akisKur, baslangicSirasi, birlestir, bittiMi, bosKayit, gectiYaz, kalinan, kartOgeleri, okunduYaz, sirala } from './akis';
 import type { Depo } from './depo/depo';
 import { seridiKarart } from './gorunum';
 import { Kesfet } from './Kesfet';
@@ -89,7 +89,7 @@ export function App({ depo }: { depo: Depo }) {
     if (hepsi.length === guncel.current.seriler.length) return;
     guncel.current.seriler = hepsi;
     setSeriler(hepsi);
-    setAkis((a) => a && { ...a, ogeler: akisaEkle(a.ogeler, hepsi, guncel.current.durum) });
+    setAkis((a) => a && { ...a, ogeler: akisaEkle(a.ogeler, hepsi, guncel.current.durum, aktif.current) });
   }, []);
 
   const basla = useCallback(async () => {
@@ -121,18 +121,8 @@ export function App({ depo }: { depo: Depo }) {
     };
   }, [basla, depo, ekle]);
 
-  const okundu = useCallback(
-    (seri: Seri, sira: number) =>
-      yaz(seri.id, (k) => {
-        // Hızlı geçilen önceki kartlar da okunmuş sayılır; seri yarım kalıp durmadan geri gelmesin.
-        const okunan = seri.cards.map((c) => c.id).filter((id, i) => i <= sira || k.okunan.includes(id));
-        if (okunan.length === k.okunan.length) return k;
-        const an = new Date().toISOString();
-        const bitti = seri.cards.every((c) => okunan.includes(c.id));
-        return { ...k, okunan, basladi: k.basladi ?? an, bitti: k.bitti ?? (bitti ? an : undefined) };
-      }),
-    [yaz],
-  );
+  const okundu = useCallback((seri: Seri, sira: number) => yaz(seri.id, (k) => okunduYaz(seri, k, sira, new Date().toISOString())), [yaz]);
+  const gecti = useCallback((seri: Seri) => yaz(seri.id, (k) => gectiYaz(seri, k, new Date().toISOString())), [yaz]);
   const tepkiVer = useCallback(
     (seri: Seri, id: string, t: Tepki) =>
       yaz(seri.id, (k) => {
@@ -153,17 +143,16 @@ export function App({ depo }: { depo: Depo }) {
 
   /** Tek bir hikâyeyi açar: verilen karttan, yoksa kalınan yerden, bitmişse baştan. */
   const hikayeAc = useCallback((s: Seri, kart?: number) => {
-    const ilk = s.cards.findIndex((k) => !guncel.current.durum[s.id]?.okunan.includes(k.id));
-    setOkunan((o) => ({ ogeler: [...seriOgeleri(s), { tip: 'bitti', seri: s }], baslangic: kart ?? Math.max(0, ilk), no: (o?.no ?? 0) + 1 }));
+    setOkunan((o) => ({ ogeler: [...kartOgeleri(s), { tip: 'bitti', seri: s }], baslangic: kart ?? kalinan(s, guncel.current.durum), no: (o?.no ?? 0) + 1 }));
   }, []);
   const hikayeKapat = useCallback(() => {
     const bakilan = (ogeler: Oge[]) => {
       const o = ogeler[aktif.current];
-      return o?.tip === 'kart' ? o.seri : undefined;
+      return o?.tip === 'kart' || o?.tip === 'gecis' ? o.seri : undefined;
     };
     setOkunan(null);
     // Ayrı açılıp bitirilen hikâye akışta ikinci kez çıkmasın; bakılan kartın yeri değişmez.
-    setAkis((a) => a && { ...a, ogeler: a.ogeler.filter((o, i) => i <= aktif.current || o.tip !== 'kart' || o.seri === bakilan(a.ogeler) || !bittiMi(o.seri, guncel.current.durum)) });
+    setAkis((a) => a && { ...a, ogeler: a.ogeler.filter((o, i) => i <= aktif.current || (o.tip !== 'kart' && o.tip !== 'gecis') || o.seri === bakilan(a.ogeler) || !bittiMi(o.seri, guncel.current.durum)) });
   }, []);
 
   useGeriTusu((sekme !== 'akis' ? 1 : 0) + (okunan ? 1 : 0) + (buyuk ? 1 : 0), () => {
@@ -175,9 +164,14 @@ export function App({ depo }: { depo: Depo }) {
 
   /** Günün hikâyesi: gün boyu aynı kalsın diye tarihe göre, okunmamışların arasından. */
   const gunun = useMemo(() => {
-    const aday = seriler.filter((s) => !durum[s.id]?.basladi || durum[s.id].basladi!.slice(0, 10) === new Date().toISOString().slice(0, 10));
-    const gun = Math.floor(Date.now() / 86_400_000);
-    return aday.length ? aday[(gun * 7) % aday.length] : undefined;
+    const gun = new Date().toLocaleDateString('sv');
+    const uygun = (s: Seri) => {
+      const { width = 4, height = 3 } = s.cards[0].image; // çok ince uzun fotoğraf geniş kapakta anlaşılmaz
+      const b = durum[s.id]?.basladi;
+      return width / height > 0.6 && (!b || new Date(b).toLocaleDateString('sv') === gun);
+    };
+    const puan = (s: Seri) => [...`${gun}${s.id}`].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
+    return seriler.filter(uygun).sort((a, b) => puan(a) - puan(b))[0];
     // eslint-disable-next-line -- okudukça değişmesin: yalnız hikâye listesi değişince yeniden seçilir
   }, [seriler]);
 
@@ -205,7 +199,7 @@ export function App({ depo }: { depo: Depo }) {
       </div>
     );
 
-  const ortak = { durum, onOkundu: okundu, onTepki: tepkiVer, onCevap: cevapla, onBuyut: setBuyuk };
+  const ortak = { durum, onOkundu: okundu, onGecti: gecti, onTepki: tepkiVer, onCevap: cevapla, onBuyut: setBuyuk };
   const ustte = !!okunan || !!buyuk;
   return (
     <>
