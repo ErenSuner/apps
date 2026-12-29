@@ -104,7 +104,7 @@ Herkesin Fransız Devrimi sandığı o barikat aslında hangi günün barikatıy
 - Meyhanenin önündeki duvar [File:16. Gavroche et les amis de l'A.B.C. chez la mère Hucheloup Gaités préalables, 2019.4.4.4.jpg]
 - Aralarındaki casus [File:Horace Vernet-Barricade rue Soufflot.jpg]
 - İhtiyarın bayrağı [File:Mr Mabeuf, 2314.jpg]
-- Yağmur neden çiçek açtırır [File:La Fin d'Eponine, 2316.jpg]
+- Namluyu tutan el [File:La Fin d'Eponine, 2316.jpg]
 - Kaynak: https://en.wikipedia.org/wiki/June_Rebellion, https://en.wikipedia.org/wiki/Les_Mis%C3%A9rables
 
 ### 12. Gavroche'un şarkısı
