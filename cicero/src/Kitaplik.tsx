@@ -27,7 +27,7 @@ export function Kitaplik({ seriler, diziler, durum, soruSayisi, onAc, onDizi, on
   const diziSatiri = (d: Dizi): RafSatiri => {
     const n = diziOkunan(d, durum);
     const yarim = diziBasladi(d, durum) && n < d.bolumler.length;
-    return { id: d.id, an: d.bolumler.reduce((t, b) => (sonAn(b.id) > t ? sonAn(b.id) : t), ''), konu: d.topic, etiket: 'Dizi', baslik: d.title, gorsel: d.kapak, alt: yarim ? `${n}/${d.bolumler.length} bölüm okundu` : `${d.bolumler.length} bölüm`, oran: yarim ? n / d.bolumler.length : undefined, ac: () => onDizi(d) };
+    return { id: d.id, an: d.bolumler.reduce((t, b) => (sonAn(b.id) > t ? sonAn(b.id) : t), ''), konu: d.topic, etiket: 'Seri', baslik: d.title, gorsel: d.kapak, alt: yarim ? `${n}/${d.bolumler.length} bölüm okundu` : `${d.bolumler.length} bölüm`, oran: yarim ? n / d.bolumler.length : undefined, ac: () => onDizi(d) };
   };
   const kisa = seriler.filter((s) => !s.dizi);
   const okunan = seriler.filter((s) => okunanSayisi(s, kayit(s.id)));
@@ -47,7 +47,7 @@ export function Kitaplik({ seriler, diziler, durum, soruSayisi, onAc, onDizi, on
   const raflar: [Raf, string][] = [['yarim', 'Yarım kalan'], ['biten', 'Bitirdiğim'], ['begenilen', 'Beğendiğim']];
   const BOS: Record<Raf, string> = {
     yarim: 'Yarım kalan bir şey yok.',
-    biten: 'Bitirdiğin hikâye ve diziler burada durur.',
+    biten: 'Bitirdiğin hikâye ve seriler burada durur.',
     begenilen: 'Beğendim dediklerin burada toplanır.',
   };
 

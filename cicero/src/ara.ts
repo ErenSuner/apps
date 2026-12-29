@@ -1,3 +1,4 @@
+import { rafi } from './raflar';
 import type { Seri } from './tipler';
 
 const sade = (s: string) => s.toLocaleLowerCase('tr').normalize('NFD').replace(/\p{M}/gu, '').replace(/ı/g, 'i').replace(/[’']/g, ' ');
@@ -9,7 +10,7 @@ export function dizinle(seriler: Seri[]): Satir[] {
   return seriler.map((seri) => ({
     seri,
     baslik: ` ${sade(seri.title)}`,
-    konu: ` ${sade([seri.topic, ...(seri.etiket ?? [])].join(' '))}`,
+    konu: ` ${sade([seri.topic, rafi(seri.topic), ...(seri.etiket ?? [])].join(' '))}`,
     kartlar: seri.cards.map((k) => ({ baslik: ` ${sade(k.title)}`, metin: ` ${sade(k.body)}`.replace(/\s+/g, ' ') })),
   }));
 }

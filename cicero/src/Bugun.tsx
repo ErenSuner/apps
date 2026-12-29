@@ -103,7 +103,7 @@ export function Bugun({ acik, durum, seriler, diziler, oneriler, soruSayisi, sir
                 <Resim gorsel={o.tip === 'dizi' ? o.is.kapak : o.is.cards[0].image} className={gorselSinifi(o.tip === 'dizi' ? o.is.kapak : o.is.cards[0].image)} />
               </span>
               <span className="oneri-yazi">
-                <small>{o.tip === 'dizi' ? `Dizi, ${o.is.bolumler.length} bölüm` : o.is.topic}</small>
+                <small>{o.tip === 'dizi' ? `Seri, ${o.is.bolumler.length} bölüm` : o.is.topic}</small>
                 <b>{o.is.title}</b>
                 <span>{o.is.ozet ?? (o.tip === 'seri' ? o.is.cards[0].title : '')}</span>
               </span>

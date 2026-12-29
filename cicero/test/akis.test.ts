@@ -111,6 +111,17 @@ describe('öneriler', () => {
     expect(oneriler[0].tip).toBe('dizi');
     expect(new Set(oneriler.map((o) => o.is.topic)).size).toBe(5);
   });
+  it('yeni yazılan dizi bir sonraki girişte başa geçer, uygulama açıkken ekrandakiler değişmez', () => {
+    const d = (id: string, konu: string, eklendi: string): Dizi => ({ ...dizi, id, topic: konu, eklendi, bolumler: [{ id: `${id}-1`, title: 'b' }] });
+    const b = (id: string): Seri => ({ ...seri(`${id}-1`, 'k'), dizi: id, sira: 1 });
+    const eski = d('eski', 'Tarih', an(-3)), yeni = d('yeni', 'Oyunlar', an(-1));
+    const ilk = oneriSec([...s, b('eski')], [eski], {}, simdi, 'g').oneriler.map((o) => o.is.id);
+    const durum = gor({}, ilk, 0);
+    const sor = (gosterilen: string[]) => oneriSec([...s, b('eski'), b('yeni')], [eski, yeni], durum, simdi, 'g', gosterilen).oneriler.map((o) => o.is.id);
+    expect(sor([]).slice(0, 2)).toEqual(['yeni', 'eski']);
+    expect(sor([]).slice(2).every((x) => ilk.includes(x))).toBe(true);
+    expect(sor(ilk)).toEqual(ilk);
+  });
   it('birkaç girişte açılmayan elenir, yerine yenisi gelir, kalanlar yerinde durur', () => {
     const ilk = oneriSec(s, [], {}, simdi, 'g').oneriler.map((o) => o.is.id);
     let d = gor({}, ilk.slice(0, 2), 0);

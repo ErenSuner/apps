@@ -13,6 +13,12 @@ const RENKLER: Renk[] = [
 ];
 
 const KONULAR: [RegExp, number][] = [
+  [/hayali dünya/i, 5],
+  [/çizgi/i, 4],
+  [/animasyon/i, 2],
+  [/oyun/i, 6],
+  [/popüler müzik/i, 3],
+  [/popüler/i, 0],
   [/mitoloji/i, 5],
   [/destan/i, 1],
   [/efsane/i, 2],

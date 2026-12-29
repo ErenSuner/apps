@@ -52,6 +52,8 @@ Konuyu hiç bilmeyen biri baştan sona, durmadan ve geri dönmeden okuyabilmeli.
 - **Bölüm sonu:** son cümle sonraki bölümü istetir. Ya bir tehlike belirir ya bir karar verilir ya da okurun bildiği, kahramanın bilmediği bir şey kalır.
 - **Arka plan bilgisi** (âdetler, tanrılar, dönemin kuralları) ayrı kart olmaz, gerektiği sahnenin içinde bir cümleyle verilir. Savaş ganimetinin neden onur sayıldığını, onur kırıldığı anda öğreniriz.
 - **Eserin kendi söyledikleriyle sonradan eklenenleri ayır.** Truva atı ve Aşil'in topuğu İlyada'da yoktur, bunu söylemek okura asıl bilgiyi verir.
+- **Bölüm özeti (`olan`):** her bölüme bir iki cümle, 30 ile 220 karakter arası. Günler önce okumuş birine o bölümde ne olduğunu adlarıyla hatırlatır. Uygulama bunu "Kim kim?" penceresinde gösterir.
+- **Kişi listesi (`kisiler`):** dizide `ad` (metinde yazıldığı gibi), `kim` (en çok 120 karakter, sonrasını ele vermeden), `bolum` (ilk geçtiği bölüm). Yalnız okura yeniden lazım olacak kişiler, bir destan için 15 ile 25 arası.
 - **Son bir iki bölüm eserin dışına çıkar:** kim yazdı, ne kadarı gerçek, sonraki yüzyıllarda neye dönüştü, bugün dilde ve sanatta nerede yaşıyor.
 
 ## 6. Akılda kalması
@@ -69,7 +71,7 @@ Tevrat, İncil, Kur'an ve başka dinlerin metinleri kültürün temelidir, yazı
 - Taraf tutulmaz, kimsenin inancı yanlışlanmaz ya da doğrulanmaz. "Kur'an'a göre", "Tevrat'ta anlatıldığına göre", "tarihçilerin çoğu" gibi sözlerle kimin konuştuğu her zaman belli olur.
 - Aynı hikâyenin iki kitaptaki farkı bir yarış gibi değil, iki anlatı gibi verilir.
 - Alaycı söz, "aslında" ile başlayan düzeltme ve bugünkü siyasete bağlama yok.
-- Peygamberlerin yüzünü gösteren görsel kullanılmaz. Yazma eser sayfası, mekân, harita ya da nesne seç.
+- Hz. Muhammed'i gösteren hiçbir görsel kullanılmaz. Öteki peygamberlerde önce yazma sayfası, mekân, harita ya da nesne aranır, ünlü bir tablo ya da eski bir minyatür gerekiyorsa alt yazı kimin eseri olduğunu söyler.
 
 ## 8. Tarih, siyaset ve Atatürk
 - Olayı bugünün kavgasıyla değil, o günün şartlarıyla anlat: kim neyi biliyordu, önünde hangi seçenek vardı?
@@ -81,6 +83,7 @@ Tevrat, İncil, Kur'an ve başka dinlerin metinleri kültürün temelidir, yazı
 - Okurun yalnız filmi izlediğini varsay. Kitapta farklı olan önemliyse söyle, büyük sürprizi bozacaksan baştan belli et.
 - Hırsızlık iddiası, dava gibi konularda iddia, savunma ve mahkemenin kararı ayrı ayrı ve kesin yazılır. Mahkûm olmayana hırsız denmez.
 - Eserden uzun alıntı yok, şarkı sözü ve şiir metni yok. Kamu malı olmayan film karesi yok.
+- Film ve dizilerin sonraki sürprizlerini açık etme. Okur seriyi hâlâ izliyor olabilir. Bir sırra değinmek şartsa kartın başlığı baştan uyarır.
 
 ## 10. Doğruluk
 - Her iddia, sayfası açılıp okunan bir kaynağa dayanır. Arama sonucundaki özet yetmez. Eserin kendisine ulaşılıyorsa önce o okunur.
@@ -96,7 +99,7 @@ Tevrat, İncil, Kur'an ve başka dinlerin metinleri kültürün temelidir, yazı
 - Her kartta bir görsel, hepsi Wikimedia Commons'tan. Tablo, vazo, heykel, yazma eser, eski fotoğraf, yer fotoğrafı ve harita iyi durur. Aynı görsel bir dizide iki kez kullanılmaz.
 - Yalnız kamu malı, CC0, CC BY ya da CC BY-SA. Dosya adı, boyut, yazar ve lisans Commons'tan okunur, tahmin edilmez.
 - Görsel kullanılmadan önce mutlaka bakılır: o kartın kendi metninde geçen bir şeyi mi gösteriyor, alt yazısı doğru mu?
-- Yatay ya da kareye yakın görsel seç. Dikeyse kişinin yüzü kırpılınca da görünmeli, gerekirse `focus` ekle.
+- Yatay ya da kareye yakın görsel seç. Dikeyse kişinin yüzü kırpılınca da görünmeli, gerekirse `focus` ekle. Harita, belge ve kenarı önemli olan her şeyde görsele `"tam": true` koy, uygulama onu kırpmadan gösterir.
 - Kısa kenar en az 400 piksel. Çıplaklık, kan, yara, ceset, marka logosu ve tanınan film ya da çizgi karakteri yok.
 
 **Hızlı yol.** Commons'un arama ve bilgi adresleri yalnız tarayıcıda açılır:
@@ -111,7 +114,7 @@ Hikâye ya da bölüm başına bir `<id>.json`. `araclar/seri_hazirla.py` denetl
 ```json
 {
  "id": "ilyada-3", "topic": "Destanlar", "title": "Öfke",
- "ozet": "Bir cümle: okuyunca ne öğreneceksin?",
+ "ozet": "Merak uyandıran bir ya da iki cümle, 'öğreneceksin' diye bitmez",
  "etiket": ["yunan mitolojisi", "destan", "truva"], "agirlik": 3,
  "dizi": "ilyada", "sira": 3,
  "cards": [{"id": "ilyada-3-1", "title": "...", "body": "Paragraf.\n\nParagraf.",
@@ -122,10 +125,11 @@ Hikâye ya da bölüm başına bir `<id>.json`. `araclar/seri_hazirla.py` denetl
 }
 ```
 - `dizi` ve `sira` yalnız dizi bölümünde olur. Dizinin kendisi ayrı bir kayıttır: id, topic, title, ozet (en çok 220 karakter), etiket, agirlik, kapak, sources ve bütün bölümlerin `bolumler` listesi. Önce dizi, sonra bölümler eklenir.
+- `ozet` listede yan yana görünür. Soruyla ya da yarım kalan bir olayla çekmeli: "Bir suikast nasıl oldu da beş haftada bütün Avrupa'yı savaşa soktu?" Hepsi "öğreneceksin" diye biterse okul listesine döner.
 - Kart metni 70 ile 110 kelime, 2 ya da 3 paragraf. Kart başlığı 3 ile 60 karakter. `ozet` 20 ile 140 karakter. `etiket` 2 ile 5 tane, küçük harf. Soru en çok 140, cevap en çok 160 karakter.
 - `agirlik` konunun ne kadar temel olduğunu söyler: 3 herkesin bilmesi beklenen, 2 bilmek iyi olur, 1 hoş bir yan bilgi. 3'ü az kullan.
 - `width` ve `height` asıl dosyanın piksel boyutu. Yazar bilinmiyorsa `credit` için müze ya da koleksiyon adı.
-- `topic` şunlardan biri: Mitoloji, Destanlar, Efsaneler, Din ve kutsal metinler, Tarih, Atatürk ve Cumhuriyet, Siyaset tarihi, Edebiyat, Masallar, Sanat, Müzik, Felsefe, Bilim, Doğa ve canlılar, İnsan vücudu, Beyin ve davranış, İcatlar ve teknoloji, Film ve dizi dünyası, Dil ve kültür, Yemek, Para ve insan, Coğrafya ve yerler.
+- `topic` şunlardan biri: Mitoloji, Destanlar, Efsaneler, Din ve kutsal metinler, Tarih, Atatürk ve Cumhuriyet, Siyaset tarihi, Edebiyat, Masallar, Sanat, Müzik, Felsefe, Bilim, Doğa ve canlılar, İnsan vücudu, Beyin ve davranış, İcatlar ve teknoloji, Film ve dizi dünyası, Hayali dünyalar, Çizgi roman, Animasyon, Oyunlar, Popüler müzik, Popüler kültür, Dil ve kültür, Yemek, Para ve insan, Coğrafya ve yerler. `Film ve dizi dünyası` ile `Popüler kültür` arasındaki yedi konu uygulamada Popüler kültür rafında toplanır.
 
 ## 13. Bitirmeden önce
 Hikâyeyi hiçbir şey bilmeyen biri gibi baştan sona oku.

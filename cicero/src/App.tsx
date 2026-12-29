@@ -32,7 +32,7 @@ const birlesik = (a: Seri[], b: Seri[]) => [...new Map([...a, ...b].map((s) => [
 type Sekme = 'akis' | 'diziler' | 'kesfet' | 'kitaplik';
 const SEKMELER: { id: Sekme; ad: string }[] = [
   { id: 'akis', ad: 'Akış' },
-  { id: 'diziler', ad: 'Diziler' },
+  { id: 'diziler', ad: 'Seriler' },
   { id: 'kesfet', ad: 'Keşfet' },
   { id: 'kitaplik', ad: 'Kitaplığım' },
 ];
