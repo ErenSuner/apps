@@ -77,7 +77,7 @@ for yol in sorted((kaynak / "cards").glob("*.json")):
 liste = hedef / "kartlar.json"
 if liste.exists() and "--bastan" not in sys.argv:
     gelen = {s["id"]: s for s in seriler}
-    eski = [gelen.pop(s["id"], s) for s in json.loads(liste.read_text("utf8"))]
+    eski = [{**s, **gelen.pop(s["id"], {})} for s in json.loads(liste.read_text("utf8"))]
     seriler = eski + list(gelen.values())
 liste.write_text("[\n" + ",\n".join(json.dumps(s, ensure_ascii=False) for s in seriler) + "\n]\n", "utf8")
 eksik = [k["image"]["file"] for s in seriler for k in s["cards"] if not (hedef.parent / k["image"]["file"]).exists()]

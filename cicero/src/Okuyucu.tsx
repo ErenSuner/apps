@@ -1,17 +1,18 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { BegeniYaz } from './Begeni';
 import { Gecis } from './Gecis';
+import { HatirlaKarti } from './Hatirla';
 import { HikayeSonu } from './HikayeSonu';
 import { KartEkrani } from './KartEkrani';
 import { ondenIndir } from './kurulum';
 import { konuRengi } from './renkler';
 import { Simge, Yuz } from './simgeler';
-import { SoruEkrani } from './SoruEkrani';
-import type { Durum, Kart, Oge, Seri, SoruCevabi, Tepki } from './tipler';
+import type { Dizi, Durum, Kart, Oge, Seri } from './tipler';
 
 /** Kart bu kadar ekranda kalınca okunmuş sayılır; daha hızlı kaydırılan sayılmaz. */
 const OKUNDU_MS = 3500;
 const bolum = (el: HTMLElement, i: number) => el.children[i] as HTMLElement | undefined;
-export const anahtar = (o: Oge) => (o.tip === 'kart' ? o.seri.cards[o.sira].id : o.tip === 'son' ? 'son' : `${o.tip}-${o.seri.id}`);
+export const anahtar = (o: Oge) => (o.tip === 'kart' ? o.seri.cards[o.sira].id : o.tip === 'son' || o.tip === 'bugun' ? o.tip : o.tip === 'soru' ? `soru-${o.seri.id}-${o.no}` : `${o.tip}-${o.seri.id}`);
 
 type Props = {
   ogeler: Oge[];
@@ -20,12 +21,16 @@ type Props = {
   /** Üstünde başka bir ekran açıkken okuma sayılmaz, odak alınmaz. */
   ortulu: boolean;
   oneriler?: Seri[];
+  /** Bir dizinin bölümleri okunuyorsa dizi. */
+  dizi?: Dizi;
+  /** Akışın ilk ekranı. Çağrılınca bir sonrakine kaydırır. */
+  bugun?(acik: boolean, ilerle: () => void): React.ReactNode;
   onAktif?(i: number): void;
   onOkundu(seri: Seri, sira: number): void;
   /** Hikâyenin sonu aşıldı. */
   onGecti(seri: Seri): void;
-  onTepki(seri: Seri, kartId: string, t: Tepki): void;
-  onCevap(seri: Seri, c: SoruCevabi): void;
+  onBegeni: BegeniYaz;
+  onCevap(seri: Seri, no: number, dogru: boolean): void;
   onBuyut(k: Kart): void;
   onKesfet(): void;
   onAc?(s: Seri): void;
@@ -33,7 +38,7 @@ type Props = {
 };
 
 /** Kartların dikey kaydırıldığı ekran. Hem ana akış hem de Keşfet'ten açılan tek hikâye bunu kullanır. */
-export function Okuyucu({ ogeler, baslangic, durum, ortulu, oneriler, onAktif, onOkundu, onGecti, onTepki, onCevap, onBuyut, onKesfet, onAc, onKapat }: Props) {
+export function Okuyucu({ ogeler, baslangic, durum, ortulu, oneriler, dizi, bugun, onAktif, onOkundu, onGecti, onBegeni, onCevap, onBuyut, onKesfet, onAc, onKapat }: Props) {
   const [aktif, setAktif] = useState(baslangic);
   const [icerde, setIcerde] = useState({ ust: true, devam: false });
   const kaydirici = useRef<HTMLElement>(null);
@@ -125,6 +130,14 @@ export function Okuyucu({ ogeler, baslangic, durum, ortulu, oneriler, onAktif, o
     const el = kaydirici.current!;
     el.scrollTo({ top: bolum(el, i + 1)?.offsetTop, behavior: 'smooth' });
   };
+  /** Beğenilmeyen hikâyenin ara sayfasına atlar. */
+  const atla = useCallback((seri: Seri) => {
+    const i = ogeler.findIndex((o) => o.tip === 'gecis' && o.seri === seri);
+    const el = kaydirici.current;
+    if (i < 0 || !el) return;
+    onGecti(seri);
+    el.scrollTo({ top: bolum(el, i)?.offsetTop, behavior: 'instant' });
+  }, [ogeler, onGecti]);
   const kapakta = simdiki?.tip === 'kart' && simdiki.sira === 0;
 
   return (
@@ -134,7 +147,7 @@ export function Okuyucu({ ogeler, baslangic, durum, ortulu, oneriler, onAktif, o
           <section
             key={anahtar(o)}
             className={`${o.tip}${o.tip === 'kart' && o.sira === 0 ? ' kapak' : ''}${Math.abs(i - aktif) <= 2 ? ' yakin' : ''}`}
-            style={o.tip === 'son' ? undefined : konuRengi((o.tip === 'gecis' && sonraki(i)?.topic) || o.seri.topic)}
+            style={o.tip === 'son' || o.tip === 'bugun' ? undefined : konuRengi((o.tip === 'gecis' && sonraki(i)?.topic) || o.seri.topic)}
             inert={i !== aktif || ortulu}
             aria-label={o.tip === 'kart' ? `${o.seri.title}, kart ${o.sira + 1}` : undefined}
           >
@@ -143,16 +156,20 @@ export function Okuyucu({ ogeler, baslangic, durum, ortulu, oneriler, onAktif, o
                 seri={o.seri}
                 sira={o.sira}
                 yakin={Math.abs(i - aktif) <= 2}
-                tepki={durum[o.seri.id]?.tepki[o.seri.cards[o.sira].id]}
+                diziAdi={o.seri.dizi ? dizi?.title : undefined}
+                begeni={durum[o.seri.dizi ?? o.seri.id]?.begeni}
                 onBuyut={onBuyut}
-                onTepki={onTepki}
+                onBegeni={onBegeni}
+                onAtla={onKapat ? undefined : atla}
               />
             ) : o.tip === 'soru' ? (
-              <SoruEkrani seri={o.seri} cevap={durum[o.seri.id]?.soru} onCevap={(c) => onCevap(o.seri, c)} />
+              <HatirlaKarti seri={o.seri} no={o.no} kayit={durum[o.seri.id]} onCevap={(d) => onCevap(o.seri, o.no, d)} onHikaye={onAc && (() => onAc(o.seri))} />
+            ) : o.tip === 'bugun' ? (
+              bugun?.(i === aktif && !ortulu, () => ilerle(i))
             ) : o.tip === 'gecis' ? (
-              <Gecis biten={o.seri} okundu={!durum[o.seri.id]?.gecildi} sonraki={sonraki(i)} yakin={Math.abs(i - aktif) <= 2} onBasla={() => ilerle(i)} onKesfet={onKesfet} />
+              <Gecis dizi={dizi} biten={o.seri} okundu={!durum[o.seri.id]?.gecildi} sonraki={sonraki(i)} yakin={Math.abs(i - aktif) <= 2} onBasla={() => ilerle(i)} onKesfet={onKesfet} />
             ) : o.tip === 'bitti' ? (
-              <HikayeSonu seri={o.seri} oneriler={oneriler ?? []} onAc={onAc} onKapat={onKapat} />
+              <HikayeSonu seri={o.seri} dizi={dizi} oneriler={oneriler ?? []} onAc={onAc} onKapat={onKapat} />
             ) : (
               <div className="bos">
                 <Yuz />

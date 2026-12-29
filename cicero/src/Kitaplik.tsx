@@ -1,35 +1,52 @@
 import { useState } from 'react';
 import { bittiMi } from './akis';
 import { gorunum, gorunumSec, type Gorunum } from './gorunum';
-import { HikayeSatiri, okunanSayisi } from './HikayeKarti';
+import { okunanSayisi, Satir } from './HikayeKarti';
 import { kur, kurulabilir } from './kurulum';
-import { Yuz } from './simgeler';
-import type { Durum, Seri } from './tipler';
+import { diziBasladi, diziOkunan } from './oneri';
+import { Simge, Yuz } from './simgeler';
+import { hatirlanan } from './tekrar';
+import type { Dizi, Durum, Gorsel, Seri } from './tipler';
 
-type Props = { seriler: Seri[]; durum: Durum; onAc(s: Seri, kart?: number): void; onKesfet(): void };
-type Raf = 'yarim' | 'biten' | 'sasirtan';
+type Props = { seriler: Seri[]; diziler: Dizi[]; durum: Durum; soruSayisi: number; onAc(s: Seri): void; onDizi(d: Dizi): void; onTekrar(): void; onKesfet(): void };
+type Raf = 'yarim' | 'biten' | 'begenilen';
 
 const GORUNUMLER: [Gorunum, string][] = [['sistem', 'Telefona uy'], ['light', 'Açık'], ['dark', 'Koyu']];
 
-export function Kitaplik({ seriler, durum, onAc, onKesfet }: Props) {
-  const okunan = seriler
-    .filter((s) => okunanSayisi(s, durum[s.id]))
-    .sort((a, b) => ((durum[a.id].bitti ?? durum[a.id].basladi ?? '') < (durum[b.id].bitti ?? durum[b.id].basladi ?? '') ? 1 : -1));
-  const biten = okunan.filter((s) => bittiMi(s, durum));
-  const yarim = okunan.filter((s) => !bittiMi(s, durum));
-  const sasirtan = okunan.flatMap((s) => s.cards.map((k, i) => ({ s, k, i })).filter(({ k }) => durum[s.id].tepki[k.id] === 'sasirtti'));
+type RafSatiri = { id: string; an: string; konu: string; etiket: string; baslik: string; gorsel: Gorsel; alt: string; oran?: number; ac(): void };
+
+export function Kitaplik({ seriler, diziler, durum, soruSayisi, onAc, onDizi, onTekrar, onKesfet }: Props) {
+  const kayit = (id: string) => durum[id];
+  const sonAn = (id: string) => kayit(id)?.bitti ?? kayit(id)?.basladi ?? '';
+  const seriSatiri = (s: Seri): RafSatiri => {
+    const n = okunanSayisi(s, kayit(s.id));
+    const yarim = n > 0 && !bittiMi(s, durum);
+    return { id: s.id, an: sonAn(s.id), konu: s.topic, etiket: s.topic, baslik: s.title, gorsel: s.cards[0].image, alt: yarim ? `${n}/${s.cards.length} kart okundu` : `${s.cards.length} kart`, oran: yarim ? n / s.cards.length : undefined, ac: () => onAc(s) };
+  };
+  const diziSatiri = (d: Dizi): RafSatiri => {
+    const n = diziOkunan(d, durum);
+    const yarim = diziBasladi(d, durum) && n < d.bolumler.length;
+    return { id: d.id, an: d.bolumler.reduce((t, b) => (sonAn(b.id) > t ? sonAn(b.id) : t), ''), konu: d.topic, etiket: 'Dizi', baslik: d.title, gorsel: d.kapak, alt: yarim ? `${n}/${d.bolumler.length} bölüm okundu` : `${d.bolumler.length} bölüm`, oran: yarim ? n / d.bolumler.length : undefined, ac: () => onDizi(d) };
+  };
+  const kisa = seriler.filter((s) => !s.dizi);
+  const okunan = seriler.filter((s) => okunanSayisi(s, kayit(s.id)));
+  const yeniOnce = (l: RafSatiri[]) => l.sort((a, b) => b.an.localeCompare(a.an));
+  const satirlar: Record<Raf, RafSatiri[]> = {
+    yarim: yeniOnce([...diziler.filter((d) => diziBasladi(d, durum) && diziOkunan(d, durum) < d.bolumler.length).map(diziSatiri), ...kisa.filter((s) => okunan.includes(s) && !bittiMi(s, durum)).map(seriSatiri)]),
+    biten: yeniOnce([...diziler.filter((d) => diziOkunan(d, durum) === d.bolumler.length).map(diziSatiri), ...kisa.filter((s) => okunan.includes(s) && bittiMi(s, durum)).map(seriSatiri)]),
+    begenilen: yeniOnce([...diziler.filter((d) => kayit(d.id)?.begeni === 1).map(diziSatiri), ...kisa.filter((s) => kayit(s.id)?.begeni === 1).map(seriSatiri)]),
+  };
   const [secim, setRaf] = useState<Raf | null>(null);
   const [tema, setTema] = useState(gorunum);
   const [kurulur, setKurulur] = useState(kurulabilir);
-  const raf = secim ?? (yarim.length ? 'yarim' : 'biten');
-  const kart = okunan.reduce((t, s) => t + okunanSayisi(s, durum[s.id]), 0);
-  const cevaplar = okunan.map((s) => durum[s.id].soru).filter((c) => c !== undefined);
+  const raf = secim ?? (satirlar.yarim.length ? 'yarim' : 'biten');
+  const kart = okunan.reduce((t, s) => t + okunanSayisi(s, kayit(s.id)), 0);
 
-  const raflar: [Raf, string, number][] = [['yarim', 'Yarım kalan', yarim.length], ['biten', 'Bitirdiğim', biten.length], ['sasirtan', 'Şaşırtan', sasirtan.length]];
+  const raflar: [Raf, string][] = [['yarim', 'Yarım kalan'], ['biten', 'Bitirdiğim'], ['begenilen', 'Beğendiğim']];
   const BOS: Record<Raf, string> = {
-    yarim: 'Yarım kalan hikâyen yok.',
-    biten: 'Bitirdiğin hikâyeler burada durur.',
-    sasirtan: '“Şaşırttı” dediğin kartlar burada toplanır.',
+    yarim: 'Yarım kalan bir şey yok.',
+    biten: 'Bitirdiğin hikâye ve diziler burada durur.',
+    begenilen: 'Beğendim dediklerin burada toplanır.',
   };
 
   return (
@@ -37,44 +54,41 @@ export function Kitaplik({ seriler, durum, onAc, onKesfet }: Props) {
       <h1>Kitaplığım</h1>
       <dl className="ozet">
         <div>
-          <dd>{biten.length}</dd>
-          <dt>biten hikâye</dt>
+          <dd>{okunan.filter((s) => bittiMi(s, durum)).length}</dd>
+          <dt>biten hikâye ve bölüm</dt>
         </div>
         <div>
           <dd>{kart}</dd>
           <dt>okunan kart</dt>
         </div>
         <div>
-          <dd>{cevaplar.length ? `${cevaplar.filter((c) => c.dogru).length}/${cevaplar.length}` : '0'}</dd>
-          <dt>doğru hatırlanan</dt>
+          <dd>{hatirlanan(durum)}</dd>
+          <dt>aklında kalan bilgi</dt>
         </div>
       </dl>
+      {soruSayisi > 0 && (
+        <button className="tekrar-cagri" onClick={onTekrar}>
+          <span>
+            <b>Aklında kaldı mı?</b>
+            Okuduklarından {soruSayisi} kısa soru
+          </span>
+          {Simge.ileri}
+        </button>
+      )}
 
       <div className="sekme-sec" role="group" aria-label="Raflar">
-        {raflar.map(([id, ad, n]) => (
+        {raflar.map(([id, ad]) => (
           <button key={id} aria-pressed={raf === id} onClick={() => setRaf(id)}>
             {ad}
-            {n > 0 && <small>{n}</small>}
+            {satirlar[id].length > 0 && <small>{satirlar[id].length}</small>}
           </button>
         ))}
       </div>
 
-      {raf === 'sasirtan' && sasirtan.length > 0 ? (
+      {satirlar[raf].length ? (
         <ul className="liste">
-          {sasirtan.map(({ s, k, i }) => (
-            <HikayeSatiri key={k.id} seri={s} gorsel={k.image} alt={k.title} onAc={() => onAc(s, i)} />
-          ))}
-        </ul>
-      ) : raf !== 'sasirtan' && (raf === 'yarim' ? yarim : biten).length > 0 ? (
-        <ul className="liste">
-          {(raf === 'yarim' ? yarim : biten).map((s) => (
-            <HikayeSatiri
-              key={s.id}
-              seri={s}
-              kayit={raf === 'yarim' ? durum[s.id] : undefined}
-              alt={raf === 'yarim' ? `${okunanSayisi(s, durum[s.id])}/${s.cards.length} kart okundu` : `${s.cards.length} kart`}
-              onAc={() => onAc(s)}
-            />
+          {satirlar[raf].map(({ id, an: _, ac, ...x }) => (
+            <Satir key={id} {...x} onAc={ac} />
           ))}
         </ul>
       ) : (
@@ -100,7 +114,7 @@ export function Kitaplik({ seriler, durum, onAc, onKesfet }: Props) {
           Ana ekrana ekle
         </button>
       )}
-      {!__CLAUDE__ && <p className="not">Okuduğun kartlar ve tepkilerin, yeni hikâyeler yazılırken bakılsın diye herkese kapalı bir depoya da kaydedilir.</p>}
+      {!__CLAUDE__ && <p className="not">Okudukların, işaretlerin ve kısa soruların sonucu, yeni hikâyeler yazılırken bakılsın diye herkese kapalı bir depoya da kaydedilir.</p>}
     </div>
   );
 }

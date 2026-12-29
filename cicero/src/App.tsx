@@ -1,17 +1,25 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import uygulama from '../uygulama.json';
-import { akisaEkle, akisKur, baslangicSirasi, birlestir, bittiMi, bosKayit, gectiYaz, kalinan, kartOgeleri, okunduYaz, sirala } from './akis';
+import { akisaEkle, akisKur, birlestir, bittiMi, bosKayit, diziOgeleri, gectiYaz, kalinan, kartOgeleri, okunduYaz, sirala } from './akis';
+import { Bugun } from './Bugun';
 import type { Depo } from './depo/depo';
 import { acilacak } from './depo/uygulama';
+import { Diziler, DiziSayfasi } from './Diziler';
 import { seridiKarart } from './gorunum';
+import { Tekrar } from './Hatirla';
 import { Kesfet } from './Kesfet';
 import { Kitaplik } from './Kitaplik';
 import { Okuyucu } from './Okuyucu';
+import { goruldu, oneriSec } from './oneri';
 import { Resim } from './Resim';
 import { Simge, Yuz } from './simgeler';
-import type { Durum, Kart, Kayit, Oge, Seri, SoruCevabi, Tepki } from './tipler';
+import { bugunku, cevapYaz, type Hatirlatma } from './tekrar';
+import type { Dizi, Durum, Kart, Kayit, Oge, Seri } from './tipler';
+import { gunu } from './zevk';
 
 const YENILE_MS = 60 * 60 * 1000;
+/** Bu kadar uzak kalınınca (ya da gün dönünce) dönüş yeni bir giriş sayılır: akış ve öneriler tazelenir. */
+const YENI_GIRIS_MS = 2 * 60 * 60 * 1000;
 
 async function paketiGetir(): Promise<Seri[]> {
   const y = await fetch('./kartlar/kartlar.json', { cache: 'no-cache' });
@@ -20,9 +28,10 @@ async function paketiGetir(): Promise<Seri[]> {
 }
 const birlesik = (a: Seri[], b: Seri[]) => [...new Map([...a, ...b].map((s) => [s.id, s])).values()];
 
-type Sekme = 'akis' | 'kesfet' | 'kitaplik';
+type Sekme = 'akis' | 'diziler' | 'kesfet' | 'kitaplik';
 const SEKMELER: { id: Sekme; ad: string }[] = [
   { id: 'akis', ad: 'Akış' },
+  { id: 'diziler', ad: 'Diziler' },
   { id: 'kesfet', ad: 'Keşfet' },
   { id: 'kitaplik', ad: 'Kitaplığım' },
 ];
@@ -63,15 +72,22 @@ function useGeriTusu(derinlik: number, ustuKapat: () => void) {
 export function App({ depo }: { depo: Depo }) {
   const [seriler, setSeriler] = useState<Seri[]>([]);
   const [durum, setDurum] = useState<Durum>({});
-  const [akis, setAkis] = useState<{ ogeler: Oge[]; baslangic: number } | null>(null);
+  const [diziler, setDiziler] = useState<Dizi[]>([]);
+  /** no: kaçıncı giriş; değişince akış baştan kurulur. */
+  const [akis, setAkis] = useState<{ ogeler: Oge[]; no: number } | null>(null);
+  const [oneriler, setOneriler] = useState<{ tip: 'seri' | 'dizi'; id: string }[]>([]);
+  const gorulenOneri = useRef(new Set<string>());
   const [hata, setHata] = useState(false);
   const [sekme, setSekme] = useState<Sekme>('akis');
   const [gorulen, setGorulen] = useState<Sekme[]>([]);
-  const [okunan, setOkunan] = useState<{ ogeler: Oge[]; baslangic: number; no: number } | null>(null);
+  const [okunan, setOkunan] = useState<{ ogeler: Oge[]; baslangic: number; no: number; dizi?: Dizi } | null>(null);
+  const [acikDizi, setAcikDizi] = useState<string | null>(null);
+  const [tekrar, setTekrar] = useState<Hatirlatma[] | null>(null);
   const [buyuk, setBuyuk] = useState<Kart | null>(null);
   const aktif = useRef(0);
-  const guncel = useRef({ seriler, durum });
-  guncel.current = { seriler, durum };
+  const yuklendi = useRef(false);
+  const guncel = useRef({ seriler, diziler, durum });
+  guncel.current = { seriler, diziler, durum };
 
   const yaz = useCallback(
     (id: string, degistir: (k: Kayit) => Kayit) => {
@@ -85,30 +101,55 @@ export function App({ depo }: { depo: Depo }) {
     [depo],
   );
 
-  const ekle = useCallback((gelen: Seri[]) => {
-    const hepsi = birlesik(guncel.current.seriler, gelen);
-    if (hepsi.length === guncel.current.seriler.length) return;
-    guncel.current.seriler = hepsi;
-    setSeriler(hepsi);
-    setAkis((a) => a && { ...a, ogeler: akisaEkle(a.ogeler, hepsi, guncel.current.durum, aktif.current) });
-  }, []);
+  /** Önerileri yeniden seçer: görülmekte olanlar kalır, eskiyen ya da istenmeyenin yerine yenisi gelir. */
+  const onerileriSec = useCallback(() => {
+    const { seriler: s, diziler: d, durum: k } = guncel.current;
+    const an = Date.now();
+    const { oneriler: yeni, elenen } = oneriSec(s, d, k, an, gunu(an));
+    for (const id of elenen) if (!gorulenOneri.current.has(id)) yaz(id, (x) => ({ ...x, oneri: { ...x.oneri!, elendi: new Date(an).toISOString() } }));
+    setOneriler(yeni.map((o) => ({ tip: o.tip, id: o.is.id })));
+    return new Set(yeni.map((o) => o.is.id));
+  }, [yaz]);
+
+  const ekle = useCallback((gelen: Seri[], gelenDiziler?: Dizi[]) => {
+    const g = guncel.current;
+    const hepsi = birlesik(g.seriler, gelen);
+    const yeniSeri = hepsi.length !== g.seriler.length;
+    const yeniDizi = !!gelenDiziler?.length && JSON.stringify(gelenDiziler) !== JSON.stringify(g.diziler);
+    if (!yeniSeri && !yeniDizi) return;
+    if (yeniSeri) setSeriler((g.seriler = hepsi));
+    if (yeniDizi) setDiziler((g.diziler = gelenDiziler));
+    if (!yuklendi.current) return;
+    onerileriSec();
+    if (yeniSeri) setAkis((a) => a && { ...a, ogeler: akisaEkle(a.ogeler, hepsi, g.durum, aktif.current) });
+  }, [onerileriSec]);
+
+  /** Yeni bir giriş: akış "Bugün" ekranından başlar, yarım kalan hikâye kaldığı karttan gelir. */
+  const girisYap = useCallback(() => {
+    gorulenOneri.current.clear();
+    const onerilen = onerileriSec();
+    const { seriler: s, durum: d } = guncel.current;
+    aktif.current = 0;
+    setAkis((a) => ({ ogeler: akisKur(s, d, bugunku(s, d, Date.now()), onerilen), no: (a?.no ?? 0) + 1 }));
+  }, [onerileriSec]);
 
   const basla = useCallback(async () => {
     setHata(false);
     try {
       const [paket, d] = await Promise.all([paketiGetir(), depo.yukle()]);
-      const hepsi = birlesik(paket, guncel.current.seriler);
+      const g = guncel.current;
+      g.seriler = birlesik(paket, g.seriler);
       const birlesmis = { ...d };
-      for (const [id, k] of Object.entries(guncel.current.durum)) birlesmis[id] = birlestir(d[id], k);
-      guncel.current = { seriler: hepsi, durum: birlesmis };
-      setSeriler(hepsi);
+      for (const [id, k] of Object.entries(g.durum)) birlesmis[id] = birlestir(d[id], k);
+      g.durum = birlesmis;
+      setSeriler(g.seriler);
       setDurum(birlesmis);
-      const ogeler = akisKur(hepsi, birlesmis, Date.now());
-      setAkis({ ogeler, baslangic: baslangicSirasi(ogeler, birlesmis) });
+      yuklendi.current = true;
+      girisYap();
     } catch {
       setHata(true);
     }
-  }, [depo]);
+  }, [depo, girisYap]);
 
   useEffect(() => {
     void basla();
@@ -124,17 +165,42 @@ export function App({ depo }: { depo: Depo }) {
 
   const okundu = useCallback((seri: Seri, sira: number) => yaz(seri.id, (k) => okunduYaz(seri, k, sira, new Date().toISOString())), [yaz]);
   const gecti = useCallback((seri: Seri) => yaz(seri.id, (k) => gectiYaz(seri, k, new Date().toISOString())), [yaz]);
-  const tepkiVer = useCallback(
-    (seri: Seri, id: string, t: Tepki) =>
-      yaz(seri.id, (k) => {
-        const tepki = { ...k.tepki };
-        if (tepki[id] === t) delete tepki[id];
-        else tepki[id] = t;
-        return { ...k, tepki };
+  const begen = useCallback(
+    (id: string, b: 1 | -1) =>
+      yaz(id, (k) => {
+        const { begeni, ...kalan } = k;
+        return begeni === b ? kalan : { ...kalan, begeni: b };
       }),
     [yaz],
   );
-  const cevapla = useCallback((seri: Seri, soru: SoruCevabi) => yaz(seri.id, (k) => ({ ...k, soru })), [yaz]);
+  const cevapla = useCallback((seri: Seri, no: number, dogru: boolean) => yaz(seri.id, (k) => cevapYaz(k, no, dogru, Date.now())), [yaz]);
+  const oneriBegen = useCallback((id: string, b: 1 | -1) => (begen(id, b), onerileriSec()), [begen, onerileriSec]);
+  const oneriGoruldu = useCallback(
+    (id: string) => {
+      if (gorulenOneri.current.has(id)) return;
+      gorulenOneri.current.add(id);
+      yaz(id, (k) => goruldu(k, new Date().toISOString()));
+    },
+    [yaz],
+  );
+  /** Okur hepsini değiştir dedi: gösterilenler açılmamış sayılıp elenir. */
+  const onerileriDegistir = useCallback(() => {
+    const an = new Date().toISOString();
+    for (const { id } of oneriler) yaz(id, (k) => ({ ...k, oneri: { n: k.oneri?.n ?? 1, ilk: k.oneri?.ilk ?? an, elendi: an } }));
+    onerileriSec();
+  }, [oneriler, yaz, onerileriSec]);
+
+  // Uzun aradan sonra dönülünce yeni giriş. Açık bir hikâye ya da pencere varsa yarıda kesilmez.
+  const mesgul = !!okunan || !!acikDizi || !!tekrar || !!buyuk;
+  useEffect(() => {
+    let gitti = Date.now();
+    const bak = () => {
+      if (document.visibilityState === 'hidden') return void (gitti = Date.now());
+      if (yuklendi.current && !mesgul && (Date.now() - gitti > YENI_GIRIS_MS || gunu(gitti) !== gunu(Date.now()))) girisYap();
+    };
+    document.addEventListener('visibilitychange', bak);
+    return () => document.removeEventListener('visibilitychange', bak);
+  }, [mesgul, girisYap]);
 
   const git = useCallback((s: Sekme) => {
     setSekme(s);
@@ -144,15 +210,32 @@ export function App({ depo }: { depo: Depo }) {
 
   /** Tek bir hikâyeyi açar: verilen karttan, yoksa kalınan yerden, bitmişse baştan. */
   const hikayeAc = useCallback((s: Seri, kart?: number) => {
+    const dizi = s.dizi && guncel.current.diziler.find((d) => d.id === s.dizi);
+    if (dizi)
+      return setOkunan((o) => ({ ogeler: diziOgeleri(dizi, guncel.current.seriler, s.id), baslangic: kart ?? kalinan(s, guncel.current.durum), no: (o?.no ?? 0) + 1, dizi }));
     setOkunan((o) => ({ ogeler: [...kartOgeleri(s), { tip: 'bitti', seri: s }], baslangic: kart ?? kalinan(s, guncel.current.durum), no: (o?.no ?? 0) + 1 }));
+  }, []);
+  const bolumAc = useCallback((id: string) => {
+    const s = guncel.current.seriler.find((x) => x.id === id);
+    if (s) hikayeAc(s);
+  }, [hikayeAc]);
+  const diziAc = useCallback((d: Dizi) => setAcikDizi(d.id), []);
+  const tekrarAc = useCallback(() => {
+    const l = bugunku(guncel.current.seriler, guncel.current.durum, Date.now());
+    if (l.length) setTekrar(l);
   }, []);
   const acildi = useRef(false);
   useEffect(() => {
-    const s = !acildi.current && akis && seriler.find((x) => x.id === acilacak);
-    if (!s) return;
+    if (acildi.current || !akis) return;
+    if (diziler.some((d) => d.id === acilacak)) {
+      acildi.current = true;
+      return setAcikDizi(acilacak!);
+    }
+    const s = seriler.find((x) => x.id === acilacak);
+    if (!s || (s.dizi && !diziler.length)) return;
     acildi.current = true;
     hikayeAc(s, 0);
-  }, [akis, seriler, hikayeAc]);
+  }, [akis, seriler, diziler, hikayeAc]);
   const hikayeKapat = useCallback(() => {
     const bakilan = (ogeler: Oge[]) => {
       const o = ogeler[aktif.current];
@@ -161,31 +244,40 @@ export function App({ depo }: { depo: Depo }) {
     setOkunan(null);
     // Ayrı açılıp bitirilen hikâye akışta ikinci kez çıkmasın; bakılan kartın yeri değişmez.
     setAkis((a) => a && { ...a, ogeler: a.ogeler.filter((o, i) => i <= aktif.current || (o.tip !== 'kart' && o.tip !== 'gecis') || o.seri === bakilan(a.ogeler) || !bittiMi(o.seri, guncel.current.durum)) });
-  }, []);
+    onerileriSec();
+  }, [onerileriSec]);
 
-  useGeriTusu((sekme !== 'akis' ? 1 : 0) + (okunan ? 1 : 0) + (buyuk ? 1 : 0), () => {
+  useGeriTusu([sekme !== 'akis', acikDizi, tekrar, okunan, buyuk].filter(Boolean).length, () => {
     if (buyuk) setBuyuk(null);
     else if (okunan) hikayeKapat();
+    else if (tekrar) setTekrar(null);
+    else if (acikDizi) setAcikDizi(null);
     else setSekme('akis');
   });
   useEffect(() => seridiKarart(!!buyuk), [buyuk]);
 
-  /** Günün hikâyesi: gün boyu aynı kalsın diye tarihe göre, okunmamışların arasından. */
+  /** Keşfet'in kapağı: önerilerde ve akışın başında olmayan, sıradaki en uygun hikâye. */
   const gunun = useMemo(() => {
-    const gun = new Date().toLocaleDateString('sv');
-    const uygun = (s: Seri) => {
+    const basta = new Set(akis?.ogeler.flatMap((o) => (o.tip === 'kart' ? [o.seri.id] : [])).filter((id, i, l) => l.indexOf(id) === i).slice(0, 3));
+    return sirala(seriler, guncel.current.durum).find((s) => {
       const { width = 4, height = 3 } = s.cards[0].image; // çok ince uzun fotoğraf geniş kapakta anlaşılmaz
-      const b = durum[s.id]?.basladi;
-      return width / height > 0.6 && (!b || new Date(b).toLocaleDateString('sv') === gun);
-    };
-    const puan = (s: Seri) => [...`${gun}${s.id}`].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
-    return seriler.filter(uygun).sort((a, b) => puan(a) - puan(b))[0];
-    // eslint-disable-next-line -- okudukça değişmesin: yalnız hikâye listesi değişince yeniden seçilir
-  }, [seriler]);
+      return width / height > 0.6 && !basta.has(s.id) && !oneriler.some((o) => o.id === s.id) && !guncel.current.durum[s.id]?.basladi;
+    });
+    // eslint-disable-next-line -- okudukça değişmesin: yalnız yeni girişte ya da hikâye listesi değişince yeniden seçilir
+  }, [seriler, akis?.no]);
 
+  const oneriIsleri = useMemo(
+    () =>
+      oneriler.flatMap(({ tip, id }) => {
+        const is = tip === 'dizi' ? diziler.find((d) => d.id === id) : seriler.find((s) => s.id === id);
+        return is ? [(tip === 'dizi' ? { tip, is: is as Dizi } : { tip, is: is as Seri })] : [];
+      }),
+    [oneriler, seriler, diziler],
+  );
+  const soruSayisi = useMemo(() => bugunku(seriler, durum, Date.now()).length, [seriler, durum]);
   const acikSeri = okunan?.ogeler[0].tip === 'kart' ? okunan.ogeler[0].seri : undefined;
-  const oneriler = useMemo(() => {
-    if (!acikSeri) return [];
+  const sonrasi = useMemo(() => {
+    if (!acikSeri || acikSeri.dizi) return [];
     const okunmamis = sirala(seriler, durum).filter((s) => s.id !== acikSeri.id);
     return [...okunmamis.filter((s) => s.topic === acikSeri.topic), ...okunmamis.filter((s) => s.topic !== acikSeri.topic)].slice(0, 2);
   }, [acikSeri, seriler, durum]);
@@ -207,18 +299,52 @@ export function App({ depo }: { depo: Depo }) {
       </div>
     );
 
-  const ortak = { durum, onOkundu: okundu, onGecti: gecti, onTepki: tepkiVer, onCevap: cevapla, onBuyut: setBuyuk };
-  const ustte = !!okunan || !!buyuk;
+  const ortak = { durum, onOkundu: okundu, onGecti: gecti, onBegeni: begen, onCevap: cevapla, onBuyut: setBuyuk };
+  const ustte = mesgul;
+  const dizi = diziler.find((d) => d.id === acikDizi);
   return (
     <>
       <div className="govde-alan" inert={ustte}>
-        <Okuyucu {...ortak} ogeler={akis.ogeler} baslangic={akis.baslangic} ortulu={sekme !== 'akis' || ustte} onAktif={aktifYaz} onKesfet={kesfeteGit} />
+        <Okuyucu
+          key={akis.no}
+          {...ortak}
+          ogeler={akis.ogeler}
+          baslangic={0}
+          ortulu={sekme !== 'akis' || ustte}
+          onAktif={aktifYaz}
+          onKesfet={kesfeteGit}
+          onAc={hikayeAc}
+          bugun={(acik, ilerle) => {
+            const ilk = akis.ogeler[1];
+            return (
+              <Bugun
+                acik={acik}
+                durum={durum}
+                seriler={seriler}
+                diziler={diziler}
+                oneriler={oneriIsleri}
+                soruSayisi={soruSayisi}
+                siradaki={ilk?.tip === 'kart' ? ilk.seri : undefined}
+                onTekrar={tekrarAc}
+                onAc={hikayeAc}
+                onDizi={diziAc}
+                onBolum={bolumAc}
+                onBegeni={oneriBegen}
+                onGoruldu={oneriGoruldu}
+                onDegistir={onerileriDegistir}
+                onBasla={ilerle}
+              />
+            );
+          }}
+        />
         {gorulen.map((s) => (
           <div key={s} className={`kap${sekme === s ? '' : ' gizli'}`} inert={sekme !== s}>
-            {s === 'kesfet' ? (
-              <Kesfet seriler={seriler} durum={durum} gunun={gunun} onAc={hikayeAc} />
+            {s === 'diziler' ? (
+              <Diziler diziler={diziler} durum={durum} onAc={diziAc} />
+            ) : s === 'kesfet' ? (
+              <Kesfet seriler={seriler} diziler={diziler} durum={durum} gunun={gunun} onAc={hikayeAc} onDizi={diziAc} />
             ) : (
-              <Kitaplik seriler={seriler} durum={durum} onAc={hikayeAc} onKesfet={kesfeteGit} />
+              <Kitaplik seriler={seriler} diziler={diziler} durum={durum} soruSayisi={soruSayisi} onAc={hikayeAc} onDizi={diziAc} onTekrar={tekrarAc} onKesfet={kesfeteGit} />
             )}
           </div>
         ))}
@@ -236,9 +362,19 @@ export function App({ depo }: { depo: Depo }) {
         ))}
       </nav>
 
+      {dizi && (
+        <div className="ortu" role="dialog" aria-modal="true" aria-label={dizi.title} inert={!!okunan || !!buyuk}>
+          <DiziSayfasi dizi={dizi} seriler={seriler} durum={durum} onBolum={bolumAc} onBegeni={begen} onKapat={() => setAcikDizi(null)} />
+        </div>
+      )}
+      {tekrar && (
+        <div className="ortu" role="dialog" aria-modal="true" aria-label="Kısa tekrar" inert={!!okunan || !!buyuk}>
+          <Tekrar liste={tekrar} durum={durum} onCevap={cevapla} onHikaye={(x) => hikayeAc(x, 0)} onKapat={() => setTekrar(null)} />
+        </div>
+      )}
       {okunan && (
         <div className="ortu" role="dialog" aria-modal="true" aria-label={acikSeri?.title}>
-          <Okuyucu key={okunan.no} {...ortak} ogeler={okunan.ogeler} baslangic={okunan.baslangic} ortulu={!!buyuk} oneriler={oneriler} onKesfet={kesfeteGit} onAc={hikayeAc} onKapat={hikayeKapat} />
+          <Okuyucu key={okunan.no} {...ortak} ogeler={okunan.ogeler} baslangic={okunan.baslangic} ortulu={!!buyuk} dizi={okunan.dizi} oneriler={sonrasi} onKesfet={kesfeteGit} onAc={hikayeAc} onKapat={hikayeKapat} />
         </div>
       )}
 

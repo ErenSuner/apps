@@ -13,6 +13,17 @@ const RENKLER: Renk[] = [
 ];
 
 const KONULAR: [RegExp, number][] = [
+  [/mitoloji/i, 5],
+  [/destan/i, 1],
+  [/efsane/i, 2],
+  [/^din/i, 7],
+  [/atatürk/i, 4],
+  [/masal/i, 6],
+  [/edebiyat|^sanat$/i, 3],
+  [/müzik/i, 5],
+  [/felsefe/i, 7],
+  [/film/i, 1],
+  [/^bilim/i, 4],
   [/tarih|savaş|casus/i, 0],
   [/para|marka|reklam|ekonomi/i, 1],
   [/hayvan|doğa|deniz|bitki/i, 2],

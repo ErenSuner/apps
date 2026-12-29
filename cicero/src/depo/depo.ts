@@ -1,4 +1,4 @@
-import type { Durum, Kayit, Seri } from '../tipler';
+import type { Dizi, Durum, Kayit, Seri } from '../tipler';
 
 /**
  * Okuma kayıtlarının ve sonradan gelen serilerin durduğu yer.
@@ -9,6 +9,6 @@ export interface Depo {
   yukle(): Promise<Durum>;
   /** Tek bir serinin kaydını yazar. Çağıran beklemez, hata uygulamayı durdurmaz. */
   kaydet(seriId: string, kayit: Kayit): Promise<void>;
-  /** Pakete gömülü olmayan, sonradan eklenmiş seriler. Yenisi geldikçe geri çağrı yinelenir. */
-  yeniSeriler(gelince: (seriler: Seri[]) => void): void;
+  /** Pakete gömülü olmayan, sonradan eklenmiş hikâyeler ve diziler. Yenisi geldikçe geri çağrı yinelenir. */
+  yeniSeriler(gelince: (seriler: Seri[], diziler?: Dizi[]) => void): void;
 }

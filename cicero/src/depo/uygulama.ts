@@ -1,5 +1,5 @@
 import { birlestir } from '../akis';
-import type { Durum, Kayit, Seri, Tepki } from '../tipler';
+import type { Dizi, Durum, Gorsel, Kayit, Seri, Tepki } from '../tipler';
 import { seriGecerliMi } from './claude';
 import { YerelDepo } from './yerel';
 
@@ -43,7 +43,7 @@ export function parcala(durum: Durum, giden: Record<string, string>, enCok = EN_
   const parcalar: Durum[] = [];
   let boy = Infinity;
   for (const [id, k] of Object.entries(durum)) {
-    if (!k.okunan.length && !Object.keys(k.tepki).length && !k.soru && !k.gecildi) continue;
+    if (!k.okunan.length && !Object.keys(k.tepki).length && !k.soru && !k.gecildi && !k.begeni && !k.oneri) continue;
     const metin = JSON.stringify(k);
     if (giden[id] === iz(metin)) continue;
     const b = new TextEncoder().encode(metin).length + id.length + 8;
@@ -117,7 +117,7 @@ export class UygulamaDepo extends YerelDepo {
   private zaman?: ReturnType<typeof setTimeout>;
   private gidiyor = false;
   private hata = 0;
-  private gelince?: (s: Seri[]) => void;
+  private gelince?: (s: Seri[], d?: Dizi[]) => void;
 
   constructor() {
     super();
@@ -138,20 +138,22 @@ export class UygulamaDepo extends YerelDepo {
     this.planla(BEKLE_MS);
   }
 
-  yeniSeriler(gelince: (seriler: Seri[]) => void) {
+  yeniSeriler(gelince: (seriler: Seri[], diziler?: Dizi[]) => void) {
     this.gelince = gelince;
     void this.serileriAl();
   }
 
   private async serileriAl() {
     try {
-      const y = await fetch(`${DEPO}/seriler?select=id,veri,eklendi&order=eklendi`, { headers: { apikey: ANAHTAR } });
-      if (!y.ok) return;
-      const satirlar = (await y.json()) as { veri: Seri; eklendi: string }[];
-      const seriler = satirlar
-        .map(({ veri, eklendi }) => ({ ...veri, eklendi, cards: veri?.cards?.map((k) => ({ ...k, image: { ...k.image, file: k.image?.file || k.image?.url || '' } })) }))
-        .filter(seriGecerliMi);
-      if (seriler.length) this.gelince?.(seriler);
+      const al = async <T,>(tablo: string) => {
+        const y = await fetch(`${DEPO}/${tablo}?select=id,veri,eklendi&order=eklendi`, { headers: { apikey: ANAHTAR } });
+        return y.ok ? ((await y.json()) as { veri: T; eklendi: string }[]) : [];
+      };
+      const gorsel = <G extends Gorsel>(g: G): G => ({ ...g, file: g?.file || g?.url || '' });
+      const [s, d] = await Promise.all([al<Seri>('seriler'), al<Dizi>('diziler').catch(() => [])]);
+      const seriler = s.map(({ veri, eklendi }) => ({ ...veri, eklendi, cards: veri?.cards?.map((k) => ({ ...k, image: gorsel(k.image) })) })).filter(seriGecerliMi);
+      const diziler = d.map(({ veri, eklendi }) => ({ ...veri, eklendi, kapak: gorsel(veri?.kapak) })).filter((x) => x.id && x.title && x.topic && x.bolumler?.length);
+      if (seriler.length || diziler.length) this.gelince?.(seriler, diziler);
     } catch {
       /* ağ yok ya da depo kapalı: pakettekiler ve önbellektekiler yeter */
     }

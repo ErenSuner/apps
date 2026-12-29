@@ -25,19 +25,9 @@ export function Yuz({ mutsuz = false }: { mutsuz?: boolean }) {
 const cizgi = { fill: 'none', stroke: 'currentColor', strokeWidth: 2.4, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 
 export const Simge = {
-  sasirtti: (
-    <svg viewBox="0 0 24 24" aria-hidden="true" {...cizgi}>
-      <path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4M5.3 5.3 8 8M16 16l2.7 2.7M18.7 5.3 16 8M8 16l-2.7 2.7" />
-    </svg>
-  ),
-  biliyordum: (
+  tamam: (
     <svg viewBox="0 0 24 24" aria-hidden="true" {...cizgi}>
       <path d="m4 12.8 5 5L20 6.6" />
-    </svg>
-  ),
-  sikti: (
-    <svg viewBox="0 0 24 24" aria-hidden="true" {...cizgi}>
-      <path d="M4 6h9L4 18h9M16.5 10H21l-4.5 6H21" />
     </svg>
   ),
   akis: (
@@ -57,6 +47,36 @@ export const Simge = {
       <rect className="dolgu" x="3.5" y="4" width="4.6" height="16" rx="1" />
       <rect className="dolgu" x="8.1" y="4" width="4.6" height="16" rx="1" />
       <path className="dolgu" d="m14.6 5.4 3.5-.9a.8.8 0 0 1 1 .6l3 12.9-4.4 1.1z" />
+    </svg>
+  ),
+  diziler: (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...cizgi}>
+      <path d="M12 7.5v3M12 15.5v2" />
+      <circle className="dolgu" cx="12" cy="4.8" r="2.8" />
+      <circle className="dolgu" cx="12" cy="13" r="2.8" />
+      <circle className="dolgu" cx="12" cy="20" r="2.2" />
+    </svg>
+  ),
+  begen: (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...cizgi}>
+      <path className="dolgu" d="M7.5 10.5 11.6 3c1.6 0 2.7 1.3 2.4 2.9L13.3 9.5h5.2a2 2 0 0 1 2 2.4l-1.3 6.5a2 2 0 0 1-2 1.6H7.5z" />
+      <path d="M3.5 10.5h4V20h-4z" />
+    </svg>
+  ),
+  begenme: (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...cizgi}>
+      <path className="dolgu" d="M16.5 13.5 12.4 21c-1.6 0-2.7-1.3-2.4-2.9l.7-3.6H5.5a2 2 0 0 1-2-2.4l1.3-6.5a2 2 0 0 1 2-1.6h9.7z" />
+      <path d="M20.5 13.5h-4V4h4z" />
+    </svg>
+  ),
+  yenile: (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...cizgi}>
+      <path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4L19.5 9M19.5 4.5V9H15" />
+    </svg>
+  ),
+  ileri: (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...cizgi}>
+      <path d="m9.5 5.5 6.5 6.5-6.5 6.5" />
     </svg>
   ),
   ara: (

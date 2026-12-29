@@ -1,30 +1,29 @@
 import { memo, useState } from 'react';
 import { paragraflar } from './paragraf';
 import { Resim } from './Resim';
+import { Begeni, type BegeniYaz } from './Begeni';
 import { Simge, Yuz } from './simgeler';
-import type { Kart, Seri, Tepki } from './tipler';
-
-const TEPKILER: { id: Tepki; ad: string }[] = [
-  { id: 'sasirtti', ad: 'Şaşırttı' },
-  { id: 'biliyordum', ad: 'Biliyordum' },
-  { id: 'sikti', ad: 'Sıktı' },
-];
+import type { Kart, Seri } from './tipler';
 
 type Props = {
   seri: Seri;
   sira: number;
-  tepki?: Tepki;
+  /** Bölümse dizinin adı; işaret bütün diziye verilir. */
+  diziAdi?: string;
+  begeni?: 1 | -1;
   yakin: boolean;
-  onTepki(seri: Seri, kartId: string, t: Tepki): void;
+  onBegeni: BegeniYaz;
+  /** Akışta: beğenilmeyen hikâyenin kalanını atlar. */
+  onAtla?(seri: Seri): void;
   onBuyut(k: Kart): void;
 };
 
 /** Bütün kartların yazısı hep sayfadadır, böylece boylar değişmez; görsel yalnızca yakındakilerde yüklenir. */
-export const KartEkrani = memo(function KartEkrani({ seri, sira, tepki, yakin, onTepki, onBuyut }: Props) {
+export const KartEkrani = memo(function KartEkrani({ seri, sira, diziAdi, begeni, yakin, onBegeni, onAtla, onBuyut }: Props) {
   const kart = seri.cards[sira];
   const [yuklendi, setYuklendi] = useState(false);
-  const [patlama, setPatlama] = useState(0);
   const son = sira === seri.cards.length - 1;
+  const atlanir = !!onAtla && !son && begeni === -1;
 
   const oran = (kart.image.width ?? 4) / (kart.image.height ?? 3);
   // Çizimler ve çok uzun görseller kırpılmasın diye sayfaya yapıştırılmış baskı gibi durur.
@@ -48,7 +47,7 @@ export const KartEkrani = memo(function KartEkrani({ seri, sira, tepki, yakin, o
         <div className="yazi">
           {sira === 0 && (
             <p className="acilis-etiketi">
-              <b>{seri.topic}</b> {seri.cards.length} kartlık hikâye
+              <b>{diziAdi ?? seri.topic}</b> {seri.dizi ? `${seri.sira}. bölüm, ${seri.cards.length} kart` : `${seri.cards.length} kartlık hikâye`}
             </p>
           )}
           <h2>{kart.title}</h2>
@@ -56,29 +55,14 @@ export const KartEkrani = memo(function KartEkrani({ seri, sira, tepki, yakin, o
             <p key={i}>{p}</p>
           ))}
         </div>
-        {son && <p className="sonu">Hikâyenin sonu</p>}
-        <div className="tepkiler" role="group" aria-label="Bu kart nasıldı?">
-          {TEPKILER.map((t) => (
-            <button
-              key={t.id}
-              aria-pressed={tepki === t.id}
-              onClick={() => {
-                navigator.vibrate?.(t.id === 'sasirtti' ? [10, 40, 18] : 10);
-                if (t.id === 'sasirtti' && tepki !== t.id) setPatlama((n) => n + 1);
-                onTepki(seri, kart.id, t.id);
-              }}
-            >
-              {Simge[t.id]}
-              {t.ad}
-              {t.id === 'sasirtti' && patlama > 0 && (
-                <span className="patlama" key={patlama} aria-hidden="true">
-                  {Array.from({ length: 12 }, (_, i) => (
-                    <i key={i} style={{ '--a': `${i * 30 + (i % 2) * 9}deg`, '--u': `${58 + (i % 3) * 20}px` } as React.CSSProperties} />
-                  ))}
-                </span>
-              )}
+        {son && <p className="sonu">{seri.dizi ? 'Bölümün sonu' : 'Hikâyenin sonu'}</p>}
+        <div className="hikaye-alt">
+          {atlanir && (
+            <button className="atla" onClick={() => onAtla?.(seri)}>
+              Bu hikâyeyi geç {Simge.asagi}
             </button>
-          ))}
+          )}
+          <Begeni sade={!son} id={seri.dizi ?? seri.id} ad={diziAdi ?? seri.title} deger={begeni} onBegeni={onBegeni} />
         </div>
       </div>
     </>

@@ -9,16 +9,21 @@ export function dizinle(seriler: Seri[]): Satir[] {
   return seriler.map((seri) => ({
     seri,
     baslik: ` ${sade(seri.title)}`,
-    konu: ` ${sade(seri.topic)}`,
+    konu: ` ${sade([seri.topic, ...(seri.etiket ?? [])].join(' '))}`,
     kartlar: seri.cards.map((k) => ({ baslik: ` ${sade(k.title)}`, metin: ` ${sade(k.body)}`.replace(/\s+/g, ' ') })),
   }));
 }
 
+const gecer = (alan: string, sorgu: string) => {
+  const kelimeler = sade(sorgu).split(/\s+/).filter(Boolean);
+  return kelimeler.length > 0 && kelimeler.every((k) => alan.search(new RegExp(`[^\\p{L}\\p{N}]${k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'u')) >= 0);
+};
+/** Tek bir metinde arar. */
+export const eslesir = (sorgu: string, metin: string) => gecer(` ${sade(metin)}`, sorgu);
+
 /** Türkçe harf ayrımı gözetmeden arar. Yazılan her kelime, bir kelimenin başında geçmelidir. */
 export function ara(dizin: Satir[], sorgu: string): Sonuc[] {
-  const kelimeler = sade(sorgu).split(/\s+/).filter(Boolean);
-  if (!kelimeler.length) return [];
-  const var_ = (alan: string) => kelimeler.every((k) => alan.search(new RegExp(`[^\\p{L}\\p{N}]${k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'u')) >= 0);
+  const var_ = (alan: string) => gecer(alan, sorgu);
   const bulunan: (Sonuc & { puan: number })[] = [];
   for (const s of dizin) {
     if (var_(s.baslik)) bulunan.push({ seri: s.seri, puan: 0 });

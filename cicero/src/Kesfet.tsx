@@ -1,14 +1,14 @@
 import { useDeferredValue, useMemo, useRef, useState } from 'react';
-import { ara, dizinle } from './ara';
+import { ara, dizinle, eslesir } from './ara';
 import { bittiMi } from './akis';
-import { HikayeKarti, HikayeSatiri } from './HikayeKarti';
+import { HikayeKarti, Satir } from './HikayeKarti';
 import { konuRengi } from './renkler';
 import { Simge, Yuz } from './simgeler';
-import type { Durum, Seri } from './tipler';
+import type { Dizi, Durum, Seri } from './tipler';
 
-type Props = { seriler: Seri[]; durum: Durum; gunun?: Seri; onAc(s: Seri, kart?: number): void };
+type Props = { seriler: Seri[]; diziler: Dizi[]; durum: Durum; gunun?: Seri; onAc(s: Seri, kart?: number): void; onDizi(d: Dizi): void };
 
-export function Kesfet({ seriler, durum, gunun, onAc }: Props) {
+export function Kesfet({ seriler, diziler, durum, gunun, onAc, onDizi }: Props) {
   const [sorgu, setSorgu] = useState('');
   const [konu, setKonu] = useState<string | null>(null);
   const [okunmamis, setOkunmamis] = useState(false);
@@ -18,14 +18,16 @@ export function Kesfet({ seriler, durum, gunun, onAc }: Props) {
 
   const dizin = useMemo(() => dizinle(seriler), [seriler]);
   const sonuclar = useMemo(() => ara(dizin, aranan), [dizin, aranan]);
+  const bulunanDiziler = aranan ? diziler.filter((d) => eslesir(aranan, `${d.title} ${d.topic} ${(d.etiket ?? []).join(' ')}`)) : [];
+  const kisa = useMemo(() => seriler.filter((s) => !s.dizi), [seriler]);
   const konular = useMemo(() => {
     const say = new Map<string, number>();
-    for (const s of seriler) say.set(s.topic, (say.get(s.topic) ?? 0) + 1);
+    for (const s of kisa) say.set(s.topic, (say.get(s.topic) ?? 0) + 1);
     return [...say].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'tr'));
-  }, [seriler]);
+  }, [kisa]);
 
   const secili = konu && konular.some(([k]) => k === konu) ? konu : null;
-  const liste = seriler.filter((s) => (!secili || s.topic === secili) && (!okunmamis || !bittiMi(s, durum)));
+  const liste = kisa.filter((s) => (!secili || s.topic === secili) && (!okunmamis || !bittiMi(s, durum)));
   liste.sort((a, b) => (b.eklendi ?? '').localeCompare(a.eklendi ?? '')); // son yazılanlar önde
   const oneCikan = !secili && gunun && liste.includes(gunun) ? gunun : undefined;
   const sec = (k: string | null) => {
@@ -44,7 +46,7 @@ export function Kesfet({ seriler, durum, gunun, onAc }: Props) {
             type="search"
             enterKeyHint="search"
             autoComplete="off"
-            placeholder="Hikâye, konu ya da isim ara"
+            placeholder="Hikâye, dizi ya da konu ara"
             aria-label="Hikâyelerde ara"
             value={sorgu}
             onChange={(e) => setSorgu(e.target.value)}
@@ -59,17 +61,22 @@ export function Kesfet({ seriler, durum, gunun, onAc }: Props) {
       </div>
 
       {aranan ? (
-        sonuclar.length ? (
+        sonuclar.length + bulunanDiziler.length ? (
           <>
             <p className="sayi" aria-live="polite">
-              {sonuclar.length} hikâye
+              {sonuclar.length + bulunanDiziler.length} sonuç
             </p>
             <ul className="liste">
+              {bulunanDiziler.map((d) => (
+                <Satir key={d.id} konu={d.topic} etiket={`Dizi, ${d.bolumler.length} bölüm`} baslik={d.title} gorsel={d.kapak} alt={d.ozet} onAc={() => onDizi(d)} />
+              ))}
               {sonuclar.map(({ seri, kart }) => (
-                <HikayeSatiri
+                <Satir
                   key={seri.id}
-                  seri={seri}
-                  kayit={durum[seri.id]}
+                  konu={seri.topic}
+                  etiket={seri.dizi ? `${diziler.find((d) => d.id === seri.dizi)?.title ?? seri.topic}, ${seri.sira}. bölüm` : seri.topic}
+                  baslik={seri.title}
+                  gorsel={seri.cards[0].image}
                   alt={kart === undefined ? seri.cards[0].title : `${kart + 1}. kart: ${seri.cards[kart].title}`}
                   onAc={() => onAc(seri, kart)}
                 />

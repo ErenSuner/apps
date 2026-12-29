@@ -1,13 +1,16 @@
 import { HikayeKarti } from './HikayeKarti';
 import { Simge } from './simgeler';
-import type { Seri } from './tipler';
+import type { Dizi, Seri } from './tipler';
 
-export function HikayeSonu({ seri, oneriler, onAc, onKapat }: { seri: Seri; oneriler: Seri[]; onAc?(s: Seri): void; onKapat?(): void }) {
+type Props = { seri: Seri; dizi?: Dizi; oneriler: Seri[]; onAc?(s: Seri): void; onKapat?(): void };
+
+export function HikayeSonu({ seri, dizi, oneriler, onAc, onKapat }: Props) {
+  const sonBolum = dizi && seri.sira === dizi.bolumler.length;
   return (
     <div className="hikaye-sonu">
-      <span className="onay">{Simge.biliyordum}</span>
-      <h2>Hikâye bitti</h2>
-      <p>{seri.title}</p>
+      <span className="onay">{Simge.tamam}</span>
+      <h2>{!dizi ? 'Hikâye bitti' : sonBolum ? 'Diziyi bitirdin' : 'Şimdilik buraya kadar'}</h2>
+      <p>{!dizi ? seri.title : sonBolum ? dizi.title : `${dizi.bolumler[seri.sira!]?.title ?? 'Sıradaki bölüm'} yazılıyor, hazır olunca burada olacak.`}</p>
       {oneriler.length > 0 && (
         <>
           <h3>Sıradaki için</h3>
@@ -19,7 +22,7 @@ export function HikayeSonu({ seri, oneriler, onAc, onKapat }: { seri: Seri; oner
         </>
       )}
       <button className="dugme" onClick={onKapat}>
-        Kapat
+        {dizi ? 'Bölümlere dön' : 'Kapat'}
       </button>
     </div>
   );
