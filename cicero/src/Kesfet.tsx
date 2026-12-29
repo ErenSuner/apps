@@ -1,8 +1,9 @@
 import { useDeferredValue, useMemo, useRef, useState } from 'react';
 import { ara, dizinle, eslesir } from './ara';
 import { bittiMi } from './akis';
+import { DiziKarti } from './Diziler';
 import { HikayeKarti, Satir } from './HikayeKarti';
-import { rafi } from './raflar';
+import { rafi, raflaraDiz } from './raflar';
 import { konuRengi } from './renkler';
 import { Simge, Yuz } from './simgeler';
 import type { Dizi, Durum, Seri } from './tipler';
@@ -22,23 +23,25 @@ export function Kesfet({ seriler, diziler, durum, gunun, onAc, onDizi }: Props) 
   const araniyor = !!aranan;
   const dizin = useMemo(() => (araniyor ? dizinle(seriler) : []), [seriler, araniyor]);
   const sonuclar = useMemo(() => ara(dizin, aranan), [dizin, aranan]);
-  const bulunanDiziler = aranan ? diziler.filter((d) => eslesir(aranan, `${d.title} ${d.topic} ${(d.etiket ?? []).join(' ')}`)) : [];
+  const bulunanDiziler = aranan ? diziler.filter((d) => eslesir(aranan, `${d.title} ${d.topic} ${rafi(d.topic)} ${(d.etiket ?? []).join(' ')}`)) : [];
   const kisa = useMemo(() => seriler.filter((s) => !s.dizi), [seriler]);
-  const konular = useMemo(() => {
-    const say = new Map<string, Map<string, number>>();
-    for (const s of kisa) {
-      const raf = say.get(rafi(s.topic)) ?? new Map<string, number>();
-      say.set(rafi(s.topic), raf.set(s.topic, (raf.get(s.topic) ?? 0) + 1));
-    }
-    // Rafın rengi, içinde en çok geçen konunun rengidir.
-    return [...say]
-      .map(([ad, raf]) => ({ ad, n: [...raf.values()].reduce((t, x) => t + x, 0), renk: [...raf].sort((a, b) => b[1] - a[1])[0][0] }))
-      .sort((a, b) => b.n - a.n || a.ad.localeCompare(b.ad, 'tr'));
-  }, [kisa]);
+  const konular = useMemo(
+    () =>
+      raflaraDiz<Seri | Dizi>([...diziler, ...kisa]).map(({ ad, isler }) => {
+        // Rafın rengi, içinde en çok geçen konunun rengidir.
+        const say = new Map<string, number>();
+        for (const x of isler) say.set(x.topic, (say.get(x.topic) ?? 0) + 1);
+        return { ad, n: isler.length, renk: [...say].sort((x, y) => y[1] - x[1])[0][0] };
+      }),
+    [kisa, diziler],
+  );
 
   const secili = konu && konular.some((k) => k.ad === konu) ? konu : null;
+  const rafDizileri = secili ? diziler.filter((d) => rafi(d.topic) === secili).sort((a, b) => (b.eklendi ?? '').localeCompare(a.eklendi ?? '')) : [];
   const liste = kisa.filter((s) => (!secili || rafi(s.topic) === secili) && (!okunmamis || !bittiMi(s, durum)));
   liste.sort((a, b) => (b.eklendi ?? '').localeCompare(a.eklendi ?? '')); // son yazılanlar önde
+  // Rafta yalnız seri varsa kısa hikâye bölümü hiç görünmez.
+  const kisaVar = !secili || kisa.some((s) => rafi(s.topic) === secili);
   const oneCikan = !secili && gunun && liste.includes(gunun) ? gunun : undefined;
   /** Yüzlerce kapak birden çizilmesin: sona yaklaştıkça uzar. */
   const [sinir, setSinir] = useState(PARCA);
@@ -121,13 +124,25 @@ export function Kesfet({ seriler, diziler, durum, gunun, onAc, onDizi }: Props) 
             ))}
           </div>
           {oneCikan && <HikayeKarti genis seri={oneCikan} kayit={durum[oneCikan.id]} onAc={() => onAc(oneCikan)} />}
+          {!!rafDizileri.length && (
+            <section className="raf">
+              <h2>Seriler</h2>
+              <div className="raf-ic" key={secili}>
+                {rafDizileri.map((d) => (
+                  <DiziKarti key={d.id} dizi={d} durum={durum} seriler={seriler} genis={false} onAc={onDizi} />
+                ))}
+              </div>
+            </section>
+          )}
+          {kisaVar && (
           <div className="bolum-basi">
-            <h2>{secili ?? 'Bütün hikâyeler'}</h2>
+            <h2>{secili ? 'Kısa hikâyeler' : 'Bütün hikâyeler'}</h2>
             <button className="suzgec" aria-pressed={okunmamis} onClick={() => setOkunmamis(!okunmamis)}>
               Okumadıklarım
             </button>
           </div>
-          {liste.length ? (
+          )}
+          {!kisaVar ? null : liste.length ? (
             <div className="izgara">
               {liste
                 .filter((s) => s !== oneCikan)

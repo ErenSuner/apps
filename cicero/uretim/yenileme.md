@@ -29,7 +29,7 @@ Keep the names, the tone and the thread of the story. Don't tell again what an e
 The reader never sees the word "dizi": on screen it is "seri". In card texts and summaries write "bu seride", not "bu dizide", when you mean the dizi itself. "Dizi" stays for a television series.
 
 **A short story.** Follow the output of step 1:
-- "OKURUN KENDİ SÖYLEDİKLERİ" is what the reader asked for in their own words. It outweighs every mark.
+- "OKURUN KENDİ SÖYLEDİKLERİ" is what the reader asked for in their own words. It outweighs every mark. A line that says "Ağırlık:" is what they want most of right now: take new dizis and short stories from there first, and let the one in three below wait.
 - Liked stories and tags with a high number: go near them, but not the same thing again. Disliked ones and low tags: give the topic a rest.
 - "önerildi, açmadı" and "okumadan geçti" are weak hints. Use them only when several share a topic.
 - About one story in three comes from a topic with few or no stories, so that new interests can show themselves.

@@ -129,7 +129,7 @@ Hikâye ya da bölüm başına bir `<id>.json`. `araclar/seri_hazirla.py` denetl
 - Kart metni 70 ile 110 kelime, 2 ya da 3 paragraf. Kart başlığı 3 ile 60 karakter. `ozet` 20 ile 140 karakter. `etiket` 2 ile 5 tane, küçük harf. Soru en çok 140, cevap en çok 160 karakter.
 - `agirlik` konunun ne kadar temel olduğunu söyler: 3 herkesin bilmesi beklenen, 2 bilmek iyi olur, 1 hoş bir yan bilgi. 3'ü az kullan.
 - `width` ve `height` asıl dosyanın piksel boyutu. Yazar bilinmiyorsa `credit` için müze ya da koleksiyon adı.
-- `topic` şunlardan biri: Mitoloji, Destanlar, Efsaneler, Din ve kutsal metinler, Tarih, Atatürk ve Cumhuriyet, Siyaset tarihi, Edebiyat, Masallar, Sanat, Müzik, Felsefe, Bilim, Doğa ve canlılar, İnsan vücudu, Beyin ve davranış, İcatlar ve teknoloji, Film ve dizi dünyası, Dil ve kültür, Yemek, Para ve insan, Coğrafya ve yerler.
+- `topic` şunlardan biri: Mitoloji, Destanlar, Efsaneler, Din ve kutsal metinler, Tarih, Atatürk ve Cumhuriyet, Siyaset tarihi, Edebiyat, Masallar, Sanat, Müzik, Felsefe, Bilim, Doğa ve canlılar, İnsan vücudu, Beyin ve davranış, İcatlar ve teknoloji, Film ve dizi dünyası, Hayali dünyalar, Çizgi roman, Animasyon, Oyunlar, Popüler müzik, Popüler kültür, Dil ve kültür, Yemek, Para ve insan, Coğrafya ve yerler. `Film ve dizi dünyası` ile `Popüler kültür` arasındaki yedi konu uygulamada Popüler kültür rafında toplanır.
 
 ## 13. Bitirmeden önce
 Hikâyeyi hiçbir şey bilmeyen biri gibi baştan sona oku.

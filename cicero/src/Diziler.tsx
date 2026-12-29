@@ -14,7 +14,7 @@ export const gorselSinifi = (g: Gorsel) => ((g.width ?? 4) / (g.height ?? 3) < 0
 const COK = 5;
 
 /** Bir dizinin kapağı: "genis" olunca tam enli, değilse ızgarada dik afiş. */
-function DiziKarti({ dizi, durum, seriler, genis, onAc }: { dizi: Dizi; durum: Durum; seriler: Seri[]; genis: boolean; onAc(d: Dizi): void }) {
+export function DiziKarti({ dizi, durum, seriler, genis, onAc }: { dizi: Dizi; durum: Durum; seriler: Seri[]; genis: boolean; onAc(d: Dizi): void }) {
   const n = diziOkunan(dizi, durum);
   const toplam = dizi.bolumler.length;
   const hazir = dizi.bolumler.filter((b) => seriler.some((s) => s.id === b.id)).length;

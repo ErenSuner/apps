@@ -44,11 +44,14 @@ export function oneriSec(seriler: Seri[], diziler: Dizi[], durum: Durum, an: num
   };
   const okunanKonular = new Set(seriler.filter((s) => durum[s.id]?.basladi).map((s) => s.topic));
   const ayri = (o: Oneri) => !secilen.some((x) => x.is.topic === o.is.topic);
-  // Yeni gelen dizi hemen görünsün: en başa geçer, gerekirse sondaki öneri yerini verir.
-  const dizi = !secilen.some((o) => o.tip === 'dizi') && sirali.find((o) => o.tip === 'dizi' && !dinlenen(o));
+  // Yeni gelen dizi hemen görünsün: en başa geçer, gerekirse sondaki öneri yerini verir. Uygulama açıkken ekrandaki dizi değişmez.
+  const sonDizi = secilen.reduce((t, o) => (o.tip === 'dizi' && (o.is.eklendi ?? '') > t ? o.is.eklendi! : t), '');
+  const dizi = (!gosterilen.length || !sonDizi) && sirali.find((o) => o.tip === 'dizi' && !dinlenen(o) && (!sonDizi || (o.is.eklendi ?? '') > sonDizi));
   if (dizi) {
     sirali.splice(sirali.indexOf(dizi), 1);
     secilen.unshift(dizi);
+    // Arka arkaya yeni diziler gelse de kısa hikâyelere yer kalır.
+    if (secilen.filter((o) => o.tip === 'dizi').length > 3) secilen.splice(secilen.findLastIndex((o) => o.tip === 'dizi'), 1);
     secilen.splice(adet);
   }
   if (!secilen.some((o) => !okunanKonular.has(o.is.topic))) al((o) => !dinlenen(o) && !okunanKonular.has(o.is.topic));
