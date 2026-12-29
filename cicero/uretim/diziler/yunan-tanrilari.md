@@ -5,7 +5,7 @@ Dünyanın kaostan doğuşundan tanrıların susuşuna. Zeus tahtını nasıl al
 ## Bölümler
 
 ### 1. Tanrıların soyağacını yazan çoban
-Yunan tanrılarının hikâyesini kimin derlediğini ve her şeyin neden bir boşlukla başladığını öğreneceksin.
+Dağda koyun güden bir çoban, dünyanın nasıl başladığını yazdı. Peki başlangıçta neden bir tanrı değil de bir boşluk vardı?
 
 - Dağda çoban, akşam şair [File:Hesiod and the Muse.jpg]
 - İlk önce Kaos [File:Gaia entrusts Erichthonios to Athena (Louvre, Ma 579) (28195849402).jpg]
@@ -14,7 +14,7 @@ Yunan tanrılarının hikâyesini kimin derlediğini ve her şeyin neden bir bo�
 - Kaynak: https://en.wikipedia.org/wiki/Theogony, https://en.wikipedia.org/wiki/Hesiod
 
 ### 2. Göğü yerden ayıran orak
-Uranos'un nasıl devrildiğini ve Aphrodite'nin neden denizden çıktığını okuyacaksın.
+Bir anne en küçük oğluna dişli bir orak verdi. O gece gök yerden ayrıldı, denizden de aşk çıktı.
 
 - Gün yüzü görmeyen çocuklar [File:Joachim Wtewael - The Battle Between the Gods and the Titans - WGA25902.jpg]
 - "Bunu kim yapar?" [File:The Mutilation of Uranus by Saturn.jpg]
@@ -23,7 +23,7 @@ Uranos'un nasıl devrildiğini ve Aphrodite'nin neden denizden çıktığını o
 - Kaynak: https://en.wikipedia.org/wiki/Theogony, https://en.wikipedia.org/wiki/Cronus, https://en.wikipedia.org/wiki/Aphrodite
 
 ### 3. Aynı hikâye Çorum'da
-Yunanların tanrı kavgasının, onlardan beş yüz yıl önce Anadolu'da kile yazıldığını göreceksin.
+Yunanların en ünlü tanrı kavgası, onlardan yüzlerce yıl önce Çorum'da kile yazılmıştı.
 
 - Boğazköy'deki tabletler [File:Lion Gate, Hattusa 13 (cropped).jpg]
 - Kumarbi ısırdı [File:Yazilikaya B 12erGruppe.jpg]
@@ -32,7 +32,7 @@ Yunanların tanrı kavgasının, onlardan beş yüz yıl önce Anadolu'da kile y
 - Kaynak: https://en.wikipedia.org/wiki/Kumarbi, https://en.wikipedia.org/wiki/Hattusa, https://en.wikipedia.org/wiki/Teshub
 
 ### 4. Çocuklarını yutan baba
-Kronos'un korkusunu, Rhea'nın hilesini ve Zeus'un bir mağarada nasıl büyüdüğünü okuyacaksın.
+Kronos çocuklarını tek tek yuttu. Altıncısında ağzına giden şey ise bir taştı.
 
 - Önlem [File:Francisco de Goya, Saturno devorando a su hijo (1819-1823).jpg]
 - Kundaktaki taş [File:Rhea presenting Cronus the stone wrapped in cloth.jpg]
@@ -41,7 +41,7 @@ Kronos'un korkusunu, Rhea'nın hilesini ve Zeus'un bir mağarada nasıl büyüd�
 - Kaynak: https://en.wikipedia.org/wiki/Cronus, https://en.wikipedia.org/wiki/Zeus, https://en.wikipedia.org/wiki/Omphalos_of_Delphi
 
 ### 5. On yıl süren savaş
-Zeus'un Titanları nasıl yendiğini ve dünyanın üç kardeş arasında nasıl paylaşıldığını öğreneceksin.
+On yıl süren bir savaş, yüz kollu üç dev ve göğü sırtlamaya mahkûm edilen bir asker.
 
 - İki dağ, iki ordu [File:Mytikas peak 02.jpg]
 - Hapishaneden gelen yardım [File:VaticanVergilFolio08vCyclopsLaboring - detail.jpg]
@@ -50,7 +50,7 @@ Zeus'un Titanları nasıl yendiğini ve dünyanın üç kardeş arasında nasıl
 - Kaynak: https://en.wikipedia.org/wiki/Titanomachy, https://en.wikipedia.org/wiki/Atlas_(mythology), https://en.wikipedia.org/wiki/Theogony
 
 ### 6. Mersin'deki dev
-Zeus'u yenen tek yaratığı, sinirlerinin neden Mersin'de saklandığını ve Etna'yı öğreneceksin.
+Zeus'u yenebilen tek yaratık, tanrının sinirlerini Mersin'de bir mağaraya sakladı.
 
 - Gaia taraf değiştiriyor [File:Zeus Typhon Staatliche Antikensammlungen 596.jpg]
 - Tanrının sinirleri [File:Cennet1.jpg]
@@ -59,7 +59,7 @@ Zeus'u yenen tek yaratığı, sinirlerinin neden Mersin'de saklandığını ve E
 - Kaynak: https://en.wikipedia.org/wiki/Typhon, https://en.wikipedia.org/wiki/Cennet_and_Cehennem, https://en.wikipedia.org/wiki/Mount_Etna
 
 ### 7. Olympos'un on iki koltuğu
-On iki büyük tanrının kim olduğunu ve birinin neden koltuğunu bıraktığını öğreneceksin.
+Olympos'ta on iki koltuk vardı. Biri kavga çıkmasın diye kendi yerini verdi, dünyanın üçte birinin sahibi ise listeye hiç girmedi.
 
 - Bulutların üstünde bir konak [File:Greek - Procession of Twelve Gods and Goddesses - Walters 2340.jpg]
 - Kim kimdir, bir nefeste [File:Raffael, Loggia di Psiche, Villa Farnesina, Rome 03.jpg]
@@ -68,7 +68,7 @@ On iki büyük tanrının kim olduğunu ve birinin neden koltuğunu bıraktığ�
 - Kaynak: https://en.wikipedia.org/wiki/Twelve_Olympians, https://en.wikipedia.org/wiki/Hestia, https://en.wikipedia.org/wiki/Mount_Olympus
 
 ### 8. Zeus neden hep âşık
-Boğaziçi'ne adını veren ineği, Avrupa'nın adını ve Zeus'un aşklarının ne anlattığını öğreneceksin.
+Boğaziçi adını bir inekten, Avrupa bir kızdan aldı. İkisinin de arkasında aynı tanrı var.
 
 - İnek olan kız [File:Io Argos MAN Napoli Inv9556.jpg]
 - Boğanın sırtındaki kız [File:Rembrandt - The Abduction of Europa - Google Art Project.jpg]
@@ -77,7 +77,7 @@ Boğaziçi'ne adını veren ineği, Avrupa'nın adını ve Zeus'un aşklarının
 - Kaynak: https://en.wikipedia.org/wiki/Io_(mythology), https://en.wikipedia.org/wiki/Europa_(consort_of_Zeus), https://en.wikipedia.org/wiki/Hera
 
 ### 9. Baltayla doğum
-Athena'nın Zeus'un başından nasıl çıktığını ve Atina'yı bir zeytinle nasıl aldığını göreceksin.
+Zeus'un başı dayanılmaz ağrıyordu. Demirci baltayı indirdi, içinden zırhlı bir kız çıktı.
 
 - Zeus karısını yutuyor [File:Amphora birth Athena Louvre F32.jpg]
 - Başı ağrıyan tanrı [File:Varvakeion Athena.jpg]
@@ -86,7 +86,7 @@ Athena'nın Zeus'un başından nasıl çıktığını ve Atina'yı bir zeytinle 
 - Kaynak: https://en.wikipedia.org/wiki/Athena, https://en.wikipedia.org/wiki/Metis_(mythology), https://en.wikipedia.org/wiki/Arachne
 
 ### 10. Yeri sarsan
-Poseidon'un neden hem deniz hem deprem tanrısı olduğunu ve suya gömülen şehri öğreneceksin.
+Bir gecede denize gömülen şehrin suçlusu kimdi? Yunanlar denizle depremi neden aynı tanrıya verdi?
 
 - Denizin huysuz kralı [File:Mosaique de Neptune au musée de Sousse, septembre 2013.jpg]
 - Neden depremden de sorumlu [File:Fallen columns.jpg]
@@ -95,7 +95,7 @@ Poseidon'un neden hem deniz hem deprem tanrısı olduğunu ve suya gömülen şe
 - Kaynak: https://en.wikipedia.org/wiki/Poseidon, https://en.wikipedia.org/wiki/Helike, https://en.wikipedia.org/wiki/Cape_Sounion
 
 ### 11. Nar taneleri
-Mevsimlerin neden olduğunu anlatan en eski anne kız hikâyesini ve gizli bir töreni öğreneceksin.
+Bir kız birkaç nar tanesi yedi, dünyaya kış geldi. Peki o gizli törende ne gösteriliyordu?
 
 - Çiçek koparan kız [File:Hades abducting Persephone.jpg]
 - Toprağı durduran anne [File:Marble Statue of Demeter.jpg]
@@ -104,7 +104,7 @@ Mevsimlerin neden olduğunu anlatan en eski anne kız hikâyesini ve gizli bir t
 - Kaynak: https://en.wikipedia.org/wiki/Persephone, https://en.wikipedia.org/wiki/Demeter, https://en.wikipedia.org/wiki/Eleusinian_Mysteries
 
 ### 12. Anadolu'nun ikizleri
-Apollon ile Artemis'in neden bu topraklara ait sayıldığını ve kâhin kadının sırrını öğreneceksin.
+Hiçbir toprak doğum yapan bir kadını kabul etmedi. İkizleri büyüyünce bunu kimse unutmadı.
 
 - Doğum yapacak yer bulamayan kadın [File:Temples at Letoon - panoramio.jpg]
 - Dumanın üstündeki kadın [File:John Collier - Priestess of Delphi - Google Art Project.jpg]
@@ -113,7 +113,7 @@ Apollon ile Artemis'in neden bu topraklara ait sayıldığını ve kâhin kadın
 - Kaynak: https://en.wikipedia.org/wiki/Apollo, https://en.wikipedia.org/wiki/Artemis, https://en.wikipedia.org/wiki/Letoon, https://en.wikipedia.org/wiki/Pythia
 
 ### 13. Doğduğu gün hırsız
-Bebek Hermes'in ilk günde neler çaldığını ve sınırların tanrısının neden hırsızları koruduğunu öğreneceksin.
+Sabah doğdu, öğlen çalgı icat etti, akşam elli inek çaldı. Savunması da hazırdı: ben daha dün doğdum.
 
 - Sabah doğdu, öğlen çaldı [File:De jonge Mercurius steelt runderen van Apollo's kudde Rijksmuseum SK-A-3966.jpeg]
 - "Ben daha dün doğdum" [File:Marble relief with Hermes MET DT6551.jpg]
@@ -122,7 +122,7 @@ Bebek Hermes'in ilk günde neler çaldığını ve sınırların tanrısının n
 - Kaynak: https://en.wikipedia.org/wiki/Hermes, https://en.wikipedia.org/wiki/Homeric_Hymns
 
 ### 14. Demircinin ağı
-Dağdan atılan demirciyi, aşk tanrıçasıyla evliliğini ve bütün Olympos'un güldüğü günü okuyacaksın.
+Topal bir demirci karısını savaş tanrısıyla yakaladı ve bütün Olympos'u seyretmeye çağırdı.
 
 - Annesinin attığı çocuk [File:Wall painting - Hephaistos producing the new arms for Achilles - Pompeii (IX 1 7) - Napoli MAN 9529.jpg]
 - En çirkinle en güzel [File:Wall painting - Ares and Aphrodite - Pompeii (VII 2 23) - Napoli MAN 9249 - 03.jpg]
@@ -131,7 +131,7 @@ Dağdan atılan demirciyi, aşk tanrıçasıyla evliliğini ve bütün Olympos'u
 - Kaynak: https://en.wikipedia.org/wiki/Hephaestus, https://en.wikipedia.org/wiki/Aphrodite, https://en.wikipedia.org/wiki/Adonis
 
 ### 15. İki kere doğan tanrı
-Şarabın tanrısının bacaktan doğuşunu, korsanları ve tiyatronun onun bayramından nasıl çıktığını öğreneceksin.
+Annesi yandı, o babasının bacağından doğdu. Tiyatro da onun şarap bayramından çıktı.
 
 - Yanan anne [File:Gustave Moreau Jupiter et Semele MG-M.jpg]
 - Doğudan gelen tanrı [File:Exekias Dionysos Staatliche Antikensammlungen 2044 n2.jpg]
@@ -140,7 +140,7 @@ Dağdan atılan demirciyi, aşk tanrıçasıyla evliliğini ve bütün Olympos'u
 - Kaynak: https://en.wikipedia.org/wiki/Dionysus, https://en.wikipedia.org/wiki/Semele, https://en.wikipedia.org/wiki/Dionysia
 
 ### 16. Roma'nın kopya tanrıları
-Zeus'un neden Jüpiter olduğunu ve Eskişehir yakınından Roma'ya götürülen kara taşı öğreneceksin.
+Roma savaş kazanmak için Eskişehir yakınından bir taş aldırdı. O taş bir tanrıçaydı.
 
 - Aynı tanrı, başka isim [File:Marbury Hall Zeus - Getty Museum (73.AA.32).jpg]
 - Mars neden Ares değil [File:Colossal statue of Mars, end of 1st century AD, from the Forum Transitorium in Rome, Capitoline Museums (12879072994).jpg]
@@ -149,7 +149,7 @@ Zeus'un neden Jüpiter olduğunu ve Eskişehir yakınından Roma'ya götürülen
 - Kaynak: https://en.wikipedia.org/wiki/Interpretatio_graeca, https://en.wikipedia.org/wiki/Cybele, https://en.wikipedia.org/wiki/Pessinus
 
 ### 17. "Büyük Pan öldü"
-Yunanların tanrılarına gerçekten inanıp inanmadığını ve tapınakların nasıl sustuğunu öğreneceksin.
+Issız bir kıyıdan bir ses geldi: büyük Pan öldü. Tanrılar gerçekten öldü mü, yoksa saklandı mı?
 
 - İnanıyorlar mıydı? [File:Sacrifice Louvre K5.jpg]
 - Denizden gelen ses [File:Vrubel pan.jpg]
