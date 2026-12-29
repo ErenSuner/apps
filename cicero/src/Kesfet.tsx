@@ -63,7 +63,7 @@ export function Kesfet({ seriler, diziler, durum, gunun, onAc, onDizi }: Props) 
             type="search"
             enterKeyHint="search"
             autoComplete="off"
-            placeholder="Hikâye, dizi ya da konu ara"
+            placeholder="Hikâye, seri ya da konu ara"
             aria-label="Hikâyelerde ara"
             value={sorgu}
             onChange={(e) => setSorgu(e.target.value)}
@@ -85,7 +85,7 @@ export function Kesfet({ seriler, diziler, durum, gunun, onAc, onDizi }: Props) 
             </p>
             <ul className="liste">
               {bulunanDiziler.map((d) => (
-                <Satir key={d.id} konu={d.topic} etiket={`Dizi, ${d.bolumler.length} bölüm`} baslik={d.title} gorsel={d.kapak} alt={d.ozet} onAc={() => onDizi(d)} />
+                <Satir key={d.id} konu={d.topic} etiket={`Seri, ${d.bolumler.length} bölüm`} baslik={d.title} gorsel={d.kapak} alt={d.ozet} onAc={() => onDizi(d)} />
               ))}
               {sonuclar.map(({ seri, kart }) => (
                 <Satir

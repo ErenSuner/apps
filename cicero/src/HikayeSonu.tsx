@@ -9,7 +9,7 @@ export function HikayeSonu({ seri, dizi, oneriler, onAc, onKapat }: Props) {
   return (
     <div className="hikaye-sonu">
       <span className="onay">{Simge.tamam}</span>
-      <h2>{!dizi ? 'Hikâye bitti' : sonBolum ? 'Diziyi bitirdin' : 'Şimdilik buraya kadar'}</h2>
+      <h2>{!dizi ? 'Hikâye bitti' : sonBolum ? 'Seriyi bitirdin' : 'Şimdilik buraya kadar'}</h2>
       <p>{!dizi ? seri.title : sonBolum ? dizi.title : `${dizi.bolumler[seri.sira!]?.title ?? 'Sıradaki bölüm'} yazılıyor, hazır olunca burada olacak.`}</p>
       {oneriler.length > 0 && (
         <>

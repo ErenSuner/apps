@@ -61,13 +61,13 @@ export function Diziler({ diziler, seriler, durum, onAc }: { diziler: Dizi[]; se
   const raftaki = [...suren, ...kalan].filter((d) => !buyuk.includes(d));
   const raflar = new Map<string, Dizi[]>();
   for (const d of raftaki) {
-    const ad = suren.includes(d) ? 'Devam ettiklerin' : rafi(d.topic, 'Başka diziler');
+    const ad = suren.includes(d) ? 'Devam ettiklerin' : rafi(d.topic, 'Başka seriler');
     raflar.set(ad, [...(raflar.get(ad) ?? []), d]);
   }
   const kart = (d: Dizi, genis: boolean) => <DiziKarti key={d.id} dizi={d} durum={durum} seriler={seriler} genis={genis} onAc={onAc} />;
   return (
     <div className="ekran diziler">
-      <h1>Diziler</h1>
+      <h1>Seriler</h1>
       <p className="alt-baslik">Büyük eserler ve uzun hikâyeler, bölüm bölüm.</p>
       {buyuk.map((d) => kart(d, true))}
       {[...raflar].map(([ad, l]) => (
@@ -79,7 +79,7 @@ export function Diziler({ diziler, seriler, durum, onAc }: { diziler: Dizi[]; se
       {!diziler.length && (
         <div className="bos">
           <Yuz />
-          <h2>Diziler birazdan burada</h2>
+          <h2>Seriler birazdan burada</h2>
           <p>İnternete bağlanınca kendiliğinden gelirler.</p>
         </div>
       )}
@@ -117,7 +117,7 @@ export function DiziSayfasi({ dizi, seriler, durum, onBolum, onBegeni, onNot, on
                 {basladi ? `Devam et, ${no + 1}. bölüm` : 'Okumaya başla'}
               </button>
             ) : (
-              <p className="dizi-durum">{siradaki ? 'Sıradaki bölüm yazılıyor' : 'Diziyi bitirdin'}</p>
+              <p className="dizi-durum">{siradaki ? 'Sıradaki bölüm yazılıyor' : 'Seriyi bitirdin'}</p>
             )}
             <Begeni sade id={dizi.id} ad={dizi.title} deger={durum[dizi.id]?.begeni} onBegeni={onBegeni} />
           </div>

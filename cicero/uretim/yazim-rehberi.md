@@ -83,6 +83,7 @@ Tevrat, İncil, Kur'an ve başka dinlerin metinleri kültürün temelidir, yazı
 - Okurun yalnız filmi izlediğini varsay. Kitapta farklı olan önemliyse söyle, büyük sürprizi bozacaksan baştan belli et.
 - Hırsızlık iddiası, dava gibi konularda iddia, savunma ve mahkemenin kararı ayrı ayrı ve kesin yazılır. Mahkûm olmayana hırsız denmez.
 - Eserden uzun alıntı yok, şarkı sözü ve şiir metni yok. Kamu malı olmayan film karesi yok.
+- Film ve dizilerin sonraki sürprizlerini açık etme. Okur seriyi hâlâ izliyor olabilir. Bir sırra değinmek şartsa kartın başlığı baştan uyarır.
 
 ## 10. Doğruluk
 - Her iddia, sayfası açılıp okunan bir kaynağa dayanır. Arama sonucundaki özet yetmez. Eserin kendisine ulaşılıyorsa önce o okunur.
