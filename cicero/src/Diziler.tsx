@@ -3,6 +3,7 @@ import { siradakiBolum } from './akis';
 import { okunanSayisi } from './HikayeKarti';
 import { diziBasladi, diziOkunan } from './oneri';
 import { notuVar } from './KimKim';
+import { rafi } from './raflar';
 import { konuRengi } from './renkler';
 import { Resim } from './Resim';
 import { Simge, Yuz } from './simgeler';
@@ -11,17 +12,6 @@ import type { Dizi, Durum, Gorsel, Seri } from './tipler';
 export const gorselSinifi = (g: Gorsel) => ((g.width ?? 4) / (g.height ?? 3) < 0.95 ? 'dikey' : '');
 
 const COK = 5;
-
-/** Raflar geniş tutulur; her konuya ayrı raf açılsa çoğunda tek dizi dururdu. */
-const RAFLAR: [string, string[]][] = [
-  ['Destanlar ve efsaneler', ['Destanlar', 'Mitoloji', 'Efsaneler', 'Masallar']],
-  ['Tarih', ['Tarih', 'Atatürk ve Cumhuriyet', 'Siyaset tarihi']],
-  ['Edebiyat ve sinema', ['Edebiyat', 'Film ve dizi dünyası', 'Dil ve kültür']],
-  ['Din ve düşünce', ['Din ve kutsal metinler', 'Felsefe']],
-  ['Bilim ve canlılar', ['Bilim', 'Doğa ve canlılar', 'İnsan vücudu', 'Beyin ve davranış', 'İcatlar ve teknoloji']],
-  ['Sanat', ['Sanat', 'Müzik']],
-];
-const rafi = (konu: string) => RAFLAR.find(([, l]) => l.includes(konu))?.[0] ?? 'Başka diziler';
 
 /** Bir dizinin kapağı: "genis" olunca tam enli, değilse ızgarada dik afiş. */
 function DiziKarti({ dizi, durum, seriler, genis, onAc }: { dizi: Dizi; durum: Durum; seriler: Seri[]; genis: boolean; onAc(d: Dizi): void }) {
@@ -71,7 +61,7 @@ export function Diziler({ diziler, seriler, durum, onAc }: { diziler: Dizi[]; se
   const raftaki = [...suren, ...kalan].filter((d) => !buyuk.includes(d));
   const raflar = new Map<string, Dizi[]>();
   for (const d of raftaki) {
-    const ad = suren.includes(d) ? 'Devam ettiklerin' : rafi(d.topic);
+    const ad = suren.includes(d) ? 'Devam ettiklerin' : rafi(d.topic, 'Başka diziler');
     raflar.set(ad, [...(raflar.get(ad) ?? []), d]);
   }
   const kart = (d: Dizi, genis: boolean) => <DiziKarti key={d.id} dizi={d} durum={durum} seriler={seriler} genis={genis} onAc={onAc} />;
