@@ -99,7 +99,7 @@ Seni kurtaran kişi sana inanmazsa ne yaparsın?
 
 - On baş [File:Rama and Hanuman fighting Ravana, an album painting on paper, c1820.jpg]
 - Beklenmeyen soğukluk [File:Ramawijaya dan Shinta pada Sendratari Ramayana Prambanan.jpg]
-- Ateş [File:Tulsidas composing his famous Avadhi Ramcharitmanas.jpg]
+- Ateşin içinden [File:Tulsidas composing his famous Avadhi Ramcharitmanas.jpg]
 - Lambalar [File:Ayodhya Diwali 2021 09.jpg]
 - Kaynak: https://en.wikipedia.org/wiki/Ravana, https://en.wikipedia.org/wiki/Diwali
 
