@@ -43,7 +43,7 @@ Do steps 4 and 5 for one piece at a time, so that a run that is cut short still 
    - the exact file name, as in the page's title
    - the size in pixels of the original file
    - the author and the license. Only public domain, CC0, CC BY and CC BY-SA. Anything else, or a license you can't see: another picture.
-   If the important part is not in the middle, add `focus`.
+   If the important part is not in the middle, add `focus`. A map or a document whose edges matter gets `"tam": true`, then the app shows it whole.
 3. **Recall questions.** `hatirla` holds two or three things that are worth still knowing in a year. Each has one clear, short answer and can be understood weeks later without the story in view.
 4. **File.** Save it as `ID.json` in a new folder outside the clone, with the fields from the guide.
 

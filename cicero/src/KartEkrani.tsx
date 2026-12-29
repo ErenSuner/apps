@@ -28,8 +28,8 @@ export const KartEkrani = memo(function KartEkrani({ seri, sira, diziAdi, begeni
   const atlanir = !!onAtla && !son && begeni === -1;
 
   const oran = (kart.image.width ?? 4) / (kart.image.height ?? 3);
-  // Çizimler ve çok uzun görseller kırpılmasın diye sayfaya yapıştırılmış baskı gibi durur.
-  const baski = kart.image.license === 'Özgün çizim' || oran > 1.9 || oran < 0.5;
+  // Haritalar, çizimler ve çok uzun görseller kırpılmasın diye sayfaya yapıştırılmış baskı gibi durur.
+  const baski = kart.image.tam || kart.image.license === 'Özgün çizim' || oran > 1.9 || oran < 0.5;
 
   return (
     <>

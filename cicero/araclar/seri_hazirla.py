@@ -6,7 +6,7 @@ Dosyanın alanları yazım rehberinde. İçinde "bolumler" varsa dizidir. --degi
 
 Kartta image, Commons dosya sayfasında görülenlerle yazılır:
     {"commons": "File:Ad.jpg", "width": 2129, "height": 2657, "credit": "...", "license": "CC BY 3.0", "alt": "..."}
-Dikey görselde önemli yer ortada değilse "focus": "50% 20%" eklenir. Adresleri bu betik dosya adından hesaplar.
+Dikey görselde önemli yer ortada değilse "focus": "50% 20%" eklenir. Harita ve belge gibi kenarı kesilmemesi gerekenlere "tam": true eklenir. Adresleri bu betik dosya adından hesaplar.
 """
 import hashlib, json, re, sys, urllib.parse
 from pathlib import Path
@@ -51,6 +51,7 @@ def gorsel(kid: str, im: dict) -> dict:
         "credit": credit if len(credit) <= 70 else credit[:69].rstrip(" ,;") + "…", "license": lisans,
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(ad, safe="()*,;:@"),
         **({"focus": im["focus"]} if "focus" in im else {}),
+        **({"tam": True} if im.get("tam") else {}),
     }
 
 

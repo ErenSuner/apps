@@ -16,7 +16,7 @@
   .r.bozuk { background: #c00; }
   b { color: #a00; }
 </style>
-<body></body>
+<body aria-hidden="true"></body>
 <script type="module">
   const DEPO = 'https://nqvzggttlswdvfyncgaz.supabase.co/rest/v1', ANAHTAR = 'sb_publishable_abztclRBi6yEpCSlUkPnVA_vVVVWpD8';
   const q = new URLSearchParams(location.search);
@@ -33,7 +33,7 @@
     const s = document.createElement('section');
     for (const k of kartlar) {
       const g = k.image, oran = (g.width ?? 4) / (g.height ?? 3), f = document.createElement('figure'), r = document.createElement('div'), i = new Image(), y = document.createElement('div');
-      r.className = `r ${g.license === 'Özgün çizim' || oran > 1.9 || oran < 0.5 ? 'baski' : oran < 0.95 ? 'dikey' : ''}`;
+      r.className = `r ${g.tam || g.license === 'Özgün çizim' || oran > 1.9 || oran < 0.5 ? 'baski' : oran < 0.95 ? 'dikey' : ''}`;
       r.style.height = `${Math.min(Math.max(195 / oran, 135), 213)}px`;
       if (g.focus) i.style.objectPosition = g.focus;
       i.onerror = () => r.classList.add('bozuk');

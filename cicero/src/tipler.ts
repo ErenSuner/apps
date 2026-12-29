@@ -1,6 +1,6 @@
-/** width, height: yer önceden ayrılsın diye. focus: kırpılınca görünmesi gereken yer.
+/** width, height: yer önceden ayrılsın diye. focus: kırpılınca görünmesi gereken yer. tam: hiç kırpılmasın (harita, belge).
  * file: uygulamanın kendi kopyası. url: kopya yoksa denenecek Wikimedia adresi. */
-export type Gorsel = { file: string; url?: string; alt: string; credit?: string; license?: string; sourceUrl?: string; width?: number; height?: number; focus?: string };
+export type Gorsel = { file: string; url?: string; alt: string; credit?: string; license?: string; sourceUrl?: string; width?: number; height?: number; focus?: string; tam?: boolean };
 export type Kart = { id: string; title: string; body: string; image: Gorsel };
 export type Soru = { text: string; options: string[]; answer: number; explain: string };
 export type Seri = {
