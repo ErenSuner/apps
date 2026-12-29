@@ -89,7 +89,7 @@ Yalan söylemedi, yalnız bir şeyi eksik söyledi. Boynundaki küçük çizik �
 Aşk onların seçimi miydi, bir kadeh şarabın mı? Sekiz yüz yıldır bunun kavgası yapılıyor.
 
 - Yaralı düşman [File:Boys King Arthur - N. C. Wyeth - p130.jpg]
-- Gemideki kadeh [File:John William waterhouse tristan and isolde with the potion.jpg]
+- Gemideki kadeh [File:John william waterhouse tristan and isolde with the potion.jpg]
 - Aradaki kılıç [File:August Spieß - Tristan und Isolde von König Marke entdeckt.jpg]
 - Siyah yelken [File:Rogelio de Egusquiza - Tristan and Isolt (Death) - Google Art Project.jpg]
 - Kaynak: https://en.wikipedia.org/wiki/Tristan_and_Iseult, https://en.wikipedia.org/wiki/Tristan
