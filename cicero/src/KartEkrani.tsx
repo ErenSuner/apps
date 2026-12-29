@@ -12,22 +12,26 @@ type Props = {
   diziAdi?: string;
   begeni?: 1 | -1;
   yakin: boolean;
+  /** Sol üstte geri düğmesi var; etiket ona yer bırakır. */
+  geri?: boolean;
+  /** Sağ üstte "Kim kim?" düğmesi var. */
+  not?: boolean;
   onBegeni: BegeniYaz;
   /** Akışta: beğenilmeyen hikâyenin kalanını atlar. */
   onAtla?(seri: Seri): void;
   onBuyut(k: Kart): void;
 };
 
-/** Bütün kartların yazısı hep sayfadadır, böylece boylar değişmez; görsel yalnızca yakındakilerde yüklenir. */
-export const KartEkrani = memo(function KartEkrani({ seri, sira, diziAdi, begeni, yakin, onBegeni, onAtla, onBuyut }: Props) {
+/** Yazı hep sayfadadır, böylece kart boyu okurken değişmez; görsel yalnızca yakındakilerde yüklenir. */
+export const KartEkrani = memo(function KartEkrani({ seri, sira, diziAdi, begeni, yakin, geri, not, onBegeni, onAtla, onBuyut }: Props) {
   const kart = seri.cards[sira];
   const [yuklendi, setYuklendi] = useState(false);
   const son = sira === seri.cards.length - 1;
   const atlanir = !!onAtla && !son && begeni === -1;
 
   const oran = (kart.image.width ?? 4) / (kart.image.height ?? 3);
-  // Çizimler ve çok uzun görseller kırpılmasın diye sayfaya yapıştırılmış baskı gibi durur.
-  const baski = kart.image.license === 'Özgün çizim' || oran > 1.9 || oran < 0.5;
+  // Haritalar, çizimler ve çok uzun görseller kırpılmasın diye sayfaya yapıştırılmış baskı gibi durur.
+  const baski = kart.image.tam || kart.image.license === 'Özgün çizim' || oran > 1.9 || oran < 0.5;
 
   return (
     <>
@@ -42,6 +46,14 @@ export const KartEkrani = memo(function KartEkrani({ seri, sira, diziAdi, begeni
           />
         )}
       </button>
+      <p className={`ust${geri ? ' geriyle' : ''}${not ? ' notla' : ''}`}>
+        <b>{seri.title}</b>
+        <span className="noktalar" role="img" aria-label={`Kart ${sira + 1}, toplam ${seri.cards.length}`}>
+          {seri.cards.map((k, i) => (
+            <i key={k.id} className={i === sira ? 'burada' : i < sira ? 'gecti' : ''} />
+          ))}
+        </span>
+      </p>
       <div className="govde">
         {kart.image.credit && kart.image.credit !== 'Bilinmiyor' && <p className="kunye">{kart.image.credit}</p>}
         <div className="yazi">

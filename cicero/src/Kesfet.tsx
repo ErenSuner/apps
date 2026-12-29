@@ -8,6 +8,8 @@ import type { Dizi, Durum, Seri } from './tipler';
 
 type Props = { seriler: Seri[]; diziler: Dizi[]; durum: Durum; gunun?: Seri; onAc(s: Seri, kart?: number): void; onDizi(d: Dizi): void };
 
+const PARCA = 24;
+
 export function Kesfet({ seriler, diziler, durum, gunun, onAc, onDizi }: Props) {
   const [sorgu, setSorgu] = useState('');
   const [konu, setKonu] = useState<string | null>(null);
@@ -16,7 +18,8 @@ export function Kesfet({ seriler, diziler, durum, gunun, onAc, onDizi }: Props) 
   const giris = useRef<HTMLInputElement>(null);
   const aranan = useDeferredValue(sorgu.trim());
 
-  const dizin = useMemo(() => dizinle(seriler), [seriler]);
+  const araniyor = !!aranan;
+  const dizin = useMemo(() => (araniyor ? dizinle(seriler) : []), [seriler, araniyor]);
   const sonuclar = useMemo(() => ara(dizin, aranan), [dizin, aranan]);
   const bulunanDiziler = aranan ? diziler.filter((d) => eslesir(aranan, `${d.title} ${d.topic} ${(d.etiket ?? []).join(' ')}`)) : [];
   const kisa = useMemo(() => seriler.filter((s) => !s.dizi), [seriler]);
@@ -30,13 +33,20 @@ export function Kesfet({ seriler, diziler, durum, gunun, onAc, onDizi }: Props) 
   const liste = kisa.filter((s) => (!secili || s.topic === secili) && (!okunmamis || !bittiMi(s, durum)));
   liste.sort((a, b) => (b.eklendi ?? '').localeCompare(a.eklendi ?? '')); // son yazılanlar önde
   const oneCikan = !secili && gunun && liste.includes(gunun) ? gunun : undefined;
+  /** Yüzlerce kapak birden çizilmesin: sona yaklaştıkça uzar. */
+  const [sinir, setSinir] = useState(PARCA);
+  const uzat = () => {
+    const e = ekran.current!;
+    if (e.scrollHeight - e.scrollTop < e.clientHeight * 3) setSinir((n) => (n < liste.length ? n + PARCA : n));
+  };
   const sec = (k: string | null) => {
+    setSinir(PARCA);
     setKonu(k);
     ekran.current?.scrollTo({ top: 0 });
   };
 
   return (
-    <div className="ekran" ref={ekran}>
+    <div className="ekran" ref={ekran} onScroll={uzat}>
       <h1>Keşfet</h1>
       <div className="arama-kutusu">
         <label className="arama">
@@ -114,6 +124,7 @@ export function Kesfet({ seriler, diziler, durum, gunun, onAc, onDizi }: Props) 
             <div className="izgara">
               {liste
                 .filter((s) => s !== oneCikan)
+                .slice(0, sinir)
                 .map((s) => (
                   <HikayeKarti key={s.id} seri={s} kayit={durum[s.id]} onAc={() => onAc(s)} />
                 ))}

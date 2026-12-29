@@ -1,6 +1,6 @@
 import { birlestir } from '../akis';
-import type { Dizi, Durum, Gorsel, Kayit, Seri, Tepki } from '../tipler';
-import { seriGecerliMi } from './claude';
+import type { Dizi, Durum, Kayit, Seri, Tepki } from '../tipler';
+import { arsivdekiler, arsiviOku, arsiviTazele, type Arsiv } from './arsiv';
 import { YerelDepo } from './yerel';
 
 /**
@@ -118,6 +118,8 @@ export class UygulamaDepo extends YerelDepo {
   private gidiyor = false;
   private hata = 0;
   private gelince?: (s: Seri[], d?: Dizi[]) => void;
+  private arsiv?: Arsiv;
+  private aliniyor = false;
 
   constructor() {
     super();
@@ -143,20 +145,32 @@ export class UygulamaDepo extends YerelDepo {
     void this.serileriAl();
   }
 
+  /** Önce telefondaki arşiv verilir, sonra depodaki yenilikler. */
   private async serileriAl() {
+    if (this.aliniyor) return;
+    this.aliniyor = true;
+    const ver = () => {
+      const { seriler, diziler } = arsivdekiler(this.arsiv!);
+      this.gelince?.(seriler, diziler);
+    };
     try {
-      const al = async <T,>(tablo: string) => {
-        const y = await fetch(`${DEPO}/${tablo}?select=id,veri,eklendi&order=eklendi`, { headers: { apikey: ANAHTAR } });
-        return y.ok ? ((await y.json()) as { veri: T; eklendi: string }[]) : [];
-      };
-      const gorsel = <G extends Gorsel>(g: G): G => ({ ...g, file: g?.file || g?.url || '' });
-      const [s, d] = await Promise.all([al<Seri>('seriler'), al<Dizi>('diziler').catch(() => [])]);
-      const seriler = s.map(({ veri, eklendi }) => ({ ...veri, eklendi, cards: veri?.cards?.map((k) => ({ ...k, image: gorsel(k.image) })) })).filter(seriGecerliMi);
-      const diziler = d.map(({ veri, eklendi }) => ({ ...veri, eklendi, kapak: gorsel(veri?.kapak) })).filter((x) => x.id && x.title && x.topic && x.bolumler?.length);
-      if (seriler.length || diziler.length) this.gelince?.(seriler, diziler);
+      if (!this.arsiv) {
+        this.arsiv = await arsiviOku();
+        if (Object.keys(this.arsiv.seriler).length) ver();
+      }
+      const yeni = await arsiviTazele(this.arsiv, async (yol) => {
+        const y = await fetch(`${DEPO}/${yol}`, { headers: { apikey: ANAHTAR } });
+        if (!y.ok) throw new Error(String(y.status));
+        return y.json();
+      });
+      if (yeni) {
+        this.arsiv = yeni;
+        ver();
+      }
     } catch {
-      /* ağ yok ya da depo kapalı: pakettekiler ve önbellektekiler yeter */
+      /* ağ yok ya da depo kapalı: arşivdekiler yeter */
     }
+    this.aliniyor = false;
   }
 
   private planla(ms: number) {

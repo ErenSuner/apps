@@ -19,10 +19,10 @@ export const diziOkunan = (d: Dizi, durum: Durum) => d.bolumler.filter((b) => du
 export const diziBasladi = (d: Dizi, durum: Durum) => d.bolumler.some((b) => durum[b.id]?.basladi);
 
 /**
- * Bu girişin önerileri. Görülmekte olanlar yerinde kalır, eskiyenlerin yerine yenisi gelir.
+ * Bu girişin önerileri. Ekrandakiler ve görülmekte olanlar yerinde kalır, eskiyenlerin yerine yenisi gelir.
  * Yeniler hep aynı yerden seçilmez: bir dizi, puanı yüksek farklı konular ve hiç okunmamış bir konu.
  */
-export function oneriSec(seriler: Seri[], diziler: Dizi[], durum: Durum, an: number, gun: string, adet = 5): { oneriler: Oneri[]; elenen: string[] } {
+export function oneriSec(seriler: Seri[], diziler: Dizi[], durum: Durum, an: number, gun: string, gosterilen: string[] = [], adet = 5): { oneriler: Oneri[]; elenen: string[] } {
   const puan = puanla([...seriler, ...diziler], durum, gun);
   const hepsi: Oneri[] = [
     ...diziler.filter((d) => !diziBasladi(d, durum) && seriler.some((s) => s.dizi === d.id)).map((is) => ({ tip: 'dizi', is }) as const),
@@ -32,7 +32,8 @@ export function oneriSec(seriler: Seri[], diziler: Dizi[], durum: Durum, an: num
   const elenen = hepsi.filter((o) => eskidi(kayit(o), an)).map((o) => o.is.id);
   const dinlenen = (o: Oneri) => elenen.includes(o.is.id) || (!!kayit(o)?.elendi && an - Date.parse(kayit(o)!.elendi!) < DINLENME);
 
-  const secilen = hepsi.filter((o) => kayit(o) && !kayit(o)!.elendi && !dinlenen(o)).slice(0, adet);
+  const yer = (o: Oneri) => (gosterilen.includes(o.is.id) ? gosterilen.indexOf(o.is.id) : 99);
+  const secilen = hepsi.filter((o) => (yer(o) < 99 || (kayit(o) && !kayit(o)!.elendi)) && !dinlenen(o)).sort((a, b) => yer(a) - yer(b)).slice(0, adet);
   // Hepsi görülmüşse en eskiden elenenler geri döner.
   const sonra = (o: Oneri) => (elenen.includes(o.is.id) ? 'z' : dinlenen(o) ? kayit(o)!.elendi! : '');
   const sirali = hepsi.filter((o) => !secilen.includes(o)).sort((a, b) => (sonra(a) < sonra(b) ? -1 : sonra(a) > sonra(b) ? 1 : puan(b.is) - puan(a.is)));
@@ -43,7 +44,13 @@ export function oneriSec(seriler: Seri[], diziler: Dizi[], durum: Durum, an: num
   };
   const okunanKonular = new Set(seriler.filter((s) => durum[s.id]?.basladi).map((s) => s.topic));
   const ayri = (o: Oneri) => !secilen.some((x) => x.is.topic === o.is.topic);
-  if (!secilen.some((o) => o.tip === 'dizi')) al((o) => o.tip === 'dizi' && !dinlenen(o));
+  // Yeni gelen dizi hemen görünsün: en başa geçer, gerekirse sondaki öneri yerini verir.
+  const dizi = !secilen.some((o) => o.tip === 'dizi') && sirali.find((o) => o.tip === 'dizi' && !dinlenen(o));
+  if (dizi) {
+    sirali.splice(sirali.indexOf(dizi), 1);
+    secilen.unshift(dizi);
+    secilen.splice(adet);
+  }
   if (!secilen.some((o) => !okunanKonular.has(o.is.topic))) al((o) => !dinlenen(o) && !okunanKonular.has(o.is.topic));
   while (al((o) => !dinlenen(o) && ayri(o)));
   while (al(() => true));

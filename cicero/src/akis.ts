@@ -55,7 +55,7 @@ export function birlestir(eski: Kayit | undefined, yeni: Kayit | undefined): Kay
 
 const ARANAN = 6;
 /**
- * Akışa girecek kısa hikâyeler: yarım kalanlar, sonra puanına göre okunmamışlar, en sonda okumadan geçilenler.
+ * Akışa girecek kısa hikâyeler: en son yarım kalan, sonra puanına göre öbürleri (yarım olanlar biraz önde), en sonda okumadan geçilenler.
  * Art arda (dünle bugün arasında da) aynı konu gelmesin diye sıradaki, ilk birkaç adayın içinden seçilir.
  * Beğenilmeyen hikâye ve dizi bölümleri akışa girmez.
  */
@@ -63,11 +63,12 @@ export function sirala(seriler: Seri[], durum: Durum, gun = gunu(Date.now())): S
   const kisa = seriler.filter((s) => !s.dizi && durum[s.id]?.begeni !== -1);
   const baslanan = kisa.filter((s) => durum[s.id]?.basladi).sort((a, b) => (durum[a.id].basladi! < durum[b.id].basladi! ? -1 : 1));
   const gecildi = (s: Seri) => !!durum[s.id]?.gecildi;
-  const yarim = baslanan.filter((s) => !bittiMi(s, durum) && !gecildi(s)).reverse();
+  const yarimlar = baslanan.filter((s) => !bittiMi(s, durum) && !gecildi(s));
+  const yarim = yarimlar.slice(-1);
   const puan = puanla(seriler, durum, gun);
   const kalan = kisa
     .filter((s) => !bittiMi(s, durum) && !yarim.includes(s))
-    .map((s) => ({ s, p: puan(s) }))
+    .map((s) => ({ s, p: puan(s) + (yarimlar.includes(s) ? 0.7 : 0) }))
     .sort((a, b) => b.p - a.p)
     .map((x) => x.s);
 

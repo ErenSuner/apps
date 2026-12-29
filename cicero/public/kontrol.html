@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Bütün kart görsellerini uygulamadaki kırpmayla yan yana dizer; kötü kadrajı gözle bulmak için. Okuma göndermez.
+     kontrol.html?seri=ilyada  (kimliği böyle başlayanlar)   &saat=3  (son üç saatte eklenenler)   &atla=20  (ilk 20 satırı atla) -->
+<html lang="tr">
+<meta charset="utf-8" />
+<meta name="robots" content="noindex" />
+<title>Kadraj kontrolü</title>
+<style>
+  body { margin: 0; font: 11px/1.25 sans-serif; background: #fff; color: #111; }
+  section { display: flex; gap: 6px; padding: 4px; border-bottom: 2px solid #111; }
+  figure { margin: 0; width: 195px; flex: none; }
+  .r { position: relative; width: 195px; overflow: hidden; background: #ddd; }
+  .r img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+  .r.dikey img { object-position: 50% 8%; }
+  .r.baski img { object-fit: contain; }
+  .r.bozuk { background: #c00; }
+  b { color: #a00; }
+</style>
+<body aria-hidden="true"></body>
+<script type="module">
+  const DEPO = 'https://nqvzggttlswdvfyncgaz.supabase.co/rest/v1', ANAHTAR = 'sb_publishable_abztclRBi6yEpCSlUkPnVA_vVVVWpD8';
+  const q = new URLSearchParams(location.search);
+  const al = async (ad) => (await fetch(`${DEPO}/${ad}?select=id,veri,guncellendi&order=eklendi&limit=1000`, { headers: { apikey: ANAHTAR } })).json();
+  const [diziler, seriler] = await Promise.all([al('diziler'), al('seriler')]);
+  const sinir = q.get('saat') ? Date.now() - q.get('saat') * 36e5 : 0;
+  const uyar = (x) => (!q.get('seri') || x.id.startsWith(q.get('seri'))) && Date.parse(x.guncellendi) >= sinir;
+  const satir = [
+    ...diziler.filter(uyar).map((d) => [{ id: `${d.id} KAPAK`, title: d.veri.title, image: d.veri.kapak }]),
+    ...seriler.filter(uyar).sort((a, b) => (a.veri.dizi ?? '').localeCompare(b.veri.dizi ?? '') || (a.veri.sira ?? 0) - (b.veri.sira ?? 0)).map((s) => s.veri.cards),
+  ].slice(+(q.get('atla') ?? 0));
+  // Telefonda okuma alanı 390x710; burada yarı boy.
+  for (const kartlar of satir) {
+    const s = document.createElement('section');
+    for (const k of kartlar) {
+      const g = k.image, oran = (g.width ?? 4) / (g.height ?? 3), f = document.createElement('figure'), r = document.createElement('div'), i = new Image(), y = document.createElement('div');
+      r.className = `r ${g.tam || g.license === 'Özgün çizim' || oran > 1.9 || oran < 0.5 ? 'baski' : oran < 0.95 ? 'dikey' : ''}`;
+      r.style.height = `${Math.min(Math.max(195 / oran, 135), 213)}px`;
+      if (g.focus) i.style.objectPosition = g.focus;
+      i.onerror = () => r.classList.add('bozuk');
+      i.loading = 'lazy';
+      i.src = g.url.replace('/960px-', '/500px-');
+      r.append(i);
+      const b = document.createElement('b');
+      b.textContent = `${k.id} `;
+      y.append(b, `${k.title} [${g.alt ?? ''}]`);
+      f.append(r, y);
+      s.append(f);
+    }
+    document.body.append(s);
+  }
+</script>
+</html>

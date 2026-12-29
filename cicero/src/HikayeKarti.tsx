@@ -34,7 +34,7 @@ export function HikayeKarti({ seri, kayit, genis = false, onAc }: { seri: Seri; 
   return (
     <button className={`hikaye${genis ? ' genis' : ''}`} style={konuRengi(seri.topic)} onClick={onAc}>
       <span className="kapak-resmi">
-        <Resim gorsel={seri.cards[0].image} className={kapakSinifi(seri)} lazy />
+        <Resim kucuk={!genis} gorsel={seri.cards[0].image} className={kapakSinifi(seri)} lazy />
         <Ilerleme seri={seri} kayit={kayit} />
       </span>
       {yeniMi(seri, kayit) && <span className="yeni">Yeni</span>}
@@ -55,7 +55,7 @@ export function Satir({ konu, etiket = konu, baslik, alt, gorsel, oran, onAc }: 
     <li style={konuRengi(konu)}>
       <button className="satir" onClick={onAc}>
         <span className="kapak-resmi">
-          <Resim gorsel={gorsel} lazy className={(gorsel.width ?? 4) / (gorsel.height ?? 3) < 0.95 ? 'dikey' : ''} />
+          <Resim kucuk gorsel={gorsel} lazy className={(gorsel.width ?? 4) / (gorsel.height ?? 3) < 0.95 ? 'dikey' : ''} />
         </span>
         <span className="hikaye-yazi">
           <small>{etiket}</small>
