@@ -70,7 +70,7 @@ Kuleden saçlarını aşağı bırakan bir kız. Bu kez Rapunzel değil, Rüstem
 ### 8. Yedi konak
 Pehlivan uyurken aslanı kim öldürdü? Rüstem'in en sadık dostu iki değil dört ayaklıydı.
 
-- İran'ın fiyatı [File:"Rustam Lassos Rakhsh", Folio from a Shahnama (Book of Kings) of Firdausi MET DP108555.jpg]
+- İran'ın fiyatı [File:"Rustam Lassos Rakhsh", Folio from a Shahnama (Book of Kings) MET DP215848.jpg]
 - Övgüye kanan şah [File:Firdawsi - The King of Mazandaran Changes Himself into a Rock - Walters W60282B - Full Page.jpg]
 - Uyuyan pehlivan [File:Sleeping Rustam.jpg]
 - Devin mağarası [File:Firdawsi - Rustam Slays the White Div (the 7th Feat) - Walters W60091A - Full Page.jpg]
@@ -79,10 +79,10 @@ Pehlivan uyurken aslanı kim öldürdü? Rüstem'in en sadık dostu iki değil d
 ### 9. Kartallarla göğe
 Şah gökyüzünü fethetmek için dört aç kartal kullandı. Planın tek kusuru, kartalların yorulmasıydı.
 
-- Mızrağın ucundaki et [File:"Kai Kavus Ascends to the Sky", Folio 134r from the Shahnama (Book of Kings) of Shah Tahmasp MET DP260206.jpg]
+- Mızrağın ucundaki et [File:"Kai Kavus Ascends to the Sky", Folio 134r from the Shahnama (Book of Kings) of Shah Tahmasp MET sf1970-301-21b.jpg]
 - Yine mi sen? [File:"Kai Kavus and Rustam Embrace", Folio 123r from the Shahnama (Book of Kings) of Shah Tahmasp MET DP107198.jpg]
 - Çalınan at [File:Rostam and Tahmina by Joseph Rotter.jpg]
-- Koldaki akik [File:Amulet for Boy's Cap MET DP145268.jpg]
+- Koldaki akik [File:Triangular Amulet Holder MET DP145297.jpg]
 - Kaynak: https://en.wikipedia.org/wiki/Kay_K%C4%81v%C5%AB, https://en.wikipedia.org/wiki/Tahmina, https://en.wikipedia.org/wiki/Rostam_and_Sohrab
 
 ### 10. Babasını arayan ordu
@@ -107,7 +107,7 @@ Dünya edebiyatının en acı güreşi. Oğul üç kez sordu, baba üç kez adı
 Bir dağ dolusu odun yakıldı. Beyaz giysili prens siyah atıyla alevlerin içine girdi. Suçluysa yanacaktı.
 
 - Üvey annenin odası [File:"The Marriage of Sudaba and Kai Kavus", Folio 130r from the Shahnama (Book of Kings) of Shah Tahmasp MET DP107136.jpg]
-- Kokuyla mahkeme [File:"Sudaba's Second Accusation Against Siyavush is Judged", Folio 164v from the Shahnama (Book of Kings) of Shah Tahmasp MET DP260209.jpg]
+- Kokuyla mahkeme [File:"Sudaba's Second Accusation Against Siyavush is Judged", Folio 164v from the Shahnama (Book of Kings) of Shah Tahmasp MET ISL134.jpg]
 - Beyaz giysi, siyah at [File:Firdawsi - The Fire Ordeal of Siyavush - Walters W602113B - Full Page.jpg]
 - Bozulmayan söz [File:Siyavash faces Afrasiyab across the Jihun River.jpg]
 - Kaynak: https://en.wikipedia.org/wiki/Siy%C3%A2vash, https://en.wikipedia.org/wiki/Sudabeh
@@ -116,7 +116,7 @@ Bir dağ dolusu odun yakıldı. Beyaz giysili prens siyah atıyla alevlerin içi
 Düşmanının ülkesinde damat oldu, bir şehir kurdu. Sonra biri kulağına, seni öldürecekler, dedi. Ötekinin kulağına da aynısını.
 
 - Düşmanın sofrası [File:"Siyavush Plays Polo before Afrasiyab", Folio 180v from the Shahnama (Book of Kings) of Shah Tahmasp MET DP107142.jpg]
-- Düşman kızı [File:"The Wedding of Siyavush and Farangis", Folio 185v from the Shahnama (Book of Kings) of Shah Tahmasp MET DP260213.jpg]
+- Düşman kızı [File:"The Wedding of Siyavush and Farangis", Folio 185v from the Shahnama (Book of Kings) of Shah Tahmasp MET sf1970-301-28b.jpg]
 - İki kulağa iki yalan [File:"Siyavush Recounts His Nightmare to Farangis", Folio 195r from the Shahnama (Book of Kings) of Shah Tahmasp MET ISL131.jpg]
 - Toprağın unutmadığı [File:Firdawsi - The Beheading of Siyavush - Walters W600145A - Full Page.jpg]
 - Kaynak: https://en.wikipedia.org/wiki/Siy%C3%A2vash, https://en.wikipedia.org/wiki/Garsivaz, https://en.wikipedia.org/wiki/Farangis
@@ -124,7 +124,7 @@ Düşmanının ülkesinde damat oldu, bir şehir kurdu. Sonra biri kulağına, s
 ### 14. Tacını bırakan şah
 Bütün düşmanlarını yendi, dünyayı gösteren bir kadehi vardı. Sonra bir sabah kalktı, tacı çıkardı, dağa yürüdü.
 
-- Deli numarası yapan çocuk [File:"Kai Khusrau is Discovered by Giv", Folio 210v from the Shahnama (Book of Kings) of Shah Tahmasp MET DP255639.jpg]
+- Deli numarası yapan çocuk [File:"Kai Khusrau is Discovered by Giv", Folio 210v from the Shahnama (Book of Kings) of Shah Tahmasp MET sf1970-301-32b.jpg]
 - Aşk yüzünden kuyu [File:"Bizhan Receives an Invitation through Manizha's Nurse", Folio 300v from the Shahnama (Book of Kings) of Shah Tahmasp MET DT11245.jpg]
 - Tavuğun içindeki yüzük [File:Firdawsi - Rustam Rescues Bizhan from the Pit - Walters W600236B - Full Page.jpg]
 - Karda silinen izler [File:Firdawsi - Kay Khusraw Enthroned - Walters W602163A - Full Page.jpg]
@@ -135,7 +135,7 @@ Bedenine hiçbir silah işlemiyordu. Bir baba oğlunu, öleceğini bile bile yol
 
 - Tahtı isteyen oğul [File:"Isfandiyar's Third Course- He Slays a Dragon", Folio 434v from the Shahnama (Book of Kings) of Shah Tahmasp MET ISL136.jpg]
 - İki haklı adam [File:Firdawsi - Rustam and Isfandiyar Parley - Walters W602391B - Full Page.jpg]
-- Tüy son kez yanıyor [File:"Rustam and Isfandiyar Begin Their Combat", Folio 461v from the Shahnama (Book of Kings) of Shah Tahmasp MET DP260235.jpg]
+- Tüy son kez yanıyor [File:"Rustam and Isfandiyar Begin Their Combat", Folio 461v from the Shahnama (Book of Kings) of Shah Tahmasp MET sf1970-301-54b.jpg]
 - Topuk ve göz [File:"Rustam Slays Isfandiyar", Folio 466r from the Shahnama (Book of Kings) of Shah Tahmasp MET DP107170.jpg]
 - Kaynak: https://en.wikipedia.org/wiki/Esfandiyar, https://en.wikipedia.org/wiki/Rostam
 
@@ -144,7 +144,7 @@ Hiçbir dev, hiçbir ordu Rüstem'i yenemedi. Atı tehlikenin kokusunu aldı, du
 
 - Küçük bir vergi [File:"Zal Consults the Magi", Folio 73v from the Shahnama (Book of Kings) of Shah Tahmasp MET DP107195.jpg]
 - Taze toprak [File:The death of the hero Rustam and his horse Rakhsh, Folio from the Great Mongol Shahnameh.jpg]
-- Çınarın arkasındaki [File:"Rustam Avenges His Own Impending Death", Folio 472r from the Shahnama (Book of Kings) of Shah Tahmasp MET DP255641.jpg]
+- Çınarın arkasındaki [File:"Rustam Avenges His Own Impending Death", Folio 472r from the Shahnama (Book of Kings) of Shah Tahmasp MET ISL132.jpg]
 - Üç hata [File:"Faramarz Encircled While Battling Bahman", Folio 475r from the Shahnama (Book of Kings) of Shah Tahmasp MET DP107172.jpg]
 - Kaynak: https://en.wikipedia.org/wiki/Rostam, https://en.wikipedia.org/wiki/Shaghad, https://en.wikipedia.org/wiki/Rakhsh
 
@@ -154,5 +154,5 @@ Hiçbir dev, hiçbir ordu Rüstem'i yenemedi. Atı tehlikenin kokusunu aldı, du
 - İşgalciyi evlat edinmek [File:Iskandar (Alexander) and the Talking Tree, Folio from a Great Mongol Shahnameh.jpg]
 - Değirmendeki şah [File:"The Assassination of Khusrau Parviz", Folio 742v from the Shahnama (Book of Kings) of Shah Tahmasp MET DP107691.jpg]
 - Hamamdaki gümüş [File:Фирдуси читает поэму «Шах-Наме» шаху Махмуду Газневи (1913).jpg]
-- Yağmurla yıkılmayan saray [File:Tomb of Ferdowsi in Tus, Iran 6.jpg]
+- Yağmurla yıkılmayan saray [File:Tomb-of-Ferdowsi آرامگاه-فردوسی Davoud-Davoudi 1.jpg]
 - Kaynak: https://en.wikipedia.org/wiki/Ferdowsi, https://en.wikipedia.org/wiki/Shahnameh, https://en.wikipedia.org/wiki/Yazdegerd_III
