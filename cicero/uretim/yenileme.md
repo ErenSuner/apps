@@ -26,6 +26,8 @@ Keep the names, the tone and the thread of the story. Don't tell again what an e
 
 **A new dizi.** A great work, a person or an age that fills 6 to 20 chapters. Write the full chapter list, a cover and the first chapter. The database takes the dizi first, then its chapters.
 
+The reader never sees the word "dizi": on screen it is "seri". In card texts and summaries write "bu seride", not "bu dizide", when you mean the dizi itself. "Dizi" stays for a television series.
+
 **A short story.** Follow the output of step 1:
 - "OKURUN KENDİ SÖYLEDİKLERİ" is what the reader asked for in their own words. It outweighs every mark.
 - Liked stories and tags with a high number: go near them, but not the same thing again. Disliked ones and low tags: give the topic a rest.
