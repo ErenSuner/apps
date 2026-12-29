@@ -81,7 +81,8 @@ self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
   if (u.hostname === 'upload.wikimedia.org') return e.respondWith(onbellekOnce(e.request, GORSEL, true));
-  if (u.hostname.endsWith('.supabase.co') && /^\/rest\/v1\/(seriler|diziler)$/.test(u.pathname)) return e.respondWith(agOnce(e));
+  if (u.hostname.endsWith('.supabase.co') && /^\/rest\/v1\/(seriler|diziler)$/.test(u.pathname))
+    return e.respondWith(e.request.cache === 'force-cache' ? caches.match(e.request, { cacheName: KABUK, ignoreVary: true }).then((y) => y ?? agOnce(e)) : agOnce(e));
   if (!u.href.startsWith(self.registration.scope)) return;
   if (u.pathname.includes('/kartlar/gorsel/')) e.respondWith(onbellekOnce(e.request, GORSEL));
   else if (u.pathname.includes('/assets/')) e.respondWith(onbellekOnce(e.request, KABUK));

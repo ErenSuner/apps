@@ -77,6 +77,8 @@ export function App({ depo }: { depo: Depo }) {
   const [akis, setAkis] = useState<{ ogeler: Oge[]; no: number } | null>(null);
   const [oneriler, setOneriler] = useState<{ tip: 'seri' | 'dizi'; id: string }[]>([]);
   const gorulenOneri = useRef(new Set<string>());
+  const gosterilen = useRef<string[]>([]);
+  const ilkGelen = useRef<(() => void) | null>(null);
   const [hata, setHata] = useState(false);
   const [sekme, setSekme] = useState<Sekme>('akis');
   const [gorulen, setGorulen] = useState<Sekme[]>([]);
@@ -102,16 +104,18 @@ export function App({ depo }: { depo: Depo }) {
   );
 
   /** Önerileri yeniden seçer: görülmekte olanlar kalır, eskiyen ya da istenmeyenin yerine yenisi gelir. */
-  const onerileriSec = useCallback(() => {
+  const onerileriSec = useCallback((bastan = false) => {
     const { seriler: s, diziler: d, durum: k } = guncel.current;
     const an = Date.now();
-    const { oneriler: yeni, elenen } = oneriSec(s, d, k, an, gunu(an));
+    const { oneriler: yeni, elenen } = oneriSec(s, d, k, an, gunu(an), bastan ? [] : gosterilen.current);
     for (const id of elenen) if (!gorulenOneri.current.has(id)) yaz(id, (x) => ({ ...x, oneri: { ...x.oneri!, elendi: new Date(an).toISOString() } }));
+    gosterilen.current = yeni.map((o) => o.is.id);
     setOneriler(yeni.map((o) => ({ tip: o.tip, id: o.is.id })));
     return new Set(yeni.map((o) => o.is.id));
   }, [yaz]);
 
   const ekle = useCallback((gelen: Seri[], gelenDiziler?: Dizi[]) => {
+    ilkGelen.current?.();
     const g = guncel.current;
     const hepsi = birlesik(g.seriler, gelen);
     const yeniSeri = hepsi.length !== g.seriler.length;
@@ -127,7 +131,7 @@ export function App({ depo }: { depo: Depo }) {
   /** Yeni bir giriş: akış "Bugün" ekranından başlar, yarım kalan hikâye kaldığı karttan gelir. */
   const girisYap = useCallback(() => {
     gorulenOneri.current.clear();
-    const onerilen = onerileriSec();
+    const onerilen = onerileriSec(true);
     const { seriler: s, durum: d } = guncel.current;
     aktif.current = 0;
     setAkis((a) => ({ ogeler: akisKur(s, d, bugunku(s, d, Date.now()), onerilen), no: (a?.no ?? 0) + 1 }));
@@ -136,7 +140,10 @@ export function App({ depo }: { depo: Depo }) {
   const basla = useCallback(async () => {
     setHata(false);
     try {
-      const [paket, d] = await Promise.all([paketiGetir(), depo.yukle()]);
+      // Telefondaki kopya hemen gelir; ilk ekran kurulduktan sonra değişmesin diye kısa bir süre beklenir.
+      const gelsin = new Promise<void>((r) => ((ilkGelen.current = r), setTimeout(r, 1200)));
+      depo.yeniSeriler(ekle);
+      const [paket, d] = await Promise.all([paketiGetir(), depo.yukle(), gelsin]);
       const g = guncel.current;
       g.seriler = birlesik(paket, g.seriler);
       const birlesmis = { ...d };
@@ -149,11 +156,10 @@ export function App({ depo }: { depo: Depo }) {
     } catch {
       setHata(true);
     }
-  }, [depo, girisYap]);
+  }, [depo, ekle, girisYap]);
 
   useEffect(() => {
     void basla();
-    depo.yeniSeriler(ekle);
     const yenile = () => document.visibilityState === 'visible' && paketiGetir().then(ekle, () => {});
     const z = setInterval(yenile, YENILE_MS);
     document.addEventListener('visibilitychange', yenile);

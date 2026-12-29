@@ -140,20 +140,21 @@ export class UygulamaDepo extends YerelDepo {
 
   yeniSeriler(gelince: (seriler: Seri[], diziler?: Dizi[]) => void) {
     this.gelince = gelince;
-    void this.serileriAl();
+    void this.serileriAl('force-cache').then(() => this.serileriAl());
   }
 
-  private async serileriAl() {
+  /** 'force-cache': telefondaki kopya varsa ağa çıkmadan hemen gelir. */
+  private async serileriAl(cache?: RequestCache) {
     try {
       const al = async <T,>(tablo: string) => {
-        const y = await fetch(`${DEPO}/${tablo}?select=id,veri,eklendi&order=eklendi`, { headers: { apikey: ANAHTAR } });
+        const y = await fetch(`${DEPO}/${tablo}?select=id,veri,eklendi&order=eklendi`, { cache, headers: { apikey: ANAHTAR } });
         return y.ok ? ((await y.json()) as { veri: T; eklendi: string }[]) : [];
       };
       const gorsel = <G extends Gorsel>(g: G): G => ({ ...g, file: g?.file || g?.url || '' });
       const [s, d] = await Promise.all([al<Seri>('seriler'), al<Dizi>('diziler').catch(() => [])]);
       const seriler = s.map(({ veri, eklendi }) => ({ ...veri, eklendi, cards: veri?.cards?.map((k) => ({ ...k, image: gorsel(k.image) })) })).filter(seriGecerliMi);
       const diziler = d.map(({ veri, eklendi }) => ({ ...veri, eklendi, kapak: gorsel(veri?.kapak) })).filter((x) => x.id && x.title && x.topic && x.bolumler?.length);
-      if (seriler.length || diziler.length) this.gelince?.(seriler, diziler);
+      this.gelince?.(seriler, diziler);
     } catch {
       /* ağ yok ya da depo kapalı: pakettekiler ve önbellektekiler yeter */
     }
